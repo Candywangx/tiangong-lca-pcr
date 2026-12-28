@@ -291,13 +291,13 @@ sync_with: pcr.en-US.md
 
 ###### 取水（`water_withdrawal`）
 
-纳入灌溉时，取水量由灌溉水记录计算。
+灌溉田块只计归属该田块的直接原水取水量。排除回用及供方或关联供水节点已计取水。交付水量另记，记录输水损失。仅在水源及区室匹配时使用通用水资源流。区分淡水与海水，评估水资源稀缺性时须选用对应地区或稀缺等级的淡水流。
 
 原始记录基准　每 1,000 kg 收获玉米籽粒。
 
-- 选定流：water `419682fe-60fb-4b43-be89-bf2824b51104`
-- 流属性/单位：Mass / kg
-- 数量规则：按灌溉水来源、体积和换算基准计算
+- 选定流：水 `419682fe-60fb-4b43-be89-bf2824b51104`
+- 流属性/单位：体积 / m3
+- 数量规则：按归属的原水取水体积（m3，升数除以 1,000）计，或用原水质量（kg）除以该水源在取水温度下实测的正密度（kg/m3）。按声明的产出归一化一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -769,7 +769,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_seed_input_records | field_maize_production | maize seed input | planting record | seed product; variety or hybrid; seed count or mass; field id; planting date | invoice, seed tag, planter monitor, or farm log。sum seed input and normalize to harvested grain output | kg or seed count converted to kg | per planting event | crop cycle | maize field | 每 1 kg 参考流 | invoice, seed tag, farm log, or planter monitor |
 | cp_fertilizer_input_records | field_maize_production | fertilizer inputs | fertilizer application record | product; nutrient content; product mass; application date; field id | invoice, applicator record, or farm operation log。sum product and nutrient mass and normalize to harvested grain output | kg product and kg nutrient | per application | crop cycle | maize field | 每 1 kg 参考流 | invoice, applicator record, or farm log |
-| cp_irrigation_water_records | field_maize_production | irrigation water | irrigation record | water source; volume or mass; pumping period; field id | meter reading, pumping log, or water invoice。sum irrigation water and convert to mass where needed | kg or m3 converted to kg | per irrigation event | crop cycle | irrigated maize field | 每 1 kg 参考流 | meter record, pumping log, or water invoice |
+| cp_irrigation_water_records | field_maize_production | irrigation water | irrigation record | 水源；取水点；时段；田块编号；取水量与交付量；损失；回用；供方覆盖；换算时的温度与密度 | 依据水表、抽水记录和水费单区分直接取水与交付灌溉水。交付体积（m3）乘以交付时实测密度（kg/m3）得到供水产品质量。 | 供水产品用 kg，直接取水用 m3 | per irrigation event | crop cycle | irrigated maize field | 每 1 kg 参考流 | meter record, pumping log, or water invoice |
 | cp_field_fuel_records | field_maize_production | field machinery fuel | field operation fuel record | operation; machine; fuel type; fuel quantity; field id | fuel log, invoice, or machine telematics。sum fuel by operation and normalize to harvested grain output | kg or L converted to kg | per field operation | crop cycle | maize field | 每 1 kg 参考流 | fuel log, invoice, or telematics record |
 | cp_crop_protection_records | field_maize_production | crop protection product | crop protection application record | product; active ingredient; formulated product mass; application date; field id | spray log, applicator record, or product invoice。sum active ingredient or product mass and normalize to harvested grain output | kg active ingredient or kg product | per application | crop cycle | maize field | 每 1 kg 参考流 | spray log, product label, applicator record |
 | cp_land_use_records | field_maize_production | land occupation | field area record | field id; planted area; crop duration | farm field record or GIS area record。multiply area by crop duration where area-time is required | ha and crop duration | per crop cycle | crop cycle | maize field | 每 1 kg 参考流 | field map, GIS record, or farm record |
@@ -789,7 +789,7 @@ sync_with: pcr.en-US.md
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | normalize_harvested_grain | harvested grain mass | 将收获质量从记录水分换算到声明水分基准，再归一化到参考输出 | cp_harvested_grain_records; cp_saleable_grain_records | kg harvested maize grain per reference output | `fao-maize-postharvest-operations` |
-| calculate_water_withdrawal | irrigation water withdrawal | 将计量灌溉体积换算为质量，并按收获籽粒输出归一化 | cp_irrigation_water_records; cp_harvested_grain_records | kg water withdrawal per reference output |  |
+| calculate_water_withdrawal | 灌溉取水 | 采用归属的实测取水体积（m3），或以取水质量（kg）除以实测原水密度（kg/m3）换算体积，排除回用和供方已计取水，按收获玉米籽粒产出归一化一次。 | cp_irrigation_water_records; cp_harvested_grain_records | 每参考输出的取水量（m3） |  |
 | calculate_soil_n2o | managed soil N2O | 使用合成氮、有机氮、残余物氮、矿化氮以及所需的淋失或挥发参数，应用声明的 IPCC tier 或经审查区域方法 | cp_fertilizer_input_records; cp_residue_management_records | kg N2O per reference output | `ipcc-2019-managed-soils-n2o` |
 | calculate_field_energy_co2 | field energy fossil CO2 | 燃料数量乘以声明燃料排放因子，并按收获籽粒输出归一化 | cp_field_fuel_records; cp_harvested_grain_records | kg fossil CO2 from field energy per reference output |  |
 | calculate_postharvest_energy_co2 | post-harvest energy fossil CO2 | 干燥、处理和储存能源乘以声明排放因子，并按可销售籽粒输出归一化 | cp_postharvest_energy_records; cp_saleable_grain_records | kg fossil CO2 from post-harvest energy per reference output |  |

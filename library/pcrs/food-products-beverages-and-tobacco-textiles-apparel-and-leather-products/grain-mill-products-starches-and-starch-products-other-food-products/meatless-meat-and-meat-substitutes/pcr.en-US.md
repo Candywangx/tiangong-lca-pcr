@@ -869,14 +869,14 @@ Source basis — per kg conforming plant-route intermediate.
 
 ###### Steam (`plant_steam`)
 
-This card records only the atomic Steam exchange; its amount, state and destination must not be combined with another substance.
+This UUID applies only to industrial boiler steam at 11.0 MPaG. Verify a separate flow for other conditions. Count shared supply once and exclude boiler fuel already covered by the steam supply.
 
 Source basis — per kg conforming plant-route intermediate.
 
 - Selected flow: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
-- Flow property / unit: Energy / MJ
+- Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
-- Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
+- Amount rule: Use metered steam mass assigned to the campaign (kg). For net heat records, divide MJ by the positive specific enthalpy drop (MJ/kg) across the same boundary, documented from supply pressure, temperature, steam quality and condensate return conditions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -995,14 +995,14 @@ Source basis — per kg conforming plant-route intermediate.
 
 ###### Wood pellets (`plant_wood_pellets`)
 
-This card records only the atomic Wood pellets exchange; its amount, state and destination must not be combined with another substance.
+Use the manufactured wood pellet flow only for this fuel. Account for shared fuel once. Useful heat alone does not establish fuel input.
 
 Source basis — per kg conforming plant-route intermediate.
 
 - Selected flow: Wood pellets `4905586c-0722-4c91-923f-112215546a41`
-- Flow property / unit: Energy / MJ
+- Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one fuel is physically consumed; every different fuel remains a separate card.
-- Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
+- Amount rule: Use weighed as-received consumption assigned to the campaign (kg). For fuel input on a lower heating value basis, divide MJ by the positive as-received lower heating value (MJ/kg) of the same lot at its documented moisture content.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -1427,14 +1427,14 @@ Source basis — per kg harvested edible cell or tissue intermediate.
 
 ###### Steam (`cult_steam`)
 
-This card records only the atomic Steam exchange; its amount, state and destination must not be combined with another substance.
+This UUID applies only to industrial boiler steam at 11.0 MPaG. Verify a separate flow for other conditions. Count shared supply once and exclude boiler fuel already covered by the steam supply.
 
 Source basis — per kg harvested edible cell or tissue intermediate.
 
 - Selected flow: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
-- Flow property / unit: Energy / MJ
+- Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
-- Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
+- Amount rule: Use metered steam mass assigned to the campaign (kg). For net heat records, divide MJ by the positive specific enthalpy drop (MJ/kg) across the same boundary, documented from supply pressure, temperature, steam quality and condensate return conditions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -2021,14 +2021,14 @@ Source basis — per 1 kg conforming net edible product before packaging.
 
 ###### Steam (`finish_steam`)
 
-This card records only the atomic Steam exchange; its amount, state and destination must not be combined with another substance.
+This UUID applies only to industrial boiler steam at 11.0 MPaG. Verify a separate flow for other conditions. Count shared supply once and exclude boiler fuel already covered by the steam supply.
 
 Source basis — per 1 kg conforming net edible product before packaging.
 
 - Selected flow: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
-- Flow property / unit: Energy / MJ
+- Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
-- Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
+- Amount rule: Use metered steam mass assigned to the campaign (kg). For net heat records, divide MJ by the positive specific enthalpy drop (MJ/kg) across the same boundary, documented from supply pressure, temperature, steam quality and condensate return conditions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -2783,14 +2783,14 @@ Source basis — per 1 kg net edible product after causal assignment and documen
 
 ###### Wood pellets (`support_wood_pellets`)
 
-This card records only the atomic Wood pellets exchange; its amount, state and destination must not be combined with another substance.
+Use the manufactured wood pellet flow only for this fuel. Account for shared fuel once. Useful heat alone does not establish fuel input.
 
 Source basis — per 1 kg net edible product after causal assignment and documented allocation.
 
 - Selected flow: Wood pellets `4905586c-0722-4c91-923f-112215546a41`
-- Flow property / unit: Energy / MJ
+- Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one fuel is physically consumed; every different fuel remains a separate card.
-- Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
+- Amount rule: Use weighed as-received consumption assigned to the campaign (kg). For fuel input on a lower heating value basis, divide MJ by the positive as-received lower heating value (MJ/kg) of the same lot at its documented moisture content.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -2801,14 +2801,14 @@ Source basis — per 1 kg net edible product after causal assignment and documen
 
 ###### Steam (`support_steam`)
 
-This card records only the atomic Steam exchange; its amount, state and destination must not be combined with another substance.
+This UUID applies only to industrial boiler steam at 11.0 MPaG. Verify a separate flow for other conditions. Count shared supply once and exclude boiler fuel already covered by the steam supply.
 
 Source basis — per 1 kg net edible product after causal assignment and documented allocation.
 
 - Selected flow: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
-- Flow property / unit: Energy / MJ
+- Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
-- Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
+- Amount rule: Use metered steam mass assigned to the campaign (kg). For net heat records, divide MJ by the positive specific enthalpy drop (MJ/kg) across the same boundary, documented from supply pressure, temperature, steam quality and condensate return conditions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -2891,14 +2891,14 @@ Source basis — per 1 kg net edible product after causal assignment and documen
 
 ###### Softened water (`support_softened_water`)
 
-This card records only the atomic Softened water exchange; its amount, state and destination must not be combined with another substance.
+Use this flow only for water softened by calcium and magnesium ion exchange. Avoid counting the same water again as feed to an internal softener.
 
 Source basis — per 1 kg net edible product after causal assignment and documented allocation.
 
 - Selected flow: Softened water `f80e7700-5324-4c6f-b4db-686a84e4b274`
-- Flow property / unit: Mass / kg
+- Flow property / unit: Volume / m3
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
-- Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
+- Amount rule: Use metered volume assigned to the campaign (m3) or divide mass (kg) by the measured positive density (kg/m3) at the same temperature and composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -3371,11 +3371,11 @@ Apply the following hierarchy and preserve the decision evidence:
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_material_batch` | `material_preparation` | Purchased and prepared materials, cells, media, scaffolds, water and preparation residues | Receiving, inventory issue, recipe, scale, concentration and transfer records | lot_id; supplier; material_identity; route_role; received_mass; issued_mass; returns; moisture_or_solids; concentration; prepared_output_mass; reject_mass; destination | Reconcile receiving and inventory movements to batch sheets and calibrated scale or meter records. Sum accepted consumption after stock change and returns; preserve lot-level traceability before normalization | kg and declared concentration basis | Each lot and batch | All campaigns in the reference period | Every in-scope facility and preparation line | per 1 kg reference flow | Calibration records; supplier specifications; lot certificates; inventory reconciliation; batch sign-off |
-| `cp_plant_conversion_batch` | `plant_conversion` | Plant-route material, utilities, intermediate and residuals | Recipe, batch, fermentation, extrusion, cooking, drying, water and utility records | batch_id; route; equipment_id; input_mass; process_water; electricity; thermal_energy; time; temperature; pressure; moisture; intermediate_mass; reject_mass; wastewater | Use batch sheets and submeters; retain the actual operation sequence and settings relevant to technology identity. Aggregate like products and technologies only; divide by conforming intermediate output | kg, kWh, MJ, h and route-specific settings | Each batch; continuous meters at shift or campaign resolution | All plant-route campaigns in the reference period | Each included plant-conversion line | per 1 kg reference flow | Meter calibration; batch release; moisture tests; production log; waste tickets |
-| `cp_cultivated_batch` | `cultivated_cell_production` | Cells, media, scaffolds, gases, utilities, harvested tissue, spent media and residuals | Cell-bank, media-recipe, bioreactor, harvest, cleaning and batch-release records | culture_lot; species; tissue_or_cell_type; cell_bank_input; media_component_mass; water; gas; scaffold_mass; vessel_volume; electricity; heat; cooling; culture_time; harvest_mass; moisture_or_solids; spent_media; reject_biomass | Link qualified cell-bank and media lots to equipment logs, submeters and harvest measurements. Preserve stage-level data; aggregate only identical route and equipment states before normalization | kg, kWh, MJ, m3, h and declared cell or solids basis | Each culture and harvest lot | All cultivated-route campaigns in the reference period | Each included culture, differentiation, maturation and harvest system | per 1 kg reference flow | Cell-bank qualification; media lot records; sensor calibration; sterility and release records; mass balance |
-| `cp_finishing_batch` | `finishing_and_preservation` | Formulation inputs, finishing utilities, conforming product and residues | Recipe, scale, forming, cooking, preservation, cooling, release and rework records | batch_id; intermediate_mass; ingredient_mass; water; energy; process_time; temperature_or_pressure; conforming_net_mass; rework; off_spec_mass; moisture; release_status | Reconcile issued ingredients and equipment records to calibrated net-product mass and quality release. Normalize only released net edible product; deduct packaging and unresolved hold stock | kg, kWh, MJ, h and process-specific settings | Each finishing batch | All finishing campaigns in the reference period | Each included finishing line | per 1 kg reference flow | Calibration; recipe control; process log; release certificate; rework and reject disposition |
+| `cp_plant_conversion_batch` | `plant_conversion` | Plant-route material, utilities, intermediate and residuals | Recipe, batch, fermentation, extrusion, cooking, drying, water and utility records | batch_id; route; equipment_id; input_mass; process_water; electricity; thermal_energy; time; temperature; pressure; moisture; intermediate_mass; reject_mass; wastewater ; steam_mass; supply_and_return_state; enthalpy_drop; pellet_mass; moisture_as_received; lower_heating_value| Use batch sheets and submeters; retain the actual operation sequence and settings relevant to technology identity. Aggregate like products and technologies only; divide by conforming intermediate output. Retain meter boundaries, allocation records and the source and units of each applicable conversion factor. | kg, kWh, MJ, h and route-specific settings | Each batch; continuous meters at shift or campaign resolution | All plant-route campaigns in the reference period | Each included plant-conversion line | per 1 kg reference flow | Meter calibration; batch release; moisture tests; production log; waste tickets |
+| `cp_cultivated_batch` | `cultivated_cell_production` | Cells, media, scaffolds, gases, utilities, harvested tissue, spent media and residuals | Cell-bank, media-recipe, bioreactor, harvest, cleaning and batch-release records | culture_lot; species; tissue_or_cell_type; cell_bank_input; media_component_mass; water; gas; scaffold_mass; vessel_volume; electricity; heat; cooling; culture_time; harvest_mass; moisture_or_solids; spent_media; reject_biomass ; steam_mass; supply_and_return_state; enthalpy_drop| Link qualified cell-bank and media lots to equipment logs, submeters and harvest measurements. Preserve stage-level data; aggregate only identical route and equipment states before normalization. Retain meter boundaries, allocation records and the source and units of each applicable conversion factor. | kg, kWh, MJ, m3, h and declared cell or solids basis | Each culture and harvest lot | All cultivated-route campaigns in the reference period | Each included culture, differentiation, maturation and harvest system | per 1 kg reference flow | Cell-bank qualification; media lot records; sensor calibration; sterility and release records; mass balance |
+| `cp_finishing_batch` | `finishing_and_preservation` | Formulation inputs, finishing utilities, conforming product and residues | Recipe, scale, forming, cooking, preservation, cooling, release and rework records | batch_id; intermediate_mass; ingredient_mass; water; energy; process_time; temperature_or_pressure; conforming_net_mass; rework; off_spec_mass; moisture; release_status ; steam_mass; supply_and_return_state; enthalpy_drop| Reconcile issued ingredients and equipment records to calibrated net-product mass and quality release. Normalize only released net edible product; deduct packaging and unresolved hold stock. Retain meter boundaries, allocation records and the source and units of each applicable conversion factor. | kg, kWh, MJ, h and process-specific settings | Each finishing batch | All finishing campaigns in the reference period | Each included finishing line | per 1 kg reference flow | Calibration; recipe control; process log; release certificate; rework and reject disposition |
 | `cp_packaging_storage` | `packaging_and_storage` | Packaging, packed units, on-site storage energy, refrigerant and storage loss | Packaging issue, packed-unit, warehouse, refrigeration and inventory records | packaging_item; packaging_mass; units_packed; net_mass_per_unit; storage_state; storage_time; electricity; refrigerant_makeup; damaged_units; expired_units | Reconcile packaging inventory and packed counts; meter storage energy or calculate from verified equipment and occupancy records. Allocate storage by verified mass-time or pallet-time only when direct batch metering is unavailable | kg, count, kWh, h or day | Each packaging run; storage meters at least monthly | Complete residence through the gate for all reference-period production | Each packaging line and on-site warehouse used | per 1 kg reference flow | Net-content checks; packaging specifications; meter records; refrigerant service log; stock reconciliation |
-| `cp_support_utilities` | `facility_support` | Shared utilities, cleaning agents, wastewater, support waste and direct emissions | Utility invoice and meter, sanitation, wastewater, waste-transfer and emissions records | meter_id; start_reading; end_reading; fuel; water; detergent; disinfectant; cleaning_time; wastewater; sludge; waste_mass; destination; direct_emission; factor_source | Use submeters and sanitation logs first; reconcile facility totals to assigned and unassigned consumption. Assign causally to lines/campaigns, then allocate only the unresolved balance under section 7 | Carrier-specific unit, kg, m3, kWh or MJ | Meter reading by shift, campaign or month; sanitation by event | Complete reference period including shutdown and changeover associated with production | Entire facility with line-level separation where possible | per 1 kg reference flow | Meter calibration; invoices; sanitation verification; discharge report; waste manifest; emissions calculation record |
+| `cp_support_utilities` | `facility_support` | Shared utilities, cleaning agents, wastewater, support waste and direct emissions | Utility invoice and meter, sanitation, wastewater, waste-transfer and emissions records | meter_id; start_reading; end_reading; fuel; water; detergent; disinfectant; cleaning_time; wastewater; sludge; waste_mass; destination; direct_emission; factor_source ; steam_mass; supply_and_return_state; enthalpy_drop; pellet_mass; moisture_as_received; lower_heating_value; softened_water_volume; water_temperature; water_density| Use submeters and sanitation logs first; reconcile facility totals to assigned and unassigned consumption. Assign causally to lines/campaigns, then allocate only the unresolved balance under section 7. Retain meter boundaries, allocation records and the source and units of each applicable conversion factor. | Carrier-specific unit, kg, m3, kWh or MJ | Meter reading by shift, campaign or month; sanitation by event | Complete reference period including shutdown and changeover associated with production | Entire facility with line-level separation where possible | per 1 kg reference flow | Meter calibration; invoices; sanitation verification; discharge report; waste manifest; emissions calculation record |
 | `cp_waste_coproduct` | `all_processes` | Waste, rework, residues and co-products | Weigh-ticket, container, transfer, sale and treatment records | flow_identity; source_process; wet_mass; dry_mass_or_moisture; rework_destination; external_destination; revenue_or_function; treatment; transport_record | Measure by flow and destination; verify any conversion from count or volume. Reconcile generated, internally reworked, externally transferred and stored quantities without double counting | kg with moisture basis; destination-specific service unit where applicable | Each transfer or shipment | Complete reference period | All in-scope processes and contractors | per 1 kg reference flow | Weighbridge or calibrated scale; transfer manifest; invoice; treatment certificate; stock reconciliation |
 
 ### Calculation Rules

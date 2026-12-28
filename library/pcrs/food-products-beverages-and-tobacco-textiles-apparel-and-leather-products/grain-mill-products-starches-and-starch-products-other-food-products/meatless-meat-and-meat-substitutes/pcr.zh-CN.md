@@ -869,14 +869,14 @@ sync_with: pcr.en-US.md
 
 ###### 蒸汽 (`plant_steam`)
 
-本卡片仅记录“蒸汽”这一项原子交换；其数量、状态和去向不得与其他物质合并。
+此 UUID 仅适用于表压 11.0 MPa 的工业锅炉蒸汽。其他工况须另核流身份。共用蒸汽只分摊一次，不再计入蒸汽供应已覆盖的锅炉燃料。
 
 原始记录基准　每千克合格植物路线中间体。
 
-- 选定流: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
-- 流属性/单位: Energy / MJ
+- 选定流: 蒸汽 `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
+- 流属性/单位: 质量 / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
-- 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
+- 数量规则: 采用归属该批次的实测蒸汽质量（kg）。若记录为净供热量，以 MJ 除以同一边界的正比焓降（MJ/kg），依据供汽压力、温度、干度和凝结水回流状态记录换算依据。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
 - 归一化基准: 每 1 kg 参考流
@@ -995,14 +995,14 @@ sync_with: pcr.en-US.md
 
 ###### 木颗粒 (`plant_wood_pellets`)
 
-本卡片仅记录“木颗粒”这一项原子交换；其数量、状态和去向不得与其他物质合并。
+此流仅用于实际消耗的木质颗粒成品。共用燃料只计一次，不能直接用有效供热量代替燃料投入。
 
 原始记录基准　每千克合格植物路线中间体。
 
-- 选定流: Wood pellets `4905586c-0722-4c91-923f-112215546a41`
-- 流属性/单位: Energy / MJ
+- 选定流: 木质颗粒 `4905586c-0722-4c91-923f-112215546a41`
+- 流属性/单位: 质量 / kg
 - 适用性: 仅在实际消耗该单一燃料时适用；每种不同燃料均保留为独立卡片。
-- 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
+- 数量规则: 按收到基称量归属该批次的消耗量（kg）。若燃料投入按低位热值计，以 MJ 除以同批次相同含水率下的收到基低位热值（MJ/kg，须为正值），并记录含水率。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
 - 归一化基准: 每 1 kg 参考流
@@ -1427,14 +1427,14 @@ sync_with: pcr.en-US.md
 
 ###### 蒸汽 (`cult_steam`)
 
-本卡片仅记录“蒸汽”这一项原子交换；其数量、状态和去向不得与其他物质合并。
+此 UUID 仅适用于表压 11.0 MPa 的工业锅炉蒸汽。其他工况须另核流身份。共用蒸汽只分摊一次，不再计入蒸汽供应已覆盖的锅炉燃料。
 
 原始记录基准　每千克收获可食细胞或组织中间体。
 
-- 选定流: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
-- 流属性/单位: Energy / MJ
+- 选定流: 蒸汽 `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
+- 流属性/单位: 质量 / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
-- 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
+- 数量规则: 采用归属该批次的实测蒸汽质量（kg）。若记录为净供热量，以 MJ 除以同一边界的正比焓降（MJ/kg），依据供汽压力、温度、干度和凝结水回流状态记录换算依据。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
 - 归一化基准: 每 1 kg 参考流
@@ -2021,14 +2021,14 @@ sync_with: pcr.en-US.md
 
 ###### 蒸汽 (`finish_steam`)
 
-本卡片仅记录“蒸汽”这一项原子交换；其数量、状态和去向不得与其他物质合并。
+此 UUID 仅适用于表压 11.0 MPa 的工业锅炉蒸汽。其他工况须另核流身份。共用蒸汽只分摊一次，不再计入蒸汽供应已覆盖的锅炉燃料。
 
 原始记录基准　每1千克包装前合格净可食产品。
 
-- 选定流: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
-- 流属性/单位: Energy / MJ
+- 选定流: 蒸汽 `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
+- 流属性/单位: 质量 / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
-- 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
+- 数量规则: 采用归属该批次的实测蒸汽质量（kg）。若记录为净供热量，以 MJ 除以同一边界的正比焓降（MJ/kg），依据供汽压力、温度、干度和凝结水回流状态记录换算依据。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
 - 归一化基准: 每 1 kg 参考流
@@ -2783,14 +2783,14 @@ sync_with: pcr.en-US.md
 
 ###### 木颗粒 (`support_wood_pellets`)
 
-本卡片仅记录“木颗粒”这一项原子交换；其数量、状态和去向不得与其他物质合并。
+此流仅用于实际消耗的木质颗粒成品。共用燃料只计一次，不能直接用有效供热量代替燃料投入。
 
 原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
 
-- 选定流: Wood pellets `4905586c-0722-4c91-923f-112215546a41`
-- 流属性/单位: Energy / MJ
+- 选定流: 木质颗粒 `4905586c-0722-4c91-923f-112215546a41`
+- 流属性/单位: 质量 / kg
 - 适用性: 仅在实际消耗该单一燃料时适用；每种不同燃料均保留为独立卡片。
-- 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
+- 数量规则: 按收到基称量归属该批次的消耗量（kg）。若燃料投入按低位热值计，以 MJ 除以同批次相同含水率下的收到基低位热值（MJ/kg，须为正值），并记录含水率。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
 - 归一化基准: 每 1 kg 参考流
@@ -2801,14 +2801,14 @@ sync_with: pcr.en-US.md
 
 ###### 蒸汽 (`support_steam`)
 
-本卡片仅记录“蒸汽”这一项原子交换；其数量、状态和去向不得与其他物质合并。
+此 UUID 仅适用于表压 11.0 MPa 的工业锅炉蒸汽。其他工况须另核流身份。共用蒸汽只分摊一次，不再计入蒸汽供应已覆盖的锅炉燃料。
 
 原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
 
-- 选定流: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
-- 流属性/单位: Energy / MJ
+- 选定流: 蒸汽 `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
+- 流属性/单位: 质量 / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
-- 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
+- 数量规则: 采用归属该批次的实测蒸汽质量（kg）。若记录为净供热量，以 MJ 除以同一边界的正比焓降（MJ/kg），依据供汽压力、温度、干度和凝结水回流状态记录换算依据。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
 - 归一化基准: 每 1 kg 参考流
@@ -2891,14 +2891,14 @@ sync_with: pcr.en-US.md
 
 ###### 软化水 (`support_softened_water`)
 
-本卡片仅记录“软化水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
+此流仅适用于通过离子交换去除钙镁离子的软化水。不得将同一水量作为厂内软化装置的进水重复计入。
 
 原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
 
-- 选定流: Softened water `f80e7700-5324-4c6f-b4db-686a84e4b274`
-- 流属性/单位: Mass / kg
+- 选定流: 软化水 `f80e7700-5324-4c6f-b4db-686a84e4b274`
+- 流属性/单位: 体积 / m3
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
-- 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
+- 数量规则: 使用归属该批次的实测体积（m3），或用质量（kg）除以相同温度和组成下实测的正密度（kg/m3）。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
 - 归一化基准: 每 1 kg 参考流
@@ -3371,11 +3371,11 @@ sync_with: pcr.en-US.md
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_material_batch` | `material_preparation` | 采购和制备物料、细胞、培养基、支架、水及制备残余物 | 接收、库存领用、配方、秤量、浓度和转移记录 | lot_id; supplier; material_identity; route_role; received_mass; issued_mass; returns; moisture_or_solids; concentration; prepared_output_mass; reject_mass; destination | 将接收和库存变动与批记录及校准秤或计量表记录核对。经库存变动和退货后汇总接受的消耗；归一化前保留批号级追溯 | kg 和所声明浓度基准 | 每个批号和批次 | 参考期内所有批次 | 每个范围内设施和制备线 | 每 1 kg 参考流 | 校准记录；供应商规格；批次证书；库存核对；批次签核 |
-| `cp_plant_conversion_batch` | `plant_conversion` | 植物路线物料、公用工程、中间体和残余物 | 配方、批次、发酵、挤压、熟制、干燥、水和公用工程记录 | batch_id; route; equipment_id; input_mass; process_water; electricity; thermal_energy; time; temperature; pressure; moisture; intermediate_mass; reject_mass; wastewater | 使用批记录和分表；保留与技术身份相关的实际操作顺序和设定。只汇总相同产品和技术；除以合格中间体输出 | kg、kWh、MJ、h 和路线特定设定 | 每批；连续计量表按班次或批次分辨率 | 参考期内所有植物路线批次 | 每条纳入的植物转化线 | 每 1 kg 参考流 | 仪表校准；批次放行；水分检验；生产日志；废物票据 |
-| `cp_cultivated_batch` | `cultivated_cell_production` | 细胞、培养基、支架、气体、公用工程、收获组织、废培养基和残余物 | 细胞库、培养基配方、生物反应器、收获、清洗和批次放行记录 | culture_lot; species; tissue_or_cell_type; cell_bank_input; media_component_mass; water; gas; scaffold_mass; vessel_volume; electricity; heat; cooling; culture_time; harvest_mass; moisture_or_solids; spent_media; reject_biomass | 将合格细胞库和培养基批号与设备日志、分表和收获测量关联。保留阶段级数据；归一化前只汇总相同路线和设备状态 | kg、kWh、MJ、m3、h 和所声明细胞或固形物基准 | 每个培养和收获批次 | 参考期内所有培养路线批次 | 每个纳入的培养、分化、成熟和收获系统 | 每 1 kg 参考流 | 细胞库资质；培养基批记录；传感器校准；无菌和放行记录；质量平衡 |
-| `cp_finishing_batch` | `finishing_and_preservation` | 配方投入、后处理公用工程、合格产品和残余物 | 配方、秤量、成型、熟制、保藏、冷却、放行和返工记录 | batch_id; intermediate_mass; ingredient_mass; water; energy; process_time; temperature_or_pressure; conforming_net_mass; rework; off_spec_mass; moisture; release_status | 将领用配料和设备记录与校准净产品质量及质量放行核对。只按已放行净可食用产品归一化；扣除包装和未解析待检库存 | kg、kWh、MJ、h 和过程特定设定 | 每个后处理批次 | 参考期内所有后处理批次 | 每条纳入的后处理线 | 每 1 kg 参考流 | 校准；配方控制；过程日志；放行证书；返工和废品处置 |
+| `cp_plant_conversion_batch` | `plant_conversion` | 植物路线物料、公用工程、中间体和残余物 | 配方、批次、发酵、挤压、熟制、干燥、水和公用工程记录 | batch_id; route; equipment_id; input_mass; process_water; electricity; thermal_energy; time; temperature; pressure; moisture; intermediate_mass; reject_mass; wastewater ; steam_mass; supply_and_return_state; enthalpy_drop; pellet_mass; moisture_as_received; lower_heating_value| 使用批记录和分表；保留与技术身份相关的实际操作顺序和设定。只汇总相同产品和技术；除以合格中间体输出。保留计量边界、分摊记录及各适用换算参数的来源和单位。 | kg、kWh、MJ、h 和路线特定设定 | 每批；连续计量表按班次或批次分辨率 | 参考期内所有植物路线批次 | 每条纳入的植物转化线 | 每 1 kg 参考流 | 仪表校准；批次放行；水分检验；生产日志；废物票据 |
+| `cp_cultivated_batch` | `cultivated_cell_production` | 细胞、培养基、支架、气体、公用工程、收获组织、废培养基和残余物 | 细胞库、培养基配方、生物反应器、收获、清洗和批次放行记录 | culture_lot; species; tissue_or_cell_type; cell_bank_input; media_component_mass; water; gas; scaffold_mass; vessel_volume; electricity; heat; cooling; culture_time; harvest_mass; moisture_or_solids; spent_media; reject_biomass ; steam_mass; supply_and_return_state; enthalpy_drop| 将合格细胞库和培养基批号与设备日志、分表和收获测量关联。保留阶段级数据；归一化前只汇总相同路线和设备状态。保留计量边界、分摊记录及各适用换算参数的来源和单位。 | kg、kWh、MJ、m3、h 和所声明细胞或固形物基准 | 每个培养和收获批次 | 参考期内所有培养路线批次 | 每个纳入的培养、分化、成熟和收获系统 | 每 1 kg 参考流 | 细胞库资质；培养基批记录；传感器校准；无菌和放行记录；质量平衡 |
+| `cp_finishing_batch` | `finishing_and_preservation` | 配方投入、后处理公用工程、合格产品和残余物 | 配方、秤量、成型、熟制、保藏、冷却、放行和返工记录 | batch_id; intermediate_mass; ingredient_mass; water; energy; process_time; temperature_or_pressure; conforming_net_mass; rework; off_spec_mass; moisture; release_status ; steam_mass; supply_and_return_state; enthalpy_drop| 将领用配料和设备记录与校准净产品质量及质量放行核对。只按已放行净可食用产品归一化；扣除包装和未解析待检库存。保留计量边界、分摊记录及各适用换算参数的来源和单位。 | kg、kWh、MJ、h 和过程特定设定 | 每个后处理批次 | 参考期内所有后处理批次 | 每条纳入的后处理线 | 每 1 kg 参考流 | 校准；配方控制；过程日志；放行证书；返工和废品处置 |
 | `cp_packaging_storage` | `packaging_and_storage` | 包装、包装单元、场内储存能源、制冷剂和储存损失 | 包装领用、包装单元、仓库、制冷和库存记录 | packaging_item; packaging_mass; units_packed; net_mass_per_unit; storage_state; storage_time; electricity; refrigerant_makeup; damaged_units; expired_units | 核对包装库存和包装数量；计量储存能源，或按经核实设备和占用记录计算。仅在不能直接分批计量时，按核实的质量-时间或托盘-时间分配储存 | kg、数量、kWh、h 或 day | 每个包装批次；储存计量表至少每月 | 参考期内生产的完整门前停留期 | 每条包装线和使用的场内仓库 | 每 1 kg 参考流 | 净含量检查；包装规格；计量记录；制冷剂服务日志；库存核对 |
-| `cp_support_utilities` | `facility_support` | 共用公用工程、清洗剂、废水、辅助废物和直接排放 | 公用工程发票和计量、卫生、废水、废物转移和排放记录 | meter_id; start_reading; end_reading; fuel; water; detergent; disinfectant; cleaning_time; wastewater; sludge; waste_mass; destination; direct_emission; factor_source | 优先使用分表和卫生日志；将设施总量与已归属和未归属消耗核对。按因果关系归属到产线/批次，随后仅对未解析余额按第 7 节分配 | 载能体特定单位、kg、m3、kWh 或 MJ | 按班次、批次或月份读表；每次卫生事件 | 包含与生产相关停机和换线的完整参考期 | 整个设施，并在可能时分离到产线 | 每 1 kg 参考流 | 仪表校准；发票；卫生验证；排放报告；废物联单；排放计算记录 |
+| `cp_support_utilities` | `facility_support` | 共用公用工程、清洗剂、废水、辅助废物和直接排放 | 公用工程发票和计量、卫生、废水、废物转移和排放记录 | meter_id; start_reading; end_reading; fuel; water; detergent; disinfectant; cleaning_time; wastewater; sludge; waste_mass; destination; direct_emission; factor_source ; steam_mass; supply_and_return_state; enthalpy_drop; pellet_mass; moisture_as_received; lower_heating_value; softened_water_volume; water_temperature; water_density| 优先使用分表和卫生日志；将设施总量与已归属和未归属消耗核对。按因果关系归属到产线/批次，随后仅对未解析余额按第 7 节分配。保留计量边界、分摊记录及各适用换算参数的来源和单位。 | 载能体特定单位、kg、m3、kWh 或 MJ | 按班次、批次或月份读表；每次卫生事件 | 包含与生产相关停机和换线的完整参考期 | 整个设施，并在可能时分离到产线 | 每 1 kg 参考流 | 仪表校准；发票；卫生验证；排放报告；废物联单；排放计算记录 |
 | `cp_waste_coproduct` | `all_processes` | 废物、返工、残余物和共产品 | 称重票据、容器、转移、销售和处理记录 | flow_identity; source_process; wet_mass; dry_mass_or_moisture; rework_destination; external_destination; revenue_or_function; treatment; transport_record | 按流和去向测量；核实由数量或体积进行的任何换算。核对产生、内部返工、外部转移和储存量，不得重复计数 | kg 并带水分基准；适用时采用去向特定服务单位 | 每次转移或发运 | 完整参考期 | 所有范围内过程和承包商 | 每 1 kg 参考流 | 地磅或校准秤；转移联单；发票；处理证书；库存核对 |
 
 ### 计算规则

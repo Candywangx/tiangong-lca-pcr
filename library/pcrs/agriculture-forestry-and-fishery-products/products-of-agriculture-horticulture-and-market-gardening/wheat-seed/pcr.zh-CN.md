@@ -354,13 +354,13 @@ sync_with: pcr.en-US.md
 
 ###### 灌溉水（`water_withdrawal`）
 
-灌溉水作为输入基本流记录。数量规则：calculated from irrigation water record；归一化基准：per 1,000 kg harvested seed crop。
+灌溉田块只计归属该田块的直接原水取水量。排除回用及供方或关联供水节点已计取水。交付水量另记，记录输水损失。仅在水源及区室匹配时使用通用水资源流。区分淡水与海水，评估水资源稀缺性时须选用对应地区或稀缺等级的淡水流。
 
 原始记录基准　per 1,000 kg harvested seed crop。
 
-- 选定流：water `419682fe-60fb-4b43-be89-bf2824b51104`
-- 流属性/单位：Mass / kg
-- 数量规则：calculated from irrigation water record
+- 选定流：水 `419682fe-60fb-4b43-be89-bf2824b51104`
+- 流属性/单位：体积 / m3
+- 数量规则：按归属的原水取水体积（m3，升数除以 1,000）计，或用原水质量（kg）除以该水源在取水温度下实测的正密度（kg/m3）。按声明的产出归一化一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：通用（`generic`）
 - 归一化基准：每 1 kg 参考流
@@ -965,7 +965,7 @@ Marketable straw or residue owned by seed plant作为输出产品流记录。数
 | cp_source_seed_lot_mass | field_seed_multiplication | 繁殖用来源种批 | 种批接收记录 | 种批编号；供应方或来源田块；繁殖等级；质量；含水率基准；种子等级 | 地磅、校准秤或供应商一手活动记录。汇总种批质量并按收获种子输出归一化 | kg | 每个种批 | 作物周期 | 繁种场地 | 每 1 kg 参考流 | 秤校准记录、接收记录和种批证书 |
 | cp_harvested_seed_mass | field_seed_multiplication | 收获小麦种子作物 | 收获和田间接收记录 | 田块编号；收获日期；收获质量；含水率基准 | 地磅或校准秤。按声明含水率汇总收获质量 | kg | 每次收获 | 作物周期 | 繁种场地 | 每 1 kg 参考流 | 秤校准记录和收获记录 |
 | cp_fertilizer_input_records | field_seed_multiplication | 肥料投入 | 投入施用记录 | 产品名称；养分含量；产品质量；施用日期；田块编号 | 农事作业记录、发票或施肥服务记录。汇总产品和养分质量并按收获种子输出归一化 | kg 产品和 kg 养分 | 每次施用 | 作物周期 | 繁种场地 | 每 1 kg 参考流 | 发票、田间记录或施用服务记录 |
-| cp_irrigation_water_records | field_seed_multiplication | 灌溉水 | 灌溉记录 | 水源；体积或质量；抽水时段；田块编号 | 水表读数、抽水记录或水费单。汇总灌溉水并按需换算为质量 | kg 或 m3 换算为 kg | 每次灌溉 | 作物周期 | 灌溉繁种田块 | 每 1 kg 参考流 | 水表记录、抽水记录或水费单 |
+| cp_irrigation_water_records | field_seed_multiplication | 灌溉水 | 灌溉记录 | 水源；取水点；时段；田块编号；取水量与交付量；损失；回用；供方覆盖；换算时的温度与密度 | 依据水表、抽水记录和水费单区分直接取水与交付灌溉水。交付体积（m3）乘以交付时实测密度（kg/m3）得到供水产品质量。 | 供水产品用 kg，直接取水用 m3 | 每次灌溉 | 作物周期 | 灌溉繁种田块 | 每 1 kg 参考流 | 水表记录、抽水记录或水费单 |
 | cp_field_fuel_records | field_seed_multiplication | 田间机械燃料 | 田间作业燃料记录 | 作业；机械；燃料类型；燃料数量；田块编号 | 燃料台账、发票或机械遥测记录。按作业汇总燃料并按收获种子输出归一化 | kg 或 L 换算为 kg | 每次田间作业 | 作物周期 | 繁种场地 | 每 1 kg 参考流 | 燃料台账、发票或遥测记录 |
 | cp_crop_protection_records | field_seed_multiplication | 植保产品 | 植保施用记录 | 产品名称；有效成分；制剂产品质量；施用日期；田块编号 | 农场喷施记录或植保服务记录。汇总有效成分或产品质量并按收获种子输出归一化 | kg 有效成分或 kg 产品 | 每次施用 | 作物周期 | 繁种场地 | 每 1 kg 参考流 | 喷施记录、产品标签或施用服务记录 |
 | cp_land_use_records | field_seed_multiplication | 土地占用 | 田块面积记录 | 田块编号；播种面积；作物周期时长 | 农场田块记录或 GIS 面积记录。需要面积时间时将面积乘以作物周期 | ha 和作物周期 | 每个作物周期 | 作物周期 | 繁种场地 | 每 1 kg 参考流 | 田块图、GIS 记录或农场记录 |
@@ -988,7 +988,7 @@ Marketable straw or residue owned by seed plant作为输出产品流记录。数
 | --- | --- | --- | --- | --- | --- |
 | normalize_source_seed_lot_input | 来源种批投入 | 来源种批 kg / 收获种子 kg * 参考输出 | cp_source_seed_lot_mass; cp_harvested_seed_mass | 每参考输出的来源种批 kg |  |
 | normalize_cleaning_yield | 种子加工产率 | 清选种子 kg / 收获种子作物输入 kg | cp_cleaned_seed_mass; harvested seed crop input record | 清选产率和不合格率 | `usda-seed-cleaning-handling` |
-| calculate_water_withdrawal | 灌溉取水 | 将计量灌溉体积换算为质量并按收获种子输出归一化 | cp_irrigation_water_records; cp_harvested_seed_mass | 每参考输出的取水 kg |  |
+| calculate_water_withdrawal | 灌溉取水 | 采用归属的实测取水体积（m3），或以取水质量（kg）除以实测原水密度（kg/m3）换算体积，排除回用和供方已计取水，按收获种子产出归一化一次。 | cp_irrigation_water_records; cp_harvested_seed_mass | 每参考输出的取水量（m3） |  |
 | calculate_field_energy_co2 | 田间能源化石 CO2 | 燃料数量 * 声明燃料排放因子，并按收获种子输出归一化 | cp_field_fuel_records; cp_harvested_seed_mass | 每参考输出的田间能源化石 CO2 kg |  |
 | calculate_conditioning_energy_co2 | 加工能源化石 CO2 | 加工能源数量 * 声明能源排放因子，并按清选种子输出归一化 | cp_conditioning_energy_records; cp_cleaned_seed_mass | 每参考输出的加工能源化石 CO2 kg |  |
 | calculate_storage_delivery_energy_co2 | 储存和交付化石 CO2 | 储存能源和交付运输能源 * 声明排放因子，并按交付或储存种子归一化 | cp_storage_energy_records; cp_delivery_transport_records | 每参考输出的储存和交付能源化石 CO2 kg |  |

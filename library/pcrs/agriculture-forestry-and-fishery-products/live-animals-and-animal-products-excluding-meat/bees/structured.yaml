@@ -440,10 +440,10 @@ process_inventory:
           flow_type: "elementary"
           flow_ref:
             uuid: "419682fe-60fb-4b43-be89-bf2824b51104"
-          property_unit: "Mass / kg"
-          description: "Record only actual environmental abstraction assigned to this foreground process. Do not derive it automatically from supplied-water use or water contained in purchased feed. Exclude extraction already represented by a linked water supplier or on-site supply node; direct on-site abstraction belongs here only when not counted at that node. Internal reuse is not new abstraction. Match source, withdrawal point, period, raw extracted quantity and upstream extraction/treatment/distribution coverage; account for documented supply losses before the use point rather than equating delivered use to abstraction. Confirm that the resource identity and compartment are compatible with the actual source; otherwise retain a specific unresolved identity before a final exchange. Raw collection or process basis: per kg live-bee output"
+          property_unit: "Volume / m3"
+          description: "Record only actual environmental abstraction assigned to this foreground process. Do not derive it automatically from supplied-water use or water contained in purchased feed. Exclude extraction already represented by a linked water supplier or on-site supply node; direct on-site abstraction belongs here only when not counted at that node. Internal reuse is not new abstraction. Match source, withdrawal point, period, raw extracted quantity and upstream extraction/treatment/distribution coverage; account for documented supply losses before the use point rather than equating delivered use to abstraction. Confirm that the resource identity and compartment are compatible with the actual source; otherwise retain a specific unresolved identity before a final exchange. Use the generic resource only where the source and compartment match. Distinguish freshwater from seawater and select a regional or scarcity-specific freshwater flow for water scarcity assessment. For the mass-based screening range only, multiply m3 by the same measured density to obtain kg of water on the stated output basis. Raw collection or process basis: per kg live-bee output"
           amount:
-            expression: "Calculate the documented raw abstraction assigned to this process using the documented water-source and supply-responsibility records, excluding supplier-covered extraction and reuse; convert units and normalize once."
+            expression: "Use assigned raw withdrawal in m3 (L divided by 1,000) or divide raw mass (kg) by measured positive density (kg/m3) for that source and temperature. Normalize once to the stated output."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -1006,7 +1006,7 @@ dataset_production:
       flow_role: "supplemental feed and water"
       record_type: "feed issue, syrup preparation, water, or feeding record"
       raw_fields: "feed type; sugar concentration; dry matter or as-fed basis; product mass; water quantity; treated colonies; date"
-      collection_method: "feed log, invoice, syrup mixing sheet, meter, or tank record; original activity aggregation: convert to kg sugar or dry matter where needed and allocate by colony, batch, or live-bee output protein_feed_and_supplements_specific_input: Pollen substitute, pollen patties, protein supplements, and mineral or vitamin supplements are recorded when used. measured feed issue and declared composition This is a mandatory specific-input collection requirement, not a selected exchange. Identify every actual formulation, carrier or independently supplied service from primary records, with physical identity, state, native quantity and supplier specifications. Create a separate concrete card for each actual input before dataset completeness; verify a compatible UUID or explicitly retain its unresolved identity. Product mass and contained active-substance mass are different ledgers: convert only using documented composition and never count both as two purchases. Finished feed and separately added ingredients must not duplicate its recipe. Distinguish fuel purchase, purchased electricity/heat and inclusive machinery services; charge only their actual boundaries once. Preserve the original operation, period, attribution and final-output normalization. Missing identity or records do not establish zero use; no universal component range or invented recipe is supplied. Water records additionally identify purchased/direct/reused source, abstraction point and source compartment, raw abstracted and delivered volumes, internal reuse, losses, supplier or on-site node, covered extraction/treatment/distribution, conversion basis, period and burden owner. Keep these quantities separate; no automatic conversion of all use into foreground abstraction."
+      collection_method: "feed log, invoice, syrup mixing sheet, meter, or tank record; original activity aggregation: convert to kg sugar or dry matter where needed and allocate by colony, batch, or live-bee output protein_feed_and_supplements_specific_input: Pollen substitute, pollen patties, protein supplements, and mineral or vitamin supplements are recorded when used. measured feed issue and declared composition This is a mandatory specific-input collection requirement, not a selected exchange. Identify every actual formulation, carrier or independently supplied service from primary records, with physical identity, state, native quantity and supplier specifications. Create a separate concrete card for each actual input before dataset completeness; verify a compatible UUID or explicitly retain its unresolved identity. Product mass and contained active-substance mass are different ledgers: convert only using documented composition and never count both as two purchases. Finished feed and separately added ingredients must not duplicate its recipe. Distinguish fuel purchase, purchased electricity/heat and inclusive machinery services; charge only their actual boundaries once. Preserve the original operation, period, attribution and final-output normalization. Missing identity or records do not establish zero use; no universal component range or invented recipe is supplied. Water records additionally identify purchased/direct/reused source, abstraction point and source compartment, raw abstracted and delivered volumes, internal reuse, losses, supplier or on-site node, covered extraction/treatment/distribution, conversion basis including source temperature and measured density when converting, period and burden owner. Keep these quantities separate; no automatic conversion of all use into foreground abstraction."
       unit: "kg, L, m3, kg dry matter, kg sugar"
       frequency: "per feeding event, batch, or reporting period"
       temporal_coverage: "production cycle"
@@ -1173,7 +1173,7 @@ dataset_production:
         - fao-leap-guidelines
     - id: calculate_water_boundary
       applies_to: "water_for_feeding_and_handling; water_withdrawal_for_live_bee_management"
-      rule: "Partition water records by purchased supply, directly modelled abstraction, linked on-site supply and internal reuse. Assign environmental abstraction once to its actual node; supplier-covered extraction is not another foreground resource input. Use source-specific raw extraction records including documented supply losses, not total delivered use; keep reuse separate. Retain any missing source/provider coverage as an evidence gap, not zero abstraction. Convert volume to mass only on a documented basis and normalize attributable quantities once."
+      rule: "Partition water records by purchased supply, directly modelled abstraction, linked on-site supply and internal reuse. Assign environmental abstraction once to its actual node; supplier-covered extraction is not another foreground resource input. Use source-specific raw extraction records including documented supply losses, not total delivered use; keep reuse separate. Retain any missing source/provider coverage as an evidence gap, not zero abstraction. Report raw withdrawal in m3. Divide kg by the measured source density (kg/m3) if needed. Use the reverse conversion for mass screening and normalize attributable quantities once."
       inputs:
         - cp_feed_and_water_records
         - "supplier coverage and source records"
@@ -1299,7 +1299,7 @@ data_sources:
     used_for: "Method context: water supply can cover extraction, treatment and distribution; the actual provider boundary must be verified. No assumption that this PCR uses an ecoinvent provider or that a generic water UUID fits every source."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5b44506c732bcb22c356021e1da0d37d6f7a231a162080d201abc72d5fb448ef"
+  source_sha256: "sha256:5602dd64cec89db21af24331af26cfea62c321005f62aa41baae9f4856dcd09d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5800"
@@ -1350,15 +1350,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_61728"
+    - unit_id: "normative_62027"
       family: "allocation"
       span:
         start:
-          offset: 61728
+          offset: 62027
           line: 907
           column: 1
         end:
-          offset: 62746
+          offset: 63045
           line: 918
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nNo allocation is required when the only product output is transferred live bees and dead bees or packaging residues are treated as wastes with declared treatment. If honey, wax, propolis, royal jelly, venom, pollination service, queen breeding service, hive products, or another co-product is credited inside the foreground boundary, allocation must be declared before publication.\n\nPreferred hierarchy:\n\n1. Subdivide processes when records separate live-bee production from honey extraction, wax rendering, pollination service, or other co-product routes.\n2. Use physical allocation only when a causal physical relationship is documented, such as mass for hive product streams or colony-use time for pollination service.\n3. Use economic allocation when physical allocation is not defensible and market values are available.\n4. Report system expansion or substitution only as an additional scenario, with substituted product, geography, and avoided-burden dataset disclosed.\n\n"
@@ -1378,11 +1378,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 61728
+              offset: 62027
               line: 907
               column: 1
             end:
-              offset: 61768
+              offset: 62067
               line: 907
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1398,15 +1398,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_78337"
+    - unit_id: "normative_78787"
       family: "validation"
       span:
         start:
-          offset: 78337
+          offset: 78787
           line: 961
           column: 1
         end:
-          offset: 79728
+          offset: 80178
           line: 975
           column: 1
       markdown: "## 9. Validation Rules\n\nBefore publishing a foreground data package using this PCR, check:\n\n- reference flow is expressed as kg live bees and includes species, unit type, queen status, colony strength or bee-count basis, health status, geography, and declared gate\n- live-bee product is not confused with honey, wax, pollination service, beekeeping service, or equipment\n- starting-condition treatment for parent colonies, purchased queens, packages, nucleus colonies, brood frames, and same-category live-bee inputs is declared\n- count-to-mass conversion and colony-strength basis are documented\n- supplemental feed, water where used, treatments, hive consumables, packaging, energy, and movement or dispatch transport are addressed\n- disease, pest, treatment, inspection, certification, rejected stock, mortality, and swarm or escape losses have declared records and fates\n- co-product handling is declared when honey, wax, pollination service, queen breeding service, or other outputs are credited\n- values outside provisional screening ranges include source notes, corrected data, or method rationale\n- Before dataset completeness, verify calculate_water_boundary against source and provider records: no supplier-covered extraction repeated in the foreground, no reuse treated as new abstraction, no unverified water-source/compartment binding, and no missing coverage treated as zero.\n\n"
@@ -1426,11 +1426,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 78337
+              offset: 78787
               line: 961
               column: 1
             end:
-              offset: 78359
+              offset: 78809
               line: 961
               column: 23
           text: "## 9. Validation Rules"
@@ -1528,183 +1528,183 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_61728"
+      unit_id: "normative_62027"
       source_span:
         start:
-          offset: 61770
+          offset: 62069
           line: 909
           column: 1
         end:
-          offset: 62151
+          offset: 62450
           line: 909
           column: 382
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_61728"
+      unit_id: "normative_62027"
       source_span:
         start:
-          offset: 62175
+          offset: 62474
           line: 913
           column: 1
         end:
-          offset: 62326
+          offset: 62625
           line: 913
           column: 152
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_61728"
+      unit_id: "normative_62027"
       source_span:
         start:
-          offset: 62327
+          offset: 62626
           line: 914
           column: 1
         end:
-          offset: 62491
+          offset: 62790
           line: 914
           column: 165
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_61728"
+      unit_id: "normative_62027"
       source_span:
         start:
-          offset: 62492
+          offset: 62791
           line: 915
           column: 1
         end:
-          offset: 62594
+          offset: 62893
           line: 915
           column: 103
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_61728"
+      unit_id: "normative_62027"
       source_span:
         start:
-          offset: 62595
+          offset: 62894
           line: 916
           column: 1
         end:
-          offset: 62744
+          offset: 63043
           line: 916
           column: 150
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_78337"
+      unit_id: "normative_78787"
       source_span:
         start:
-          offset: 78429
+          offset: 78879
           line: 965
           column: 1
         end:
-          offset: 78601
+          offset: 79051
           line: 965
           column: 173
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_78337"
+      unit_id: "normative_78787"
       source_span:
         start:
-          offset: 78602
+          offset: 79052
           line: 966
           column: 1
         end:
-          offset: 78707
+          offset: 79157
           line: 966
           column: 106
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_78337"
+      unit_id: "normative_78787"
       source_span:
         start:
-          offset: 78708
+          offset: 79158
           line: 967
           column: 1
         end:
-          offset: 78865
+          offset: 79315
           line: 967
           column: 158
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_78337"
+      unit_id: "normative_78787"
       source_span:
         start:
-          offset: 78866
+          offset: 79316
           line: 968
           column: 1
         end:
-          offset: 78933
+          offset: 79383
           line: 968
           column: 68
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_78337"
+      unit_id: "normative_78787"
       source_span:
         start:
-          offset: 78934
+          offset: 79384
           line: 969
           column: 1
         end:
-          offset: 79070
+          offset: 79520
           line: 969
           column: 137
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_78337"
+      unit_id: "normative_78787"
       source_span:
         start:
-          offset: 79071
+          offset: 79521
           line: 970
           column: 1
         end:
-          offset: 79211
+          offset: 79661
           line: 970
           column: 141
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_78337"
+      unit_id: "normative_78787"
       source_span:
         start:
-          offset: 79212
+          offset: 79662
           line: 971
           column: 1
         end:
-          offset: 79337
+          offset: 79787
           line: 971
           column: 126
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "snapshot_local"
-      unit_id: "normative_78337"
+      unit_id: "normative_78787"
       source_span:
         start:
-          offset: 79338
+          offset: 79788
           line: 972
           column: 1
         end:
-          offset: 79441
+          offset: 79891
           line: 972
           column: 104
     - pointer: "/validation_rules/8"
       rule_id: "validation_rule_9"
       identity_kind: "snapshot_local"
-      unit_id: "normative_78337"
+      unit_id: "normative_78787"
       source_span:
         start:
-          offset: 79442
+          offset: 79892
           line: 973
           column: 1
         end:
-          offset: 79726
+          offset: 80176
           line: 973
           column: 285
   diagnostics:
@@ -1734,26 +1734,26 @@ normative_context:
           column: 248
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_61728"
+      unit_id: "normative_62027"
       source_span:
         start:
-          offset: 61728
+          offset: 62027
           line: 907
           column: 1
         end:
-          offset: 61768
+          offset: 62067
           line: 907
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_78337"
+      unit_id: "normative_78787"
       source_span:
         start:
-          offset: 78337
+          offset: 78787
           line: 961
           column: 1
         end:
-          offset: 78359
+          offset: 78809
           line: 961
           column: 23
 projection_metadata:
@@ -1763,5 +1763,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5b44506c732bcb22c356021e1da0d37d6f7a231a162080d201abc72d5fb448ef"
-  generated_content_sha256: "sha256:ea12e65cf5d66e5b5434e92b03aea8347dfe44dad49893de0a5eca6401a700cc"
+    sha256: "sha256:5602dd64cec89db21af24331af26cfea62c321005f62aa41baae9f4856dcd09d"
+  generated_content_sha256: "sha256:3f40325acaa52642353096d49ae0880d3cf91f844dcaab0214749243960ca1ea"
