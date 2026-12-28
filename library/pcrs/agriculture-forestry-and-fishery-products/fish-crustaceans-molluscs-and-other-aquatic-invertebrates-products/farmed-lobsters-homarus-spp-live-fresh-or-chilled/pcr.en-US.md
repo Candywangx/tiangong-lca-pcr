@@ -413,33 +413,6 @@ Source basis — per grow-out batch and per 1,000 kg marketable reference produc
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Elementary flows
-
-###### Direct waterborne emissions and escapes (`direct_waterborne_emissions_and_escapes`)
-
-This row records direct nutrient releases, suspended solids, treatment residues, and known escapes when they leave the foreground system to the environment.
-
-Source basis — per 1,000 kg marketable reference product.
-
-- Selected flow: Site-specific waterborne emission or escape flow selected from foreground records
-- Flow property / unit: Mass, count, or concentration-load / kg, g, item, or kg nutrient
-- Amount rule: measured or calculated load from water-quality records, effluent volume, treatment records, known escape counts, and mass-balance checks
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_water_temperature_salinity_and_discharge_records`
-- Sources: `asc-farm-standard-2025`, `vliz-sea-based-container-culture-2022`
-- Range: Provisional direct release screening estimate
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 500
-  - Unit: kg released material/1,000 kg marketable product
-  - Basis: broad first-pass direct waterborne release, solids, nutrient, or residue load
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
 #### Outputs
 
 ##### Product flows
@@ -468,6 +441,33 @@ Source basis — grow-out output entering harvest and final handling.
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Method formula (`method_formula`)
   - Sources: `noaa-field-growout-lobster-2013`, `asc-farm-standard-2025`
+
+##### Elementary flows
+
+###### Direct waterborne emissions and escapes (`direct_waterborne_emissions_and_escapes`)
+
+This row records direct nutrient releases, suspended solids, treatment residues, and known escapes when they leave the foreground system to the environment.
+
+Source basis — per 1,000 kg marketable reference product.
+
+- Selected flow: Site-specific waterborne emission or escape flow selected from foreground records
+- Flow property / unit: Mass, count, or concentration-load / kg, g, item, or kg nutrient
+- Amount rule: measured or calculated load from water-quality records, effluent volume, treatment records, known escape counts, and mass-balance checks
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_water_temperature_salinity_and_discharge_records`
+- Sources: `asc-farm-standard-2025`, `vliz-sea-based-container-culture-2022`
+- Range: Provisional direct release screening estimate
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0
+  - Upper: 500
+  - Unit: kg released material/1,000 kg marketable product
+  - Basis: broad first-pass direct waterborne release, solids, nutrient, or residue load
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: Harvest, Live Holding, Chilling, and Pack-out (`harvest_live_holding_chilling_and_packout`)
 

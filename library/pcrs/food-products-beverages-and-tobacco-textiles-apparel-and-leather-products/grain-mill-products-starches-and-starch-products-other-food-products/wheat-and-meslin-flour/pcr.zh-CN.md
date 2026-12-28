@@ -337,23 +337,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_dust_and_air_records`
 - 来源：`us-epa-ap42-wheat-milling-2003`
 
-##### 基本流
-
-###### 排入空气的颗粒物（`particulate_to_air`）
-
-只记录控制后的实测、许可或其他有依据排放，并使用具备正确空气环境舱室和粒径定义的 Tiangong 基本流。
-
-- 选定流：带环境舱室的空气颗粒物，UUID 未解析
-- 流属性/单位：Mass / kg
-- 数量规则：控制后烟道或许可结果，或以通量乘以有记录的场址特定因子
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_dust_and_air_records`
-- 来源：`us-epa-ap42-wheat-milling-2003`
-
 #### 输出
 
 ##### 产品流
@@ -404,6 +387,21 @@ sync_with: pcr.en-US.md
 ##### 基本流
 
 颗粒物排放记入 `particulate_to_air`；仅添加有依据且带环境舱室的排放。
+
+###### 排入空气的颗粒物（`particulate_to_air`）
+
+只记录控制后的实测、许可或其他有依据排放，并使用具备正确空气环境舱室和粒径定义的 Tiangong 基本流。
+
+- 选定流：带环境舱室的空气颗粒物，UUID 未解析
+- 流属性/单位：Mass / kg
+- 数量规则：控制后烟道或许可结果，或以通量乘以有记录的场址特定因子
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_dust_and_air_records`
+- 来源：`us-epa-ap42-wheat-milling-2003`
 
 ### 过程：配粉、后处理、储存和发运（`blending_finishing_packaging`）
 

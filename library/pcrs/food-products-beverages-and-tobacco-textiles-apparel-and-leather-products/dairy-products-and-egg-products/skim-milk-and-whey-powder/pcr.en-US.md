@@ -151,25 +151,6 @@ Source basis — per declared production lot and per 1 kg net saleable powder.
 - Collection protocol: `cp_feed_and_composition`
 - Sources:
 
-##### Elementary flows
-
-###### Refrigerant leakage to air (`conditioning_refrigerant_loss`)
-
-Record refrigerant leakage attributable to feed cooling and cold storage when refrigerant-containing equipment is inside the foreground.
-
-Source basis — per declared production lot and per 1 kg net saleable powder.
-
-- Selected flow: Declared refrigerant emission to air
-- Flow property / unit: Mass / kg
-- Amount rule: service-log or inventory-balance refrigerant loss allocated to the production lot
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_processing_utilities`
-- Sources:
-
 #### Outputs
 
 ##### Product flows
@@ -211,6 +192,23 @@ Source basis — per declared production lot.
 ##### Waste flows
 
 ##### Elementary flows
+
+###### Refrigerant leakage to air (`conditioning_refrigerant_loss`)
+
+Record refrigerant leakage attributable to feed cooling and cold storage when refrigerant-containing equipment is inside the foreground.
+
+Source basis — per declared production lot and per 1 kg net saleable powder.
+
+- Selected flow: Declared refrigerant emission to air
+- Flow property / unit: Mass / kg
+- Amount rule: service-log or inventory-balance refrigerant loss allocated to the production lot
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_processing_utilities`
+- Sources:
 
 ### Process: Concentration, drying, and powder finishing (`concentration_and_drying`)
 

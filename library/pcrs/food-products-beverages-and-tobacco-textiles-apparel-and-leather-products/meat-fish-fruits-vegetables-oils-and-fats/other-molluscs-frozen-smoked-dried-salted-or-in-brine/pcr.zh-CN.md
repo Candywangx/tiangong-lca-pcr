@@ -316,30 +316,6 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
-
-###### 制冷剂释放（`refrigerant_release`）
-
-机械制冷处于前景内时，纳入可归属的制冷剂泄漏。
-
-- 选定流：物质特定制冷剂排放
-- 流属性/单位：Mass / kg
-- 数量规则：维修日志质量平衡按已说明运行驱动因子分配
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：根据采集数据计算（`calculated_from_collection`）
-- 采集协议：`cp_frozen_route_records`
-- 数量范围：仅在可归属泄漏时适用的暂定筛选估算
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：0.01
-  - 单位：kg/kg 合格冷冻产品
-  - 基准：物质特定前景制冷剂释放
-  - 基准类型：参考流（`reference_flow`）
-  - 证据类型：推理估算（`reasoned_estimate`）
-
 #### 输出
 
 ##### 产品流
@@ -365,6 +341,28 @@ sync_with: pcr.en-US.md
 ##### 废物流
 
 ##### 基本流
+
+###### 制冷剂释放（`refrigerant_release`）
+
+机械制冷处于前景内时，纳入可归属的制冷剂泄漏。
+
+- 选定流：物质特定制冷剂排放
+- 流属性/单位：Mass / kg
+- 数量规则：维修日志质量平衡按已说明运行驱动因子分配
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：技术特定（`technology_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集数据计算（`calculated_from_collection`）
+- 采集协议：`cp_frozen_route_records`
+- 数量范围：仅在可归属泄漏时适用的暂定筛选估算
+  - 范围角色：默认估计（`default_estimate`）
+  - 下限：0
+  - 上限：0.01
+  - 单位：kg/kg 合格冷冻产品
+  - 基准：物质特定前景制冷剂释放
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ### 过程：烟熏或干制并完成产品（`smoke_or_dry_product`）
 

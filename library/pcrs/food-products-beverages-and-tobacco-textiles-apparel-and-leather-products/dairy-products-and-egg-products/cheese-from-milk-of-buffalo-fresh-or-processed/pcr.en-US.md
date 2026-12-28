@@ -547,23 +547,6 @@ Record unused or damaged packaging and product losses separately by material and
 - Collection protocol: `cp_waste_records`
 - Sources:
 
-##### Elementary flows
-
-###### Refrigerant emissions from factory cooling (`refrigerant_emissions`)
-
-Calculate direct refrigerant emissions from verified additions, recoveries, stock changes, and equipment records for the product-serving cooling system.
-
-- Selected flow: Refrigerant-specific elementary emission flow
-- Flow property / unit: Mass / kg
-- Amount rule: calculated loss by refrigerant from collected service and stock records
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_refrigerant_records`
-- Sources: `eu-pef-2021`
-
 #### Outputs
 
 ##### Product flows
@@ -590,6 +573,21 @@ Output measurement — measured net released product mass; normalize all invento
 ##### Waste flows
 
 ##### Elementary flows
+
+###### Refrigerant emissions from factory cooling (`refrigerant_emissions`)
+
+Calculate direct refrigerant emissions from verified additions, recoveries, stock changes, and equipment records for the product-serving cooling system.
+
+- Selected flow: Refrigerant-specific elementary emission flow
+- Flow property / unit: Mass / kg
+- Amount rule: calculated loss by refrigerant from collected service and stock records
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_refrigerant_records`
+- Sources: `eu-pef-2021`
 
 ### Process: Cleaning and on-site wastewater or waste handling (`cleaning_wastewater`)
 

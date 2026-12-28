@@ -281,25 +281,6 @@ Source basis — Accepted bare PCB mass issued to card assembly.
 - Collection protocol: `cp_yield_waste_rework`
 - Sources: `mass-balance-identity`
 
-##### Elementary flows
-
-###### Direct PCB-fabrication releases (`pcb_fabrication_direct_releases`)
-
-Record measured direct releases to air and water after site treatment by named substance and receiving compartment; never infer them from purchased chemical mass alone.
-
-Source basis — Accepted bare PCB mass issued to card assembly.
-
-- Selected flow: Substance- and compartment-specific elementary flows selected during dataset construction
-- Flow property / unit: Mass / `kg`
-- Amount rule: Site monitoring or compliant engineering calculation for the reporting period
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_water_emissions`
-- Sources: `eu-pef-2021-2279`
-
 #### Outputs
 
 ##### Product flows
@@ -324,6 +305,23 @@ Source basis — Process output.
 ##### Waste flows
 
 ##### Elementary flows
+
+###### Direct PCB-fabrication releases (`pcb_fabrication_direct_releases`)
+
+Record measured direct releases to air and water after site treatment by named substance and receiving compartment; never infer them from purchased chemical mass alone.
+
+Source basis — Accepted bare PCB mass issued to card assembly.
+
+- Selected flow: Substance- and compartment-specific elementary flows selected during dataset construction
+- Flow property / unit: Mass / `kg`
+- Amount rule: Site monitoring or compliant engineering calculation for the reporting period
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_water_emissions`
+- Sources: `eu-pef-2021-2279`
 
 ### Process: Semiconductor die and package fabrication (`semiconductor_package_fabrication`)
 
@@ -367,25 +365,6 @@ Source basis — Accepted package mass or count issued to card assembly, reconci
 - Collection protocol: `cp_yield_waste_rework`
 - Sources: `mass-balance-identity`
 
-##### Elementary flows
-
-###### Direct semiconductor-fabrication releases (`semiconductor_direct_releases`)
-
-Record measured releases after abatement by substance and compartment, including any process-gas destruction basis; do not derive releases solely from purchases.
-
-Source basis — Accepted package mass or count issued to card assembly, reconciled to mass.
-
-- Selected flow: Substance- and compartment-specific elementary flows selected during dataset construction
-- Flow property / unit: Mass / `kg`
-- Amount rule: Site monitoring or documented engineering calculation for the reporting period
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_water_emissions`
-- Sources: `eu-pef-2021-2279`
-
 #### Outputs
 
 ##### Product flows
@@ -410,6 +389,23 @@ Source basis — Process output.
 ##### Waste flows
 
 ##### Elementary flows
+
+###### Direct semiconductor-fabrication releases (`semiconductor_direct_releases`)
+
+Record measured releases after abatement by substance and compartment, including any process-gas destruction basis; do not derive releases solely from purchases.
+
+Source basis — Accepted package mass or count issued to card assembly, reconciled to mass.
+
+- Selected flow: Substance- and compartment-specific elementary flows selected during dataset construction
+- Flow property / unit: Mass / `kg`
+- Amount rule: Site monitoring or documented engineering calculation for the reporting period
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_water_emissions`
+- Sources: `eu-pef-2021-2279`
 
 ### Process: Printed board assembly (`printed_board_assembly`)
 
@@ -470,25 +466,6 @@ Source basis — Accepted assembled PCBA mass.
 - Collection protocol: `cp_yield_waste_rework`
 - Sources: `ipc-jstd001j-a610j-2024`; `mass-balance-identity`
 
-##### Elementary flows
-
-###### Direct assembly releases (`pcba_direct_releases`)
-
-Record measured or permitted releases from soldering, cleaning and coating by substance and compartment where they occur.
-
-Source basis — Accepted assembled PCBA mass.
-
-- Selected flow: Substance- and compartment-specific elementary flows selected during dataset construction
-- Flow property / unit: Mass / `kg`
-- Amount rule: Site monitoring or documented engineering calculation, net of captured waste sent to treatment
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_water_emissions`
-- Sources: `ipc-jstd001j-a610j-2024`
-
 #### Outputs
 
 ##### Product flows
@@ -513,6 +490,23 @@ Source basis — Process output.
 ##### Waste flows
 
 ##### Elementary flows
+
+###### Direct assembly releases (`pcba_direct_releases`)
+
+Record measured or permitted releases from soldering, cleaning and coating by substance and compartment where they occur.
+
+Source basis — Accepted assembled PCBA mass.
+
+- Selected flow: Substance- and compartment-specific elementary flows selected during dataset construction
+- Flow property / unit: Mass / `kg`
+- Amount rule: Site monitoring or documented engineering calculation, net of captured waste sent to treatment
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_water_emissions`
+- Sources: `ipc-jstd001j-a610j-2024`
 
 ### Process: Thermal, mechanical and interface assembly (`thermal_mechanical_interface_assembly`)
 

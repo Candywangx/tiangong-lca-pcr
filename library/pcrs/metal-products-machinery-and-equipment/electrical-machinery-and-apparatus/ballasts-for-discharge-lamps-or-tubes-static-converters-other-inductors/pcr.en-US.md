@@ -174,25 +174,6 @@ Source basis — per kg accepted electronic assembly output.
 - Collection protocol: `cp_waste_and_emissions`
 - Sources:
 
-##### Elementary flows
-
-###### Direct assembly emissions (`electronic_direct_emissions`)
-
-Record measured or permit-calculated VOC, particulate or other direct releases from soldering, coating and cleaning; absence shall be documented rather than represented by an assumed zero.
-
-Source basis — per kg accepted electronic assembly output.
-
-- Selected flow: Declared elementary emission by substance and compartment
-- Flow property / unit: Mass / kg
-- Amount rule: measured or permit-method release assigned to this process
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_and_emissions`
-- Sources:
-
 #### Outputs
 
 ##### Product flows
@@ -217,6 +198,23 @@ Source basis — per kg accepted electronic assembly output.
 ##### Waste flows
 
 ##### Elementary flows
+
+###### Direct assembly emissions (`electronic_direct_emissions`)
+
+Record measured or permit-calculated VOC, particulate or other direct releases from soldering, coating and cleaning; absence shall be documented rather than represented by an assumed zero.
+
+Source basis — per kg accepted electronic assembly output.
+
+- Selected flow: Declared elementary emission by substance and compartment
+- Flow property / unit: Mass / kg
+- Amount rule: measured or permit-method release assigned to this process
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_and_emissions`
+- Sources:
 
 ### Process: Magnetic-component and winding assembly (`magnetic_component_assembly`)
 
@@ -277,25 +275,6 @@ Source basis — per kg accepted magnetic assembly output.
 - Collection protocol: `cp_waste_and_emissions`
 - Sources:
 
-##### Elementary flows
-
-###### Impregnation and curing emissions (`magnetic_direct_emissions`)
-
-Record substance-specific direct emissions when varnish, resin, solvents or thermal treatment are used.
-
-Source basis — per kg accepted magnetic assembly output.
-
-- Selected flow: Declared elementary emission by substance and compartment
-- Flow property / unit: Mass / kg
-- Amount rule: measured or permit-method release assigned to this process
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_and_emissions`
-- Sources:
-
 #### Outputs
 
 ##### Product flows
@@ -320,6 +299,23 @@ Source basis — per kg accepted magnetic assembly output.
 ##### Waste flows
 
 ##### Elementary flows
+
+###### Impregnation and curing emissions (`magnetic_direct_emissions`)
+
+Record substance-specific direct emissions when varnish, resin, solvents or thermal treatment are used.
+
+Source basis — per kg accepted magnetic assembly output.
+
+- Selected flow: Declared elementary emission by substance and compartment
+- Flow property / unit: Mass / kg
+- Amount rule: measured or permit-method release assigned to this process
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_and_emissions`
+- Sources:
 
 ### Process: Mechanical, insulation and thermal integration (`mechanical_thermal_integration`)
 
@@ -397,25 +393,6 @@ Source basis — per kg integrated unit output.
 - Collection protocol: `cp_waste_and_emissions`
 - Sources:
 
-##### Elementary flows
-
-###### Direct integration emissions (`integration_direct_emissions`)
-
-Record direct substance-specific releases from welding, coating, potting, curing, coolant charging or cleaning when present.
-
-Source basis — per kg integrated unit output.
-
-- Selected flow: Declared elementary emission by substance and compartment
-- Flow property / unit: Mass / kg
-- Amount rule: measured or permit-method release assigned to this process
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_and_emissions`
-- Sources:
-
 #### Outputs
 
 ##### Product flows
@@ -440,6 +417,23 @@ Source basis — per kg integrated unit output.
 ##### Waste flows
 
 ##### Elementary flows
+
+###### Direct integration emissions (`integration_direct_emissions`)
+
+Record direct substance-specific releases from welding, coating, potting, curing, coolant charging or cleaning when present.
+
+Source basis — per kg integrated unit output.
+
+- Selected flow: Declared elementary emission by substance and compartment
+- Flow property / unit: Mass / kg
+- Amount rule: measured or permit-method release assigned to this process
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_and_emissions`
+- Sources:
 
 ### Process: Final assembly, configuration, testing and packaging (`final_test_packaging`)
 
@@ -509,23 +503,6 @@ Record nonconforming units, replaced parts and packaging waste by rework or trea
 - Collection protocol: `cp_output_and_rework`
 - Sources:
 
-##### Elementary flows
-
-###### Direct test releases (`test_direct_emissions`)
-
-Record coolant, refrigerant, gas or other direct releases caused by testing; document non-applicability when the test route has no direct release mechanism.
-
-- Selected flow: Declared elementary emission by substance and compartment
-- Flow property / unit: Mass / kg
-- Amount rule: measured release assigned to final testing
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_and_emissions`
-- Sources:
-
 #### Outputs
 
 ##### Product flows
@@ -565,6 +542,21 @@ Record electricity exported from bidirectional testing only when separately mete
 ##### Waste flows
 
 ##### Elementary flows
+
+###### Direct test releases (`test_direct_emissions`)
+
+Record coolant, refrigerant, gas or other direct releases caused by testing; document non-applicability when the test route has no direct release mechanism.
+
+- Selected flow: Declared elementary emission by substance and compartment
+- Flow property / unit: Mass / kg
+- Amount rule: measured release assigned to final testing
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_and_emissions`
+- Sources:
 
 ## 7. Allocation and Co-product Handling
 

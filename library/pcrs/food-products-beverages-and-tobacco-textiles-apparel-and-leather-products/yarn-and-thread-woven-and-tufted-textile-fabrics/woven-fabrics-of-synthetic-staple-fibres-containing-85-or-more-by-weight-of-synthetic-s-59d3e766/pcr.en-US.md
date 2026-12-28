@@ -262,25 +262,6 @@ Source basis — per kg greige fabric output.
 
 ##### Waste flows
 
-##### Elementary flows
-
-###### PM2.5 released from weaving (`weaving_dust_air`)
-
-Record measured PM2.5 released after abatement when it crosses the environment boundary. Other measured particle-size fractions are separate elementary-flow rows; do not duplicate captured dust reported as waste.
-
-Source basis — per kg greige fabric output.
-
-- Selected flow: Particulate matter, less than 2.5 µm, to air, unspecified `08a91e70-3ddc-11dd-9293-0050c2490048`
-- Flow property / unit: Mass / kg
-- Amount rule: measured mass flow integrated over operating time or documented site emission calculation
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_emissions_monitoring`
-- Sources: `eu-textiles-bat-2022`
-
 #### Outputs
 
 ##### Product flows
@@ -321,6 +302,23 @@ Source basis — per kg greige fabric output.
 - Sources: `eu-textiles-bat-2022`
 
 ##### Elementary flows
+
+###### PM2.5 released from weaving (`weaving_dust_air`)
+
+Record measured PM2.5 released after abatement when it crosses the environment boundary. Other measured particle-size fractions are separate elementary-flow rows; do not duplicate captured dust reported as waste.
+
+Source basis — per kg greige fabric output.
+
+- Selected flow: Particulate matter, less than 2.5 µm, to air, unspecified `08a91e70-3ddc-11dd-9293-0050c2490048`
+- Flow property / unit: Mass / kg
+- Amount rule: measured mass flow integrated over operating time or documented site emission calculation
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_emissions_monitoring`
+- Sources: `eu-textiles-bat-2022`
 
 ### Process: Wet pretreatment, coloration, and finishing (`wet_finishing`)
 

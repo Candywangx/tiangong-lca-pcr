@@ -445,33 +445,6 @@ sync_with: pcr.en-US.md
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Elementary flows
-
-###### 直接水体排放和逃逸（`direct_waterborne_emissions_and_escapes`）
-
-此行记录在声明的过程和系统边界内选定的交换。
-
-原始记录基准　per 1,000 kg marketable reference product。
-
-- Selected flow: Site-specific waterborne emission or escape flow selected from foreground records
-- Flow property / unit: Mass, count, or concentration-load / kg, g, item, or kg nutrient
-- Amount rule: 根据水质记录、排水量、处理记录、已知逃逸只数和质量平衡检查实测或计算负荷
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: 每 1 kg 参考流
-- Basis kind: 参考流（`reference_flow`）
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_water_energy_and_fuel_records`
-- Sources: `asc-farm-standard-2025`
-- Range: 暂定直接释放筛查估算
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 500
-  - Unit: kg released material/1,000 kg marketable product
-  - Basis: 直接水体释放、固体、营养物或逃逸负荷的宽泛首轮估算
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
 #### Outputs
 
 ##### Product flows
@@ -500,6 +473,33 @@ sync_with: pcr.en-US.md
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Method formula (`method_formula`)
   - Sources: `qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
+
+##### Elementary flows
+
+###### 直接水体排放和逃逸（`direct_waterborne_emissions_and_escapes`）
+
+此行记录在声明的过程和系统边界内选定的交换。
+
+原始记录基准　per 1,000 kg marketable reference product。
+
+- Selected flow: Site-specific waterborne emission or escape flow selected from foreground records
+- Flow property / unit: Mass, count, or concentration-load / kg, g, item, or kg nutrient
+- Amount rule: 根据水质记录、排水量、处理记录、已知逃逸只数和质量平衡检查实测或计算负荷
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_water_energy_and_fuel_records`
+- Sources: `asc-farm-standard-2025`
+- Range: 暂定直接释放筛查估算
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0
+  - Upper: 500
+  - Unit: kg released material/1,000 kg marketable product
+  - Basis: 直接水体释放、固体、营养物或逃逸负荷的宽泛首轮估算
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: 采收、活养、冷藏和包装（`harvest_live_holding_chilling_and_packout`）
 

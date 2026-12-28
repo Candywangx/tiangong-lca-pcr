@@ -275,25 +275,6 @@ Source basis — per assembled machine output mass.
 - Collection protocol: `cp_waste_rework_and_yield`
 - Sources: `itu-l1410-2024`
 
-##### Elementary flows
-
-###### Direct assembly releases (`assembly_direct_releases`)
-
-Record measured or source-calculated direct releases from soldering, cleaning, coating, process gases, and thermal-management charging by substance and compartment.
-
-Source basis — per assembled machine output mass.
-
-- Selected flow: Substance- and compartment-specific elementary flows selected in the concrete dataset
-- Flow property / unit: Mass / kg substance
-- Amount rule: Measured release or calculation from collected consumable use and a cited factor
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_consumables_and_energy`
-- Sources: `itu-l1410-2024`
-
 #### Outputs
 
 ##### Product flows
@@ -318,6 +299,23 @@ Source basis — per assembled machine output.
 ##### Waste flows
 
 ##### Elementary flows
+
+###### Direct assembly releases (`assembly_direct_releases`)
+
+Record measured or source-calculated direct releases from soldering, cleaning, coating, process gases, and thermal-management charging by substance and compartment.
+
+Source basis — per assembled machine output mass.
+
+- Selected flow: Substance- and compartment-specific elementary flows selected in the concrete dataset
+- Flow property / unit: Mass / kg substance
+- Amount rule: Measured release or calculation from collected consumable use and a cited factor
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_consumables_and_energy`
+- Sources: `itu-l1410-2024`
 
 ### Process: Firmware or software loading, configuration, testing, burn-in, and rework (`configuration_and_testing`)
 

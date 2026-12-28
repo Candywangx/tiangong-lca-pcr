@@ -337,23 +337,6 @@ Record captured dust and non-saleable residue by measured mass and treatment. Do
 - Collection protocol: `cp_dust_and_air_records`
 - Sources: `us-epa-ap42-wheat-milling-2003`
 
-##### Elementary flows
-
-###### Particulate matter released to air (`particulate_to_air`)
-
-Record only measured, permitted, or otherwise supported releases after control, using a Tiangong elementary flow with the correct air compartment and particle-size definition.
-
-- Selected flow: Compartment-specific particulate matter to air, unresolved UUID
-- Flow property / unit: Mass / kg
-- Amount rule: Stack or permit result after control, or a documented site-specific factor multiplied by throughput
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_dust_and_air_records`
-- Sources: `us-epa-ap42-wheat-milling-2003`
-
 #### Outputs
 
 ##### Product flows
@@ -404,6 +387,21 @@ Captured dust is recorded under `captured_milling_dust`; add any other non-salea
 ##### Elementary flows
 
 Particulate releases are recorded under `particulate_to_air`; add only supported compartment-specific releases.
+
+###### Particulate matter released to air (`particulate_to_air`)
+
+Record only measured, permitted, or otherwise supported releases after control, using a Tiangong elementary flow with the correct air compartment and particle-size definition.
+
+- Selected flow: Compartment-specific particulate matter to air, unresolved UUID
+- Flow property / unit: Mass / kg
+- Amount rule: Stack or permit result after control, or a documented site-specific factor multiplied by throughput
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_dust_and_air_records`
+- Sources: `us-epa-ap42-wheat-milling-2003`
 
 ### Process: Blending, finishing, storage, and dispatch (`blending_finishing_packaging`)
 

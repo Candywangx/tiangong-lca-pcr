@@ -154,25 +154,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_scrap_and_emissions`
 - 来源：`eu-recommendation-2021-2279`
 
-##### 基本流
-
-###### 电子装配直接排放（`electronics_direct_emissions`）
-
-记录焊接、清洗及其他场内电子操作跨越环境边界的实测或许可排放。
-
-原始记录基准　每件交付总装的合格电子组件。
-
-- 选定流：选择物质和环境介质特定的基本流
-- 流属性/单位：Mass / kg
-- 数量规则：实测排放、质量平衡或有文件依据的排放因子计算
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：由采集数据计算（`calculated_from_collection`）
-- 采集协议：`cp_scrap_and_emissions`
-- 来源：`eu-recommendation-2021-2279`
-
 #### 输出
 
 ##### 产品流
@@ -197,6 +178,23 @@ sync_with: pcr.en-US.md
 ##### 废物流
 
 ##### 基本流
+
+###### 电子装配直接排放（`electronics_direct_emissions`）
+
+记录焊接、清洗及其他场内电子操作跨越环境边界的实测或许可排放。
+
+原始记录基准　每件交付总装的合格电子组件。
+
+- 选定流：选择物质和环境介质特定的基本流
+- 流属性/单位：Mass / kg
+- 数量规则：实测排放、质量平衡或有文件依据的排放因子计算
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集数据计算（`calculated_from_collection`）
+- 采集协议：`cp_scrap_and_emissions`
+- 来源：`eu-recommendation-2021-2279`
 
 ### 过程：接收机总装（`final_assembly`）
 
@@ -257,25 +255,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_scrap_and_emissions`
 - 来源：`eu-recommendation-2021-2279`
 
-##### 基本流
-
-###### 总装直接排放（`assembly_direct_emissions`）
-
-记录胶黏剂、清洁、精整和燃料使用中跨越环境边界的场内排放。
-
-原始记录基准　每 1 kg 合格制成品接收机净产出。
-
-- 选定流：选择物质和环境介质特定的基本流
-- 流属性/单位：Mass / kg
-- 数量规则：实测排放、质量平衡或有文件依据的排放因子计算
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：由采集数据计算（`calculated_from_collection`）
-- 采集协议：`cp_scrap_and_emissions`
-- 来源：`eu-recommendation-2021-2279`
-
 #### 输出
 
 ##### 产品流
@@ -300,6 +279,23 @@ sync_with: pcr.en-US.md
 ##### 废物流
 
 ##### 基本流
+
+###### 总装直接排放（`assembly_direct_emissions`）
+
+记录胶黏剂、清洁、精整和燃料使用中跨越环境边界的场内排放。
+
+原始记录基准　每 1 kg 合格制成品接收机净产出。
+
+- 选定流：选择物质和环境介质特定的基本流
+- 流属性/单位：Mass / kg
+- 数量规则：实测排放、质量平衡或有文件依据的排放因子计算
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集数据计算（`calculated_from_collection`）
+- 采集协议：`cp_scrap_and_emissions`
+- 来源：`eu-recommendation-2021-2279`
 
 ### 过程：功能与功耗模式测试（`functional_test`）
 

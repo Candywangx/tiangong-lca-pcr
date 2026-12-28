@@ -146,23 +146,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_waste_records`
 - 来源：`us-epa-ap42-ammonia`
 
-##### 基本流
-
-###### 上游甲烷排放（`upstream_methane`）
-
-表示所声明烃类供应链的甲烷排放，将供应商实测证据与模型上游数据集区分。
-
-- 选定流：排放至空气的甲烷
-- 流属性/单位：质量 / kg
-- 数量规则：与原料量、地域、期间和来源链接的供应商特定清单或路线计算清单
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：由采集数据计算（`calculated_from_collection`）
-- 采集协议：`cp_upstream_methane`
-- 来源：`iea-ammonia-roadmap-2021`
-
 #### 输出
 
 ##### 产品流
@@ -202,6 +185,21 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
 - 来源：`us-epa-ghgrp-ammonia-tsd-2009`
+
+###### 上游甲烷排放（`upstream_methane`）
+
+表示所声明烃类供应链的甲烷排放，将供应商实测证据与模型上游数据集区分。 仅在显式建模供应阶段时将甲烷列为该阶段的排放。供应商数据集已包含的排放不得重复计入。
+
+- 选定流：排放至空气的甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：与原料量、地域、期间和来源链接的供应商特定清单或路线计算清单
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：路线特定（`route_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集数据计算（`calculated_from_collection`）
+- 采集协议：`cp_upstream_methane`
+- 来源：`iea-ammonia-roadmap-2021`
 
 ### 过程：合成气调质与氮气整合（`gas_conditioning`）
 

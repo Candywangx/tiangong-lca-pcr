@@ -390,33 +390,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_mortality_molt_residue_and_sludge_records`
 - 来源：`fao-mud-crab-aquaculture-2011`, `seafdec-mud-crab-growout-2017`
 
-##### 基本流
-
-###### 养成受控排水（`controlled_growout_water_discharge`）
-
-当池塘、池槽、网箱、围栏、循环水系统或暂养单元排水作为基本水体释放离开前景系统时，使用该行记录。
-
-原始记录基准　每 1,000 kg 收获规格蟹输出。
-
-- 选定流：Controlled aquaculture discharge water；产品水量平衡使用 Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`，评审使用前需选择场址特定的基本水体排放流
-- 流属性/单位：Volume or mass / m3 or kg
-- 数量规则：按实测排水，或由进水、换水、循环水、滞留水和污泥带水记录计算排水
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：由采集记录计算（`calculated_from_collection`）
-- 采集协议：`cp_water_salinity_and_discharge_records`
-- 来源：`asc-farm-standard-2025`, `mass-balance-identity`
-- 数量范围：受控排水 QA 筛查估算
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：20000
-  - 单位：m3/1,000 kg harvest-size crab output
-  - 基准：受控水排放相对于养成输出的宽泛首轮估计
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
-
 #### 输出
 
 ##### 产品流
@@ -445,6 +418,31 @@ sync_with: pcr.en-US.md
 ##### 基本流
 
 除适用时的受控养成排水外，不设置默认基本流输出。
+
+###### 养成受控排水（`controlled_growout_water_discharge`）
+
+当池塘、池槽、网箱、围栏、循环水系统或暂养单元排水作为基本水体释放离开前景系统时，使用该行记录。 按实际受纳环境选择基本流。供水计入投入水量平衡，送往处理设施的废水另列。
+
+原始记录基准　每 1,000 kg 收获规格蟹输出。
+
+- 选定流：养殖受控排入受纳水体的水
+- 流属性/单位：Volume or mass / m3 or kg
+- 数量规则：按实测排水，或由进水、换水、循环水、滞留水和污泥带水记录计算排水
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_water_salinity_and_discharge_records`
+- 来源：`asc-farm-standard-2025`, `mass-balance-identity`
+- 数量范围：受控排水 QA 筛查估算
+  - 范围角色：默认估计（`default_estimate`）
+  - 下限：0
+  - 上限：20000
+  - 单位：m3/1,000 kg harvest-size crab output
+  - 基准：受控水排放相对于养成输出的宽泛首轮估计
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ### 过程：收获、活体暂养、冷藏与包装（`harvest_live_holding_chilling_and_packout`）
 

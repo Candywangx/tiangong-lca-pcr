@@ -174,25 +174,6 @@ status: candidate
 - 采集协议：`cp_waste_and_emissions`
 - 来源：
 
-##### 基本流
-
-###### 装配直接排放（`electronic_direct_emissions`）
-
-记录焊接、涂覆和清洗产生的实测或按许可方法计算的 VOC、颗粒物等直接释放；不存在排放时应提供记录，不得用假定零值表示。
-
-原始记录基准　每 kg 合格电子组件产出。
-
-- 选定流：按物质和环境介质声明的基本流排放
-- 流属性/单位：Mass / kg
-- 数量规则：分配至本过程的实测或许可方法释放量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_and_emissions`
-- 来源：
-
 #### 输出
 
 ##### 产品流
@@ -217,6 +198,23 @@ status: candidate
 ##### 废物流
 
 ##### 基本流
+
+###### 装配直接排放（`electronic_direct_emissions`）
+
+记录焊接、涂覆和清洗产生的实测或按许可方法计算的 VOC、颗粒物等直接释放；不存在排放时应提供记录，不得用假定零值表示。
+
+原始记录基准　每 kg 合格电子组件产出。
+
+- 选定流：按物质和环境介质声明的基本流排放
+- 流属性/单位：Mass / kg
+- 数量规则：分配至本过程的实测或许可方法释放量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_and_emissions`
+- 来源：
 
 ### 过程：磁性元件与绕组装配（`magnetic_component_assembly`）
 
@@ -277,25 +275,6 @@ status: candidate
 - 采集协议：`cp_waste_and_emissions`
 - 来源：
 
-##### 基本流
-
-###### 浸渍与固化排放（`magnetic_direct_emissions`）
-
-使用漆、树脂、溶剂或热处理时，记录物质特定的直接排放。
-
-原始记录基准　每 kg 合格磁性组件产出。
-
-- 选定流：按物质和环境介质声明的基本流排放
-- 流属性/单位：Mass / kg
-- 数量规则：分配至本过程的实测或许可方法释放量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_and_emissions`
-- 来源：
-
 #### 输出
 
 ##### 产品流
@@ -320,6 +299,23 @@ status: candidate
 ##### 废物流
 
 ##### 基本流
+
+###### 浸渍与固化排放（`magnetic_direct_emissions`）
+
+使用漆、树脂、溶剂或热处理时，记录物质特定的直接排放。
+
+原始记录基准　每 kg 合格磁性组件产出。
+
+- 选定流：按物质和环境介质声明的基本流排放
+- 流属性/单位：Mass / kg
+- 数量规则：分配至本过程的实测或许可方法释放量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_and_emissions`
+- 来源：
 
 ### 过程：机械、绝缘与热集成（`mechanical_thermal_integration`）
 
@@ -397,25 +393,6 @@ status: candidate
 - 采集协议：`cp_waste_and_emissions`
 - 来源：
 
-##### 基本流
-
-###### 集成直接排放（`integration_direct_emissions`）
-
-存在焊接、涂覆、灌封、固化、冷却液充注或清洗时，记录物质特定的直接释放。
-
-原始记录基准　每 kg 集成单元产出。
-
-- 选定流：按物质和环境介质声明的基本流排放
-- 流属性/单位：Mass / kg
-- 数量规则：分配至本过程的实测或许可方法释放量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_and_emissions`
-- 来源：
-
 #### 输出
 
 ##### 产品流
@@ -440,6 +417,23 @@ status: candidate
 ##### 废物流
 
 ##### 基本流
+
+###### 集成直接排放（`integration_direct_emissions`）
+
+存在焊接、涂覆、灌封、固化、冷却液充注或清洗时，记录物质特定的直接释放。
+
+原始记录基准　每 kg 集成单元产出。
+
+- 选定流：按物质和环境介质声明的基本流排放
+- 流属性/单位：Mass / kg
+- 数量规则：分配至本过程的实测或许可方法释放量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_and_emissions`
+- 来源：
 
 ### 过程：最终装配、配置、测试与包装（`final_test_packaging`）
 
@@ -509,23 +503,6 @@ status: candidate
 - 采集协议：`cp_output_and_rework`
 - 来源：
 
-##### 基本流
-
-###### 测试直接释放（`test_direct_emissions`）
-
-记录测试引起的冷却液、制冷剂、气体或其他直接释放；测试路线不存在直接释放机制时记录不适用。
-
-- 选定流：按物质和环境介质声明的基本流排放
-- 流属性/单位：Mass / kg
-- 数量规则：分配至最终测试的实测释放量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_and_emissions`
-- 来源：
-
 #### 输出
 
 ##### 产品流
@@ -565,6 +542,21 @@ status: candidate
 ##### 废物流
 
 ##### 基本流
+
+###### 测试直接释放（`test_direct_emissions`）
+
+记录测试引起的冷却液、制冷剂、气体或其他直接释放；测试路线不存在直接释放机制时记录不适用。
+
+- 选定流：按物质和环境介质声明的基本流排放
+- 流属性/单位：Mass / kg
+- 数量规则：分配至最终测试的实测释放量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_and_emissions`
+- 来源：
 
 ## 7. 分配与共产品处理
 

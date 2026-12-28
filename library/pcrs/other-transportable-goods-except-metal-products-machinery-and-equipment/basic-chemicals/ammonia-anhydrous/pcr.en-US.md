@@ -146,23 +146,6 @@ Record route-specific solid and liquid residues when they leave the foreground s
 - Collection protocol: `cp_waste_records`
 - Sources: `us-epa-ap42-ammonia`
 
-##### Elementary flows
-
-###### Upstream methane emissions (`upstream_methane`)
-
-Represent methane emitted across the declared hydrocarbon supply chain; keep measured supplier evidence distinct from modelled upstream datasets.
-
-- Selected flow: Methane to air
-- Flow property / unit: Mass / kg
-- Amount rule: supplier-specific upstream inventory or calculated route inventory linked to feedstock quantity, geography, period, and source
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_upstream_methane`
-- Sources: `iea-ammonia-roadmap-2021`
-
 #### Outputs
 
 ##### Product flows
@@ -202,6 +185,21 @@ Record measured or calculated CO2, CH4, and N2O emissions from feedstock convers
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
 - Sources: `us-epa-ghgrp-ammonia-tsd-2009`
+
+###### Upstream methane emissions (`upstream_methane`)
+
+Represent methane emitted across the declared hydrocarbon supply chain; keep measured supplier evidence distinct from modelled upstream datasets. Report methane as an emission from the supply stage only when modelled explicitly. Exclude any release already included in the linked supplier dataset.
+
+- Selected flow: Methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: supplier-specific upstream inventory or calculated route inventory linked to feedstock quantity, geography, period, and source
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Route-specific (`route_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_upstream_methane`
+- Sources: `iea-ammonia-roadmap-2021`
 
 ### Process: Synthesis-gas conditioning and nitrogen integration (`gas_conditioning`)
 

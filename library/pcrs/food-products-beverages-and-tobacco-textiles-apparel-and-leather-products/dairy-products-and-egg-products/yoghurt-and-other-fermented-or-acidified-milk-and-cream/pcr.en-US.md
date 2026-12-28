@@ -343,23 +343,6 @@ Source basis — per 1 kg packaged net product.
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Elementary flows
-
-###### Refrigerant losses to air (`refrigerant_loss_air`)
-
-Record refrigerant substance and annual leakage from systems serving the foreground facility.
-
-- Selected flow: Declared refrigerant emission to air
-- Flow property / unit: Mass / kg
-- Amount rule: annual refrigerant additions plus opening charge minus closing charge and recovered quantity, allocated to product
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_facility_utilities`
-- Sources: `dairy-pefcr-2025`
-
 #### Outputs
 
 ##### Product flows
@@ -406,6 +389,21 @@ Record spills, start-up and changeover losses, rejected product, and expired on-
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ##### Elementary flows
+
+###### Refrigerant losses to air (`refrigerant_loss_air`)
+
+Record refrigerant substance and annual leakage from systems serving the foreground facility.
+
+- Selected flow: Declared refrigerant emission to air
+- Flow property / unit: Mass / kg
+- Amount rule: annual refrigerant additions plus opening charge minus closing charge and recovered quantity, allocated to product
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_facility_utilities`
+- Sources: `dairy-pefcr-2025`
 
 ### Process: Cleaning, product-loss control, and wastewater handling (`sanitation_and_wastewater`)
 

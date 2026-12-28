@@ -547,23 +547,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_waste_records`
 - 来源：
 
-##### 基本流
-
-###### 工厂制冷剂排放（`refrigerant_emissions`）
-
-根据服务于产品的冷却系统之已核实补加、回收、库存变化和设备记录计算直接制冷剂排放。
-
-- 选定流：制冷剂特定的基本排放流
-- 流属性/单位：Mass / kg
-- 数量规则：依据采集的维护及库存记录按制冷剂计算损失
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：由采集记录计算（`calculated_from_collection`）
-- 采集协议：`cp_refrigerant_records`
-- 来源：`eu-pef-2021`
-
 #### 输出
 
 ##### 产品流
@@ -590,6 +573,21 @@ sync_with: pcr.en-US.md
 ##### 废物流
 
 ##### 基本流
+
+###### 工厂制冷剂排放（`refrigerant_emissions`）
+
+根据服务于产品的冷却系统之已核实补加、回收、库存变化和设备记录计算直接制冷剂排放。
+
+- 选定流：制冷剂特定的基本排放流
+- 流属性/单位：Mass / kg
+- 数量规则：依据采集的维护及库存记录按制冷剂计算损失
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_refrigerant_records`
+- 来源：`eu-pef-2021`
 
 ### 过程：清洗及场内废水或废物处理（`cleaning_wastewater`）
 

@@ -431,33 +431,6 @@ sync_with: pcr.en-US.md
   - 基准类型：过程输出（`process_output`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
-##### 基本流
-
-###### 直接水体排放和逃逸（`direct_waterborne_emissions_and_escapes`）
-
-本行记录直接排入环境的营养盐、悬浮固体、处理残留和已知逃逸。
-
-原始记录基准　每 1,000 kg 市场化参考产品。
-
-- 选定流：Site-specific waterborne emission or escape flow selected from foreground records
-- 流属性/单位：Mass, count, or concentration-load / kg, g, item, or kg nutrient
-- 数量规则：根据水质记录、排放体积、处理记录、已知逃逸数量和质量平衡校验实测或计算负荷
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：由采集记录计算（`calculated_from_collection`）
-- 采集协议：`cp_water_temperature_salinity_and_discharge_records`
-- 来源：`asc-farm-standard-2025`
-- 数量范围：暂定直接释放筛选估计
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：500
-  - 单位：kg released material/1,000 kg marketable product
-  - 基准：宽泛首轮直接水体释放、固体、营养盐或残留负荷
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
-
 #### 输出
 
 ##### 产品流
@@ -486,6 +459,33 @@ sync_with: pcr.en-US.md
   - 基准类型：过程输出（`process_output`）
   - 证据类型：方法公式（`method_formula`）
   - 来源：`mass-balance-identity`
+
+##### 基本流
+
+###### 直接水体排放和逃逸（`direct_waterborne_emissions_and_escapes`）
+
+本行记录直接排入环境的营养盐、悬浮固体、处理残留和已知逃逸。
+
+原始记录基准　每 1,000 kg 市场化参考产品。
+
+- 选定流：Site-specific waterborne emission or escape flow selected from foreground records
+- 流属性/单位：Mass, count, or concentration-load / kg, g, item, or kg nutrient
+- 数量规则：根据水质记录、排放体积、处理记录、已知逃逸数量和质量平衡校验实测或计算负荷
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_water_temperature_salinity_and_discharge_records`
+- 来源：`asc-farm-standard-2025`
+- 数量范围：暂定直接释放筛选估计
+  - 范围角色：默认估计（`default_estimate`）
+  - 下限：0
+  - 上限：500
+  - 单位：kg released material/1,000 kg marketable product
+  - 基准：宽泛首轮直接水体释放、固体、营养盐或残留负荷
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ### 过程：采收、活体暂养、冷藏与包装出货（`harvest_live_holding_chilling_and_packout`）
 

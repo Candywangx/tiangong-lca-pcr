@@ -389,31 +389,6 @@ sync_with: pcr.en-US.md
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Elementary flows
-
-###### 直接水体排放和逃逸（`direct_waterborne_emissions_and_escapes`）
-
-原始记录基准　per 1,000 kg marketable reference product。
-
-- Selected flow: Site-specific waterborne emission or escape flow selected from foreground records
-- Flow property / unit: Mass, count, or concentration-load / kg, g, item, or kg nutrient
-- Amount rule: 根据水质记录、排水量、处理记录、已知逃逸只数和质量平衡核算的实测或计算负荷
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: 每 1 kg 参考流
-- Basis kind: 参考流（`reference_flow`）
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_water_temperature_salinity_and_discharge_records`
-- Sources: `asc-farm-standard-2025`, `vliz-sea-based-container-culture-2022`
-- Range: 暂定直接释放筛查估算
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 500
-  - Unit: kg released material/1,000 kg marketable product
-  - Basis: 直接水体释放、固体、营养物或残留物负荷的宽泛首轮估算
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
 #### Outputs
 
 ##### Product flows
@@ -440,6 +415,31 @@ sync_with: pcr.en-US.md
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Method formula (`method_formula`)
   - Sources: `noaa-field-growout-lobster-2013`, `asc-farm-standard-2025`
+
+##### Elementary flows
+
+###### 直接水体排放和逃逸（`direct_waterborne_emissions_and_escapes`）
+
+原始记录基准　per 1,000 kg marketable reference product。
+
+- Selected flow: Site-specific waterborne emission or escape flow selected from foreground records
+- Flow property / unit: Mass, count, or concentration-load / kg, g, item, or kg nutrient
+- Amount rule: 根据水质记录、排水量、处理记录、已知逃逸只数和质量平衡核算的实测或计算负荷
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_water_temperature_salinity_and_discharge_records`
+- Sources: `asc-farm-standard-2025`, `vliz-sea-based-container-culture-2022`
+- Range: 暂定直接释放筛查估算
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0
+  - Upper: 500
+  - Unit: kg released material/1,000 kg marketable product
+  - Basis: 直接水体释放、固体、营养物或残留物负荷的宽泛首轮估算
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: 采收、活养、冷藏和包装 (`harvest_live_holding_chilling_and_packout`)
 

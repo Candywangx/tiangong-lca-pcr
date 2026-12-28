@@ -281,25 +281,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_yield_waste_rework`
 - 来源：`mass-balance-identity`
 
-##### 基本流
-
-###### PCB 制造直接排放（`pcb_fabrication_direct_releases`）
-
-按已命名物质和接收环境区室记录场址处理后的实测空气和水直接排放；绝不得仅由采购化学品质量推断。
-
-原始记录基准　发往卡组装的验收合格裸 PCB 质量。
-
-- 选定流：数据集构建时选择的物质和区室特定基本流
-- 流属性/单位：Mass / `kg`
-- 数量规则：报告期场址监测值或符合要求的工程计算值
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_water_emissions`
-- 来源：`eu-pef-2021-2279`
-
 #### 输出
 
 ##### 产品流
@@ -324,6 +305,23 @@ sync_with: pcr.en-US.md
 ##### 废物流
 
 ##### 基本流
+
+###### PCB 制造直接排放（`pcb_fabrication_direct_releases`）
+
+按已命名物质和接收环境区室记录场址处理后的实测空气和水直接排放；绝不得仅由采购化学品质量推断。
+
+原始记录基准　发往卡组装的验收合格裸 PCB 质量。
+
+- 选定流：数据集构建时选择的物质和区室特定基本流
+- 流属性/单位：Mass / `kg`
+- 数量规则：报告期场址监测值或符合要求的工程计算值
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_water_emissions`
+- 来源：`eu-pef-2021-2279`
 
 ### 过程：半导体芯片与封装制造（`semiconductor_package_fabrication`）
 
@@ -367,25 +365,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_yield_waste_rework`
 - 来源：`mass-balance-identity`
 
-##### 基本流
-
-###### 半导体制造直接排放（`semiconductor_direct_releases`）
-
-按物质和区室记录减排处理后的实测排放，包括任何工艺气体销毁依据；不得仅由采购量推导排放。
-
-原始记录基准　发往卡组装的验收合格封装质量或件数，并与质量核对。
-
-- 选定流：数据集构建时选择的物质和区室特定基本流
-- 流属性/单位：Mass / `kg`
-- 数量规则：报告期场址监测值或有凭证的工程计算值
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_water_emissions`
-- 来源：`eu-pef-2021-2279`
-
 #### 输出
 
 ##### 产品流
@@ -410,6 +389,23 @@ sync_with: pcr.en-US.md
 ##### 废物流
 
 ##### 基本流
+
+###### 半导体制造直接排放（`semiconductor_direct_releases`）
+
+按物质和区室记录减排处理后的实测排放，包括任何工艺气体销毁依据；不得仅由采购量推导排放。
+
+原始记录基准　发往卡组装的验收合格封装质量或件数，并与质量核对。
+
+- 选定流：数据集构建时选择的物质和区室特定基本流
+- 流属性/单位：Mass / `kg`
+- 数量规则：报告期场址监测值或有凭证的工程计算值
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_water_emissions`
+- 来源：`eu-pef-2021-2279`
 
 ### 过程：印制板组装（`printed_board_assembly`）
 
@@ -470,25 +466,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_yield_waste_rework`
 - 来源：`ipc-jstd001j-a610j-2024`; `mass-balance-identity`
 
-##### 基本流
-
-###### 组装直接排放（`pcba_direct_releases`）
-
-在发生时按物质和区室记录焊接、清洗和涂覆的实测或许可排放。
-
-原始记录基准　验收合格 PCBA 质量。
-
-- 选定流：数据集构建时选择的物质和区室特定基本流
-- 流属性/单位：Mass / `kg`
-- 数量规则：场址监测值或有凭证的工程计算值，并扣除被捕集且送处理的废物
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_water_emissions`
-- 来源：`ipc-jstd001j-a610j-2024`
-
 #### 输出
 
 ##### 产品流
@@ -513,6 +490,23 @@ sync_with: pcr.en-US.md
 ##### 废物流
 
 ##### 基本流
+
+###### 组装直接排放（`pcba_direct_releases`）
+
+在发生时按物质和区室记录焊接、清洗和涂覆的实测或许可排放。
+
+原始记录基准　验收合格 PCBA 质量。
+
+- 选定流：数据集构建时选择的物质和区室特定基本流
+- 流属性/单位：Mass / `kg`
+- 数量规则：场址监测值或有凭证的工程计算值，并扣除被捕集且送处理的废物
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_water_emissions`
+- 来源：`ipc-jstd001j-a610j-2024`
 
 ### 过程：散热、机械与接口组装（`thermal_mechanical_interface_assembly`）
 

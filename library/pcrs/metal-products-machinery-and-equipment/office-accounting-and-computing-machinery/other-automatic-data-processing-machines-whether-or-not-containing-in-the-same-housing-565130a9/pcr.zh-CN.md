@@ -275,25 +275,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_waste_rework_and_yield`
 - 来源：`itu-l1410-2024`
 
-##### 基本流
-
-###### 装配直接排放（`assembly_direct_releases`）
-
-按物质和环境介质记录焊接、清洗、涂覆、工艺气体及热管理充注产生的实测或基于来源计算的直接排放。
-
-原始记录基准　每单位已装配机器产出质量。
-
-- 选定流：在具体数据集中选择物质和环境介质特定的基本流
-- 流属性/单位：Mass / kg substance
-- 数量规则：实测排放，或依据采集的耗材用量和有来源因子计算
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：由采集数据计算（`calculated_from_collection`）
-- 采集协议：`cp_consumables_and_energy`
-- 来源：`itu-l1410-2024`
-
 #### 输出
 
 ##### 产品流
@@ -318,6 +299,23 @@ sync_with: pcr.en-US.md
 ##### 废物流
 
 ##### 基本流
+
+###### 装配直接排放（`assembly_direct_releases`）
+
+按物质和环境介质记录焊接、清洗、涂覆、工艺气体及热管理充注产生的实测或基于来源计算的直接排放。
+
+原始记录基准　每单位已装配机器产出质量。
+
+- 选定流：在具体数据集中选择物质和环境介质特定的基本流
+- 流属性/单位：Mass / kg substance
+- 数量规则：实测排放，或依据采集的耗材用量和有来源因子计算
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集数据计算（`calculated_from_collection`）
+- 采集协议：`cp_consumables_and_energy`
+- 来源：`itu-l1410-2024`
 
 ### 过程：固件或软件加载、配置、测试、老化与返工（`configuration_and_testing`）
 

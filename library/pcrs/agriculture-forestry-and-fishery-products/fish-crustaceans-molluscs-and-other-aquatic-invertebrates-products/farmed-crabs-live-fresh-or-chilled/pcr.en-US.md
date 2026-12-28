@@ -446,33 +446,6 @@ Source basis — per 1,000 kg harvest-size crab output.
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Elementary flows
-
-###### Controlled water discharge from grow-out (`controlled_growout_water_discharge`)
-
-This row records controlled pond, tank, cage, pen, RAS, or holding-unit discharge when it leaves the foreground system as an elementary waterborne release.
-
-Source basis — per 1,000 kg harvest-size crab output.
-
-- Selected flow: Controlled aquaculture discharge water; use Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff` for product water balance and select a site-specific elementary water emission flow before reviewed use
-- Flow property / unit: Volume or mass / m3 or kg
-- Amount rule: measured discharge or calculated discharge from intake, exchange, recirculation, retained water, and sludge removal records
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_water_salinity_and_discharge_records`
-- Sources: `asc-farm-standard-2025`, `mass-balance-identity`
-- Range: Controlled discharge QA screening estimate
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 20000
-  - Unit: m3/1,000 kg harvest-size crab output
-  - Basis: broad first-pass controlled water discharge relative to grow-out output
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
 #### Outputs
 
 ##### Product flows
@@ -501,6 +474,31 @@ No additional waste output is specified beyond grow-out mortalities, molts, shel
 ##### Elementary flows
 
 No default elementary output is specified beyond controlled grow-out discharge when applicable.
+
+###### Controlled water discharge from grow-out (`controlled_growout_water_discharge`)
+
+This row records controlled pond, tank, cage, pen, RAS, or holding-unit discharge when it leaves the foreground system as an elementary waterborne release. Select the elementary flow for the actual receiving compartment. Keep supplied water in the input balance and report transfers to treatment separately.
+
+Source basis — per 1,000 kg harvest-size crab output.
+
+- Selected flow: Controlled aquaculture water discharge to the receiving water body
+- Flow property / unit: Volume or mass / m3 or kg
+- Amount rule: measured discharge or calculated discharge from intake, exchange, recirculation, retained water, and sludge removal records
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_water_salinity_and_discharge_records`
+- Sources: `asc-farm-standard-2025`, `mass-balance-identity`
+- Range: Controlled discharge QA screening estimate
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0
+  - Upper: 20000
+  - Unit: m3/1,000 kg harvest-size crab output
+  - Basis: broad first-pass controlled water discharge relative to grow-out output
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: Harvest, Live Holding, Chilling, and Pack-out (`harvest_live_holding_chilling_and_packout`)
 

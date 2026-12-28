@@ -551,31 +551,6 @@ sync_with: pcr.en-US.md
   - 基准类型：参考流（`reference_flow`）
   - 证据类型：有依据的估计（`reasoned_estimate`）
 
-##### 基本流
-
-###### 制冷剂泄漏（`post_cook_refrigerant_emissions`）
-
-仅计入前景范围内冷却或冷库设备的泄漏，按制冷剂分列。
-
-- 选定流：按制冷剂物质选择空气基本流
-- 流属性/单位：质量 / kg
-- 数量规则：维修记录质量平衡，补充量扣除有记录的回收量
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：基于采集计算（`calculated_from_collection`）
-- 采集协议：`cp_refrigerant_records`
-- 来源：`eu-pef-method-2021`
-- 数量范围：制冷剂泄漏临时核对范围
-  - 范围角色：质量核对范围（`qa_guardrail`）
-  - 下限：0
-  - 上限：0.10
-  - 单位：kg 制冷剂/kg 参考产品
-  - 基准：每 kg 净可食参考产品；按该行原始计量单位筛查，以对应实测或核算数据替代估计
-  - 基准类型：参考流（`reference_flow`）
-  - 证据类型：有依据的估计（`reasoned_estimate`）
-
 #### 输出
 
 ##### 产品流
@@ -614,6 +589,31 @@ sync_with: pcr.en-US.md
   - 下限：0
   - 上限：0.50
   - 单位：kg/kg 参考产品
+  - 基准：每 kg 净可食参考产品；按该行原始计量单位筛查，以对应实测或核算数据替代估计
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：有依据的估计（`reasoned_estimate`）
+
+##### 基本流
+
+###### 制冷剂泄漏（`post_cook_refrigerant_emissions`）
+
+仅计入前景范围内冷却或冷库设备的泄漏，按制冷剂分列。
+
+- 选定流：按制冷剂物质选择空气基本流
+- 流属性/单位：质量 / kg
+- 数量规则：维修记录质量平衡，补充量扣除有记录的回收量
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集计算（`calculated_from_collection`）
+- 采集协议：`cp_refrigerant_records`
+- 来源：`eu-pef-method-2021`
+- 数量范围：制冷剂泄漏临时核对范围
+  - 范围角色：质量核对范围（`qa_guardrail`）
+  - 下限：0
+  - 上限：0.10
+  - 单位：kg 制冷剂/kg 参考产品
   - 基准：每 kg 净可食参考产品；按该行原始计量单位筛查，以对应实测或核算数据替代估计
   - 基准类型：参考流（`reference_flow`）
   - 证据类型：有依据的估计（`reasoned_estimate`）

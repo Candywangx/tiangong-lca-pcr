@@ -154,25 +154,6 @@ Source basis — per accepted electronics assembly delivered to final assembly.
 - Collection protocol: `cp_scrap_and_emissions`
 - Sources: `eu-recommendation-2021-2279`
 
-##### Elementary flows
-
-###### Direct electronics-assembly emissions (`electronics_direct_emissions`)
-
-Record measured or permitted emissions from soldering, cleaning, and other on-site electronics operations when they cross the environmental boundary.
-
-Source basis — per accepted electronics assembly delivered to final assembly.
-
-- Selected flow: Select substance- and compartment-specific elementary flows
-- Flow property / unit: Mass / kg
-- Amount rule: Measured release, mass balance, or documented emission-factor calculation
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_scrap_and_emissions`
-- Sources: `eu-recommendation-2021-2279`
-
 #### Outputs
 
 ##### Product flows
@@ -197,6 +178,23 @@ Source basis — reporting-period accepted output.
 ##### Waste flows
 
 ##### Elementary flows
+
+###### Direct electronics-assembly emissions (`electronics_direct_emissions`)
+
+Record measured or permitted emissions from soldering, cleaning, and other on-site electronics operations when they cross the environmental boundary.
+
+Source basis — per accepted electronics assembly delivered to final assembly.
+
+- Selected flow: Select substance- and compartment-specific elementary flows
+- Flow property / unit: Mass / kg
+- Amount rule: Measured release, mass balance, or documented emission-factor calculation
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_scrap_and_emissions`
+- Sources: `eu-recommendation-2021-2279`
 
 ### Process: Final receiver assembly (`final_assembly`)
 
@@ -257,25 +255,6 @@ Source basis — per 1 kg net accepted finished receiver output.
 - Collection protocol: `cp_scrap_and_emissions`
 - Sources: `eu-recommendation-2021-2279`
 
-##### Elementary flows
-
-###### Direct final-assembly emissions (`assembly_direct_emissions`)
-
-Record on-site emissions from adhesives, cleaning, finishing, and fuel use when they cross the environmental boundary.
-
-Source basis — per 1 kg net accepted finished receiver output.
-
-- Selected flow: Select substance- and compartment-specific elementary flows
-- Flow property / unit: Mass / kg
-- Amount rule: Measured release, mass balance, or documented emission-factor calculation
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_scrap_and_emissions`
-- Sources: `eu-recommendation-2021-2279`
-
 #### Outputs
 
 ##### Product flows
@@ -300,6 +279,23 @@ Output measurement — Measured net accepted finished-product mass. Source basis
 ##### Waste flows
 
 ##### Elementary flows
+
+###### Direct final-assembly emissions (`assembly_direct_emissions`)
+
+Record on-site emissions from adhesives, cleaning, finishing, and fuel use when they cross the environmental boundary.
+
+Source basis — per 1 kg net accepted finished receiver output.
+
+- Selected flow: Select substance- and compartment-specific elementary flows
+- Flow property / unit: Mass / kg
+- Amount rule: Measured release, mass balance, or documented emission-factor calculation
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_scrap_and_emissions`
+- Sources: `eu-recommendation-2021-2279`
 
 ### Process: Functional and power-mode testing (`functional_test`)
 
