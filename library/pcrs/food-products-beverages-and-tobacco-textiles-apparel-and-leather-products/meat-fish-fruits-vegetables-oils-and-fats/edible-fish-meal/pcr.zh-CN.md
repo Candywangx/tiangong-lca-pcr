@@ -355,9 +355,9 @@ sync_with: pcr.en-US.md
 
 按适用条件记录“现场供热用天然气”这一原子交换，并保留对应的计量、归一化和证明记录。
 
-- 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
-- 流属性/单位： Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：计量质量，或使用实测密度和声明低位热值换算的计量体积
+- 选定流：天然气，气态 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：采用声明交接条件下的管道天然气计量体积。若按质量采集，将质量（kg）除以同温度、绝对压力和组成下的实测气体密度（kg/m3）。能量核算另用声明的低位热值。
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 技术特定（`technology_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -1163,9 +1163,9 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 kg 处理的废水或残余物。
 
-- 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
-- 流属性/单位： Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：计量质量，或使用实测密度和声明低位热值换算的计量体积
+- 选定流：天然气，气态 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：采用声明交接条件下的管道天然气计量体积。若按质量采集，将质量（kg）除以同温度、绝对压力和组成下的实测气体密度（kg/m3）。能量核算另用声明的低位热值。
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -1473,11 +1473,11 @@ sync_with: pcr.en-US.md
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_material_mass_balance` | `receipt_preparation`; `stabilization_drying`; `milling_finishing`; `packaging_release` | 原料、中间体、产品、剔除物和残余物 | 地磅、秤、生产、水分及处置记录 | lot_id; species/source; input_mass_kg; output_mass_kg; residual_mass_kg; moisture_fraction; destination; timestamp | 经校准称重、批次核对并保留水分检测。按批汇总并将放行数量归一化至 1 kg 净产品；分别核对湿物质和干物质 | kg; 质量分数 | 每批；每日核对 | 有代表性的连续 12 个月，或较短声明生产期的全部批次 | 归属该产品的全部前景产线和外包步骤 | 每 1 kg 参考流 | 校准记录；实验室结果；批次放行；核对签字 |
-| `cp_utility_records` | `stabilization_drying`; `milling_finishing`; `wastewater_residuals` | 水、电力、燃料、蒸汽和热量 | 仪表、发票、燃料库存和运行小时记录 | meter_id; opening; closing; unit; carrier; lot_or_period; allocation_driver; conversion_factor | 优先分表计量；否则记录物理分配驱动。载体总量除以核对后输出；保留换算 | kg or m3; kWh; MJ; 载体单位 | 仪表间隔或每月，并与生产匹配 | 有代表性的连续 12 个月或声明生产期 | 全部前景设备和共享公用工程 | 每 1 kg 参考流 | 仪表核验；发票；库存核对；分配工作表 |
+| `cp_utility_records` | `stabilization_drying`; `milling_finishing`; `wastewater_residuals` | 水、电力、燃料、蒸汽和热量 | 仪表、发票、燃料库存和运行小时记录 | meter_id; opening; closing; unit; carrier; lot_or_period; allocation_driver; conversion_factor、管道天然气体积或质量、交接温度、绝对压力、组成及换算所用实测密度 | 优先分表计量；否则记录物理分配驱动。载体总量除以核对后输出；保留换算 | kg or m3; kWh; MJ; 载体单位、燃气用 m3 或 kg、密度用 kg/m3 | 仪表间隔或每月，并与生产匹配 | 有代表性的连续 12 个月或声明生产期 | 全部前景设备和共享公用工程 | 每 1 kg 参考流 | 仪表核验；发票；库存核对；分配工作表 |
 | `cp_cold_chain_records` | `receipt_preparation`; `packaging_release` | 冰、储存电力、温度和时长 | 采购、仪表、温度记录仪和库存记录 | ice_mass_kg; electricity_kwh; storage_mass_kg; start_time; end_time; setpoint; measured_temperature | 称量冰；计量电力；保留连续或规定间隔温度记录。可辩护时按质量-时间和温区分配共享电力 | kg; kWh; h; degC | 每批加仪表间隔 | 报告期内全部相关储存 | 服务该产品的全部前景冷藏/冷冻接收和储存 | 每 1 kg 参考流 | 秤/仪表检查；记录仪校准；偏离日志 |
 | `cp_ingredient_records` | `stabilization_drying` | 盐、烟熏处理和其他配料/添加剂 | 批记录和库存领用 | material_id; supplier_lot; mass_kg; batch_id; purpose | 称量每种投入并核对库存。按材料求和并归一化至放行产品 | kg | 每批 | 报告期内全部批次 | 全部声明配方/路线 | 每 1 kg 参考流 | 秤校准；供应商规范；批次授权 |
 | `cp_packaging_records` | `packaging_release` | 直接包装 | 物料清单、采购、库存和包装记录 | material; unit_mass_kg; units_used; scrap_kg; returned_kg | 称量代表性包装单元并核对领用。净领用包装加可归属废料后除以放行产品净质量 | kg | 每种包装形式；每月核对 | 报告期内全部形式 | 参考门口的全部直接包装 | 每 1 kg 参考流 | 秤记录；物料清单；库存核对 |
-| `cp_waste_records` | 所有适用过程 | 废水、残余物、处理投入、回收输出和外运废物 | 仪表、联单、秤、实验室和去向记录 | stream_id; mass_or_volume; moisture; destination; classification; treatment; recovered_product_status | 按流计量；记录密度换算和产品/废物判定。按流和去向汇总；按规定归一化至参考流或处理输出 | kg; m3; 质量分数 | 每次转移或仪表间隔 | 有代表性的连续 12 个月或声明生产期 | 全部前景废物和回收路线 | 每 1 kg 参考流 | 仪表/秤检查；联单；分析；接收文件 |
+| `cp_waste_records` | 所有适用过程 | 废水、残余物、处理投入、回收输出和外运废物 | 仪表、联单、秤、实验室和去向记录 | stream_id; mass_or_volume; moisture; destination; classification; treatment; recovered_product_status、管道天然气体积或质量、交接温度、绝对压力、组成及换算所用实测密度 | 按流计量；记录密度换算和产品/废物判定。按流和去向汇总；按规定归一化至参考流或处理输出 | kg; m3; 质量分数、燃气用 m3 或 kg、密度用 kg/m3 | 每次转移或仪表间隔 | 有代表性的连续 12 个月或声明生产期 | 全部前景废物和回收路线 | 每 1 kg 参考流 | 仪表/秤检查；联单；分析；接收文件 |
 | `cp_emission_records` | `stabilization_drying`; `wastewater_residuals` | 直接分物质排放 | 监测、许可、燃料分析和批准计算记录 | substance; compartment; measured_value; unit; flow_rate; operating_time; factor; source | 可得时采用实测监测；否则记录公式和因子来源。按物质计算并归一化至适用输出 | 物质适用单位 | 监测/许可频率及每个计算期 | 与生产数据相同期间 | 所有可量化的前景排放点和无组织源 | 每 1 kg 参考流 | 实验室 QA；仪器校准；许可报告；计算文件 |
 | `cp_refrigerant_records` | `packaging_release` | 制冷剂损失 | 设备登记、充注、采购、回收和维修记录 | equipment_id; refrigerant; opening_charge_kg; added_kg; recovered_kg; closing_charge_kg; service_date | 按制冷剂做年度或生产期质量平衡。损失 = 期初充注 + 添加 - 回收 - 期末充注；按有文件依据的服务驱动分配 | kg | 每次维修事件和年度平衡 | 与生产数据相同期间 | 服务产品的全部前景含制冷剂设备 | 每 1 kg 参考流 | 技师/维修记录；设备登记；采购和回收记录 |
 

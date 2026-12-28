@@ -558,9 +558,9 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 kg 熏制章鱼产出。
 
-- 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
-- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：计量该路线实际燃烧的气态天然气；未使用时不适用，且不得与其他燃料合并
+- 选定流：天然气，气态 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：采用声明交接条件下的管道天然气计量体积。若按质量采集，将质量（kg）除以同温度、绝对压力和组成下的实测气体密度（kg/m3）。只计入本路线实际消耗的燃料。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
 - 归一化基准：每 1 kg 参考流
@@ -851,9 +851,9 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 kg 干制章鱼产出。
 
-- 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
-- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：计量该路线实际燃烧的气态天然气；未使用时不适用，且不得与其他燃料合并
+- 选定流：天然气，气态 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：采用声明交接条件下的管道天然气计量体积。若按质量采集，将质量（kg）除以同温度、绝对压力和组成下的实测气体密度（kg/m3）。只计入本路线实际消耗的燃料。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
 - 归一化基准：每 1 kg 参考流
@@ -1791,7 +1791,7 @@ sync_with: pcr.en-US.md
 | `cp_smoked_route` | `smoked_route` | 盐、盐水、水、木片、电力、蒸汽、灰和熏制残余物 | 配方、仪表、领用和烟气记录 | lot_id; salt; brine; water; wood_species; wood_moisture; electricity; steam; ash; process_time; temperature | 每批分别核对每种材料和公用工程。烟材、电力、蒸汽和燃料不得合并。 | kg; kWh; hour; degree Celsius | 每批 | 与质量衡算相同。 | 每条熏制线。 | 每 1 kg 参考流 | 批准配方、仪表校准和材料台账。 |
 | `cp_dried_route` | `dried_route` | 干燥电力、蒸汽、水分和不合格品 | 仪表、含水率检测、干燥机和批次日志 | lot_id; inlet_mass; outlet_mass; inlet_moisture; outlet_moisture; electricity; steam; time; temperature; reject_mass | 计量公用工程并逐批闭合水分衡算。以相容含水率测量计算去除水。 | kg; kWh; percent | 每批 | 与质量衡算相同。 | 每台干燥机。 | 每 1 kg 参考流 | 仪表和水分方法 QA。 |
 | `cp_salted_brined_route` | `salted_brined_route` | 盐、水、盐水和每种添加剂 | 配方、秤、仪表和领用记录 | lot_id; route; ingredient_id; quantity; concentration; returned_quantity; reused_brine | 分别核对每种配料和盐水循环。添加剂不得合并，排放盐水不得从投入中净扣。 | kg; percent | 每批 | 与质量衡算相同。 | 每条盐渍/盐水线。 | 每 1 kg 参考流 | 配方批准和秤/仪表校准。 |
-| `cp_combustion_fuels` | `smoked_route`; `dried_route` | 天然气、柴油和 LPG | 燃料表、发票、储罐和钢瓶台账 | equipment_id; fuel_id; quantity; unit; stock_start; stock_end; net_calorific_value; operating_time | 每种实际燃料分别核对至设备和路线。不得使用通用热能或合并燃料行。 | kg; MJ | 每月并分配到批次 | 与路线生产相同。 | 每个现场燃烧源。 | 每 1 kg 参考流 | 仪表、发票和库存核对。 |
+| `cp_combustion_fuels` | `smoked_route`; `dried_route` | 天然气、柴油和 LPG | 燃料表、发票、储罐和钢瓶台账 | equipment_id; fuel_id; quantity; unit; stock_start; stock_end; net_calorific_value; operating_time、管道天然气体积或质量、交接温度、绝对压力、组成及换算所用实测密度 | 每种实际燃料分别核对至设备和路线。不得使用通用热能或合并燃料行。 | kg; MJ、燃气用 m3 或 kg、密度用 kg/m3 | 每月并分配到批次 | 与路线生产相同。 | 每个现场燃烧源。 | 每 1 kg 参考流 | 仪表、发票和库存核对。 |
 | `cp_combustion_emissions` | `smoked_route`; `dried_route` | CO2、CH4、N2O、NOx、SO2、CO 和 PM2.5 | 烟气监测和燃料特定计算 | source_id; pollutant; measured_concentration; gas_flow; fuel_quantity; factor; factor_source; control_efficiency | 优先源特定监测，否则使用有文件依据的燃料和设备特定因子。每种污染物分别计算并反映控制。 | kg | 监测活动或每月计算 | 与燃料记录相同。 | 每个烟囱或直接烟源。 | 每 1 kg 参考流 | 监测 QA、燃料规格和因子来源。 |
 | `cp_refrigerant_balance` | `frozen_route`; `packaging_storage` | 每种制冷剂补充与释放 | 制冷剂台账和维修记录 | equipment_id; refrigerant_id; charge_start; purchases; additions; recovery; charge_end; measured_release | 每种制冷剂身份和设备组分别闭合质量衡算。制冷剂不得合并，也不得假定 R717 与 R404A 同时适用。 | kg | 每次维修并年度闭合 | 与产品数据相同。 | 每个制冷系统。 | 每 1 kg 参考流 | 技师记录和台账核对。 |
 | `cp_packaging_storage` | `packaging_storage` | 每个包装组件、废料、储存用电和储存条件 | BOM、领用、包装数量、库房仪表和日志 | component_id; flow_uuid; mass; units; scrap; destination; stored_mass; temperature; start; end; electricity | 分别核对每个组件，并按相容温区质量-时间分配储存用电。不得使用合并包装材料或包装废料行。 | kg; kWh; day | 每包装活动和每月 | 与产品数据相同。 | 所有包装线和储存室。 | 每 1 kg 参考流 | BOM 版本、库存核对和温度日志。 |

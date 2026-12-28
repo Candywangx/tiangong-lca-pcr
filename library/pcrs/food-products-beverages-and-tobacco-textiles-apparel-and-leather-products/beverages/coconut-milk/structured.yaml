@@ -501,14 +501,14 @@ process_inventory:
             ranges: []
         - row_id: preservation_natural_gas
           role: "Natural gas for on-site preservation heat"
-          name: "Natural gas in the gaseous state"
+          name: "Natural gas, gaseous"
           flow_type: "product"
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
           description: "Record pipeline natural gas combusted on site for thermal treatment or hot-water generation. Use zero only when fuel and equipment records demonstrate that natural gas was not used."
           amount:
-            expression: "metered fuel mass, or metered volume converted with measured density and declared net calorific value"
+            expression: "Use metered pipeline gas at the declared handover conditions. For mass records, divide kg by the measured gas density (kg/m3) at the same temperature, absolute pressure and composition. Use the declared net calorific value separately for energy accounting."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
@@ -906,9 +906,9 @@ dataset_production:
       process_id: "all_production_processes"
       flow_role: "electricity and thermal energy"
       record_type: "utility meters, fuel invoices, and equipment runtime"
-      raw_fields: "carrier; meter start/end; purchased amount; equipment power; runtime; production quantity; recovered energy"
+      raw_fields: "carrier; meter start/end; purchased amount; equipment power; runtime; production quantity; recovered energy, pipeline gas volume or mass, handover temperature, absolute pressure, composition and measured density for conversion"
       collection_method: "submeters preferred; otherwise documented engineering calculation. assign direct meters first; allocate shared use by causal runtime, throughput, or measured demand"
-      unit: "kWh; MJ; carrier unit"
+      unit: "kWh; MJ; carrier unit, gas in m3 or kg, density in kg/m3"
       frequency: "batch, shift, or monthly"
       temporal_coverage: "representative 12-month period or justified campaign"
       site_scope: "all foreground equipment and shared utilities"
@@ -1135,7 +1135,7 @@ data_sources:
     used_for: "Process map and inventory boundary, primary foreground data, allocation hierarchy, uncertainty disclosure, and technological, geographical, temporal, completeness, and reliability data-quality indicators"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:78069d0fb9b28827923d354b235f7f5e38ab821d1122d20940b8489b4f0d490b"
+  source_sha256: "sha256:526b073bfacd5db5a8d0443f653cbd9fb8a3e407b298ae837d848e9a189f284f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5793"
@@ -1186,15 +1186,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36701"
+    - unit_id: "normative_36846"
       family: "allocation"
       span:
         start:
-          offset: 36701
+          offset: 36846
           line: 714
           column: 1
         end:
-          offset: 38176
+          offset: 38321
           line: 723
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | separable_processes_and_products | Avoid allocation wherever possible by subdividing preparation, extraction, formulation, filling, utility, and treatment operations using directly measured batch, meter, runtime, or mass-balance records. | `ghg-protocol-product-standard-2011` |\n| `allocation_physical` | unavoidable_shared_burdens | When subdivision is not feasible, allocate shared burdens using a causal physical relationship. For coconut extract and solid co-products, consider dry matter or another composition-linked basis before wet mass because added water can distort causality. | `ghg-protocol-product-standard-2011` |\n| `allocation_other_relationship` | no_defensible_physical_relationship | When no defensible physical relationship exists, use economic or another documented relationship, state the data period and prices or parameters, and report a sensitivity comparison with a plausible physical basis. | `ghg-protocol-product-standard-2011` |\n| `allocation_waste_and_co_product_status` | coconut_residues_and_recovered_outputs | Classify each residue as waste, internal recovery, or co-product according to its actual destination. Do not assign avoided-burden credit within the gate-to-gate inventory unless an explicit system-expansion model and displaced product are documented. | `ghg-protocol-product-standard-2011` |\n\n"
@@ -1214,11 +1214,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36701
+              offset: 36846
               line: 714
               column: 1
             end:
-              offset: 36741
+              offset: 36886
               line: 714
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1234,15 +1234,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49225"
+    - unit_id: "normative_49524"
       family: "validation"
       span:
         start:
-          offset: 49225
+          offset: 49524
           line: 765
           column: 1
         end:
-          offset: 51925
+          offset: 52224
           line: 779
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference_product | The reference output must use Coconut milk UUID `683e1059-d269-4198-a67d-f306a86bcf8d`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and 1 kg net product excluding packaging. |  |\n| `validate_scope_identity` | product_category | The product description must identify a dilute coconut-endosperm emulsion intended as a beverage and must not represent cooking coconut milk or cream, coconut water, fermented product, or a non-coconut-dominant mixed beverage. | `un-cpc-v3-explanatory-notes-2025` |\n| `validate_starting_condition` | foreground_boundary | The dataset must declare whether whole coconuts, kernel, extract, or another coconut base enters the foreground boundary and must link upstream datasets for all preceding operations. | `fao-coconut-postharvest-1999`; `ghg-protocol-product-standard-2011` |\n| `validate_qualifiers` | reference_flow_metadata | Every required qualifier in section 3 must be present and consistent with the formulation, process route, packaging, and market state. |  |\n| `validate_process_and_mass_balance` | foreground_inventory | Required process sections, intermediate transfers, released product, residues, wastewater, and losses must reconcile within the site's documented tolerance; unexplained differences must be disclosed and investigated. | `ghg-protocol-product-standard-2011` |\n| `validate_water_and_hygiene_records` | food_contact_and_preservation | Product-contact water quality, preservation time and temperature or validated alternative parameters, packaging release, and processing records must be retained for the represented production period. | `codex-cxc-1-1969` |\n| `validate_allocation` | shared_processes_and_co_products | Allocation must follow the section 7 hierarchy, use consistent factors for similar flows, and disclose co-product status, factor data, and sensitivity when an alternative relationship is used. | `ghg-protocol-product-standard-2011` |\n| `validate_provisional_ranges` | reasoned_estimate_ranges | Provisional ranges are screening aids only; values outside them require review, while values inside them still require foreground evidence. Publication review must replace or explicitly accept every material reasoned estimate. |  |\n| `validate_data_quality` | published_foreground_dataset | The data package must report technological, geographical, temporal, completeness, and reliability evidence for significant processes and identify improvement actions for material gaps. | `ghg-protocol-product-standard-2011` |\n\n"
@@ -1262,11 +1262,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49225
+              offset: 49524
               line: 765
               column: 1
             end:
-              offset: 49247
+              offset: 49546
               line: 765
               column: 23
           text: "## 9. Validation Rules"
@@ -1338,170 +1338,170 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_36701"
+      unit_id: "normative_36846"
       source_span:
         start:
-          offset: 36814
+          offset: 36959
           line: 718
           column: 1
         end:
-          offset: 37115
+          offset: 37260
           line: 718
           column: 302
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_36701"
+      unit_id: "normative_36846"
       source_span:
         start:
-          offset: 37116
+          offset: 37261
           line: 719
           column: 1
         end:
-          offset: 37465
+          offset: 37610
           line: 719
           column: 350
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_36701"
+      unit_id: "normative_36846"
       source_span:
         start:
-          offset: 37466
+          offset: 37611
           line: 720
           column: 1
         end:
-          offset: 37795
+          offset: 37940
           line: 720
           column: 330
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_and_co_product_status"
       identity_kind: "explicit"
-      unit_id: "normative_36701"
+      unit_id: "normative_36846"
       source_span:
         start:
-          offset: 37796
+          offset: 37941
           line: 721
           column: 1
         end:
-          offset: 38174
+          offset: 38319
           line: 721
           column: 379
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_49225"
+      unit_id: "normative_49524"
       source_span:
         start:
-          offset: 49320
+          offset: 49619
           line: 769
           column: 1
         end:
-          offset: 49614
+          offset: 49913
           line: 769
           column: 295
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope_identity"
       identity_kind: "explicit"
-      unit_id: "normative_49225"
+      unit_id: "normative_49524"
       source_span:
         start:
-          offset: 49615
+          offset: 49914
           line: 770
           column: 1
         end:
-          offset: 49929
+          offset: 50228
           line: 770
           column: 315
     - pointer: "/validation_rules/2"
       rule_id: "validate_starting_condition"
       identity_kind: "explicit"
-      unit_id: "normative_49225"
+      unit_id: "normative_49524"
       source_span:
         start:
-          offset: 49930
+          offset: 50229
           line: 771
           column: 1
         end:
-          offset: 50241
+          offset: 50540
           line: 771
           column: 312
     - pointer: "/validation_rules/3"
       rule_id: "validate_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_49225"
+      unit_id: "normative_49524"
       source_span:
         start:
-          offset: 50242
+          offset: 50541
           line: 772
           column: 1
         end:
-          offset: 50433
+          offset: 50732
           line: 772
           column: 192
     - pointer: "/validation_rules/4"
       rule_id: "validate_process_and_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_49225"
+      unit_id: "normative_49524"
       source_span:
         start:
-          offset: 50434
+          offset: 50733
           line: 773
           column: 1
         end:
-          offset: 50754
+          offset: 51053
           line: 773
           column: 321
     - pointer: "/validation_rules/5"
       rule_id: "validate_water_and_hygiene_records"
       identity_kind: "explicit"
-      unit_id: "normative_49225"
+      unit_id: "normative_49524"
       source_span:
         start:
-          offset: 50755
+          offset: 51054
           line: 774
           column: 1
         end:
-          offset: 51050
+          offset: 51349
           line: 774
           column: 296
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_49225"
+      unit_id: "normative_49524"
       source_span:
         start:
-          offset: 51051
+          offset: 51350
           line: 775
           column: 1
         end:
-          offset: 51345
+          offset: 51644
           line: 775
           column: 295
     - pointer: "/validation_rules/7"
       rule_id: "validate_provisional_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_49225"
+      unit_id: "normative_49524"
       source_span:
         start:
-          offset: 51346
+          offset: 51645
           line: 776
           column: 1
         end:
-          offset: 51638
+          offset: 51937
           line: 776
           column: 293
     - pointer: "/validation_rules/8"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_49225"
+      unit_id: "normative_49524"
       source_span:
         start:
-          offset: 51639
+          offset: 51938
           line: 777
           column: 1
         end:
-          offset: 51923
+          offset: 52222
           line: 777
           column: 285
   diagnostics:
@@ -1531,26 +1531,26 @@ normative_context:
           column: 223
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36701"
+      unit_id: "normative_36846"
       source_span:
         start:
-          offset: 36701
+          offset: 36846
           line: 714
           column: 1
         end:
-          offset: 36741
+          offset: 36886
           line: 714
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49225"
+      unit_id: "normative_49524"
       source_span:
         start:
-          offset: 49225
+          offset: 49524
           line: 765
           column: 1
         end:
-          offset: 49247
+          offset: 49546
           line: 765
           column: 23
 projection_metadata:
@@ -1560,5 +1560,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:78069d0fb9b28827923d354b235f7f5e38ab821d1122d20940b8489b4f0d490b"
-  generated_content_sha256: "sha256:78e9a0b4c4fa96475a4114759cfcef32555cc446c59ec862ecbed767010bbb7b"
+    sha256: "sha256:526b073bfacd5db5a8d0443f653cbd9fb8a3e407b298ae837d848e9a189f284f"
+  generated_content_sha256: "sha256:00d5f3039b634d9c72de2c6ded9b8ed9cb613c514905b99c9fd1b75987ccea3b"

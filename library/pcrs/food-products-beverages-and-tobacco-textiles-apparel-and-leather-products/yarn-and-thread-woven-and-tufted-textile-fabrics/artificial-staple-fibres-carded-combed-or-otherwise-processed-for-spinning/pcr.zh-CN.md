@@ -492,22 +492,11 @@ sync_with: pcr.en-US.md
 
 ###### 天然气投入（`natural_gas_input`）
 
-原子流名称：Natural gas in the gaseous state; consumption mix; pipeline supplied。方向与流类型由所在标题继承。适用条件：仅当声明路线实际使用或产生这一具体原子流时适用。数量基准：每 1 kg 工厂门口输出。数据源 ID：采集协议 `cp_atomic_inventory_records`。UUID 状态：未解析；评审使用前须映射至一个 Tiangong 原子流。来源 ID 或状态：`cp_atomic_inventory_records`；候选范围为可替换的推理估算。
+计入前景边界内生产设备或现场公用工程消耗的管道天然气。
 
-- flow_name: Natural gas in the gaseous state; consumption mix; pipeline supplied
-- direction: input
-- flow_type: product
-- applicability: 仅当声明路线实际使用或产生这一具体原子流时适用
-- quantity_basis: 每 1 kg 工厂门口已加工人工短纤维
-- unit: kg
-- value_or_formula_or_rule: 计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
-- range_or_uncertainty: 0–1 kg/kg factory-gate output
-- data_source_id: `cp_atomic_inventory_records`
-- source_id_or_status: `cp_atomic_inventory_records`; Tiangong direct-read identity verified 2026-08-12
-- uuid_status: verified by flow-hybrid-search and Tiangong flow get; state_code 100; Product flow; Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; version 01.01.001
-- 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
+- 选定流：天然气，气态 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：采用声明交接条件下的管道天然气计量体积。若按质量采集，将质量（kg）除以同温度、绝对压力和组成下的实测气体密度（kg/m3）。质量筛查仅用于质量记录或按该条件换算得到的质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -2413,7 +2402,7 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_atomic_inventory_records` | `prepared_fibre_gate_to_gate` | 每个原子纤维投入、能源载体、水、供应商配方、包装材料、产品、次级产品、废物、废水和基本流 | 批次、物料清单、仪表、发票、维修、废物、销售和排放记录 | lot_id; fibre_name; supplier; composition; moisture_basis; route_steps; atomic_flow_name; flow_direction; flow_type; Tiangong_uuid_or_unresolved_status; quantity; unit; formulation_SKU; treatment_destination; exhaust_flow; particulate_concentration; operating_time; allocation_driver | 每个原子流和实际路线独立记录；保留计量、供应商 SKU/SDS/TDS、制冷剂维修和排放监测证据。不合并不同纤维、载能体、配方、包装、废物、废水或排放；协调库存和内部返料一次，再归一化 | kg; kWh; Nm3; operating hour; 适用的浓度与排气体积 | 每批次；公用系统按仪表间隔；维修和排放按事件/监测间隔 | 至少连续 12 个代表性月份，较短生产期覆盖全部批次 | 每条纳入生产线和共享服务 | 每 1 kg 参考流 | 校准、仪表、发票、纤维证书、配方、SDS/TDS、包装规范、维修、废物、销售、排放及签署的协调记录 |
+| `cp_atomic_inventory_records` | `prepared_fibre_gate_to_gate` | 每个原子纤维投入、能源载体、水、供应商配方、包装材料、产品、次级产品、废物、废水和基本流 | 批次、物料清单、仪表、发票、维修、废物、销售和排放记录 | lot_id; fibre_name; supplier; composition; moisture_basis; route_steps; atomic_flow_name; flow_direction; flow_type; Tiangong_uuid_or_unresolved_status; quantity; unit; formulation_SKU; treatment_destination; exhaust_flow; particulate_concentration; operating_time; allocation_driver、管道天然气体积或质量、交接温度、绝对压力、组成及换算所用实测密度 | 每个原子流和实际路线独立记录；保留计量、供应商 SKU/SDS/TDS、制冷剂维修和排放监测证据。不合并不同纤维、载能体、配方、包装、废物、废水或排放；协调库存和内部返料一次，再归一化 | kg; kWh; Nm3; operating hour; 适用的浓度与排气体积、燃气用 m3 或 kg、密度用 kg/m3 | 每批次；公用系统按仪表间隔；维修和排放按事件/监测间隔 | 至少连续 12 个代表性月份，较短生产期覆盖全部批次 | 每条纳入生产线和共享服务 | 每 1 kg 参考流 | 校准、仪表、发票、纤维证书、配方、SDS/TDS、包装规范、维修、废物、销售、排放及签署的协调记录 |
 
 ### 计算规则
 

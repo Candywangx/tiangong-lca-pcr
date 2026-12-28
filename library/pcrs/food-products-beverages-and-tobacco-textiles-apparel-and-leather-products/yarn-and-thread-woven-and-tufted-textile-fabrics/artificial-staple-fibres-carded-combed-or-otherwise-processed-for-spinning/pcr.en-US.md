@@ -492,22 +492,11 @@ Atomic flow name: Hot water. Direction and flow type are inherited from the surr
 
 ###### Natural gas in the gaseous state; consumption mix; pipeline supplied input (`natural_gas_input`)
 
-Atomic flow name: Natural gas in the gaseous state; consumption mix; pipeline supplied. Direction and flow type are inherited from the surrounding headings. Applicability: Only when natural gas is consumed within the declared foreground boundary. Quantity basis: per 1 kg factory-gate output unless the amount rule states an intermediate measurement. Data source ID: collection protocol `cp_atomic_inventory_records`. UUID status: verified by flow-hybrid-search and Tiangong flow get; state_code 100; Product flow; Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; version 01.01.001. Source ID or status: `cp_atomic_inventory_records`; Tiangong direct-read identity verified 2026-08-12.
+Include pipeline gas metered for route equipment or on-site utility generation within the declared foreground.
 
-- flow_name: Natural gas in the gaseous state; consumption mix; pipeline supplied
-- direction: input
-- flow_type: product
-- applicability: Only when natural gas is consumed within the declared foreground boundary
-- quantity_basis: per 1 kg factory-gate prepared artificial staple fibres
-- unit: kg
-- value_or_formula_or_rule: Metered natural-gas consumption assigned to route equipment or on-site utility generation included in the foreground
-- range_or_uncertainty: 0–1 kg/kg factory-gate output
-- data_source_id: `cp_atomic_inventory_records`
-- source_id_or_status: `cp_atomic_inventory_records`; Tiangong direct-read identity verified 2026-08-12
-- uuid_status: verified by flow-hybrid-search and Tiangong flow get; state_code 100; Product flow; Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; version 01.01.001
-- Selected flow: Natural gas in the gaseous state; consumption mix; pipeline supplied `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Metered natural-gas consumption assigned to route equipment or on-site utility generation included in the foreground
+- Selected flow: Natural gas, gaseous `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- Amount rule: Use metered pipeline gas at the declared handover conditions. For mass records, divide kg by the measured gas density (kg/m3) at the same temperature, absolute pressure and composition. Apply the kg screen only to mass records or mass reconstructed at those conditions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -2413,7 +2402,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_atomic_inventory_records` | `prepared_fibre_gate_to_gate` | Every atomic fibre-family input, energy carrier, water input, supplier formulation, packaging material, product, secondary product, waste stream, wastewater stream, and elementary release | Lot, batch, bill-of-material, meter, invoice, service, waste-transfer, sales, and emission records | lot_id; fibre_name; supplier; composition; incoming_form; moisture_basis; route_steps; atomic_flow_name; flow_direction; flow_type; Tiangong_uuid_or_unresolved_status; quantity; unit; meter_or_scale_id; formulation_SKU; package_material; product_mass; secondary_product_mass; waste_stream; treatment_destination; exhaust_flow; particulate_concentration; operating_time; allocation_driver | Create one record line per atomic flow and active route; use calibrated mass and utility measurement where practicable, supplier SKU and SDS/TDS for each formulation, service records for each refrigerant, and monitoring or a transparent calculation for releases. Never pool distinct fibre families, carriers, chemicals, packaging materials, wastes, wastewater streams, or emissions; reconcile stock changes and internal rework once, then normalize each atomic row to 1 kg output | kg; kWh; Nm3; operating hour; concentration and exhaust volume as applicable | Each lot or campaign; utilities at meter interval; service and emissions at applicable event or monitoring interval | At least 12 consecutive representative months or every lot when production is shorter | Every included line and shared service, with fibre family and route tags | per 1 kg reference flow | Calibration and meter records, invoices, fibre certificates, recipes, SDS/TDS, packaging specifications, service logs, waste receipts, sales records, emission reports, route sheet, and signed mass/energy reconciliation |
+| `cp_atomic_inventory_records` | `prepared_fibre_gate_to_gate` | Every atomic fibre-family input, energy carrier, water input, supplier formulation, packaging material, product, secondary product, waste stream, wastewater stream, and elementary release | Lot, batch, bill-of-material, meter, invoice, service, waste-transfer, sales, and emission records | lot_id; fibre_name; supplier; composition; incoming_form; moisture_basis; route_steps; atomic_flow_name; flow_direction; flow_type; Tiangong_uuid_or_unresolved_status; quantity; unit; meter_or_scale_id; formulation_SKU; package_material; product_mass; secondary_product_mass; waste_stream; treatment_destination; exhaust_flow; particulate_concentration; operating_time; allocation_driver, pipeline gas volume or mass, handover temperature, absolute pressure, composition and measured density for conversion | Create one record line per atomic flow and active route; use calibrated mass and utility measurement where practicable, supplier SKU and SDS/TDS for each formulation, service records for each refrigerant, and monitoring or a transparent calculation for releases. Never pool distinct fibre families, carriers, chemicals, packaging materials, wastes, wastewater streams, or emissions; reconcile stock changes and internal rework once, then normalize each atomic row to 1 kg output | kg; kWh; Nm3; operating hour; concentration and exhaust volume as applicable, gas in m3 or kg, density in kg/m3 | Each lot or campaign; utilities at meter interval; service and emissions at applicable event or monitoring interval | At least 12 consecutive representative months or every lot when production is shorter | Every included line and shared service, with fibre family and route tags | per 1 kg reference flow | Calibration and meter records, invoices, fibre certificates, recipes, SDS/TDS, packaging specifications, service logs, waste receipts, sales records, emission reports, route sheet, and signed mass/energy reconciliation |
 
 ### Calculation Rules
 

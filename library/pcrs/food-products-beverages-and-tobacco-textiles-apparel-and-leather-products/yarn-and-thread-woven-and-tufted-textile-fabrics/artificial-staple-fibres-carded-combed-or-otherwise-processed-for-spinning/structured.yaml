@@ -453,14 +453,14 @@ process_inventory:
                 source_ids: []
         - row_id: natural_gas_input
           role: "Natural gas in the gaseous state; consumption mix; pipeline supplied input"
-          name: "Natural gas in the gaseous state; consumption mix; pipeline supplied"
+          name: "Natural gas, gaseous"
           flow_type: "product"
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Atomic flow name: Natural gas in the gaseous state; consumption mix; pipeline supplied. Direction and flow type are inherited from the surrounding headings. Applicability: Only when natural gas is consumed within the declared foreground boundary. Quantity basis: per 1 kg factory-gate output unless the amount rule states an intermediate measurement. Data source ID: collection protocol cp_atomic_inventory_records. UUID status: verified by flow-hybrid-search and Tiangong flow get; state_code 100; Product flow; Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; version 01.01.001. Source ID or status: cp_atomic_inventory_records; Tiangong direct-read identity verified 2026-08-12."
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          description: "Include pipeline gas metered for route equipment or on-site utility generation within the declared foreground."
           amount:
-            expression: "Metered natural-gas consumption assigned to route equipment or on-site utility generation included in the foreground"
+            expression: "Use metered pipeline gas at the declared handover conditions. For mass records, divide kg by the measured gas density (kg/m3) at the same temperature, absolute pressure and composition. Apply the kg screen only to mass records or mass reconstructed at those conditions."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -1990,9 +1990,9 @@ dataset_production:
       process_id: "prepared_fibre_gate_to_gate"
       flow_role: "Every atomic fibre-family input, energy carrier, water input, supplier formulation, packaging material, product, secondary product, waste stream, wastewater stream, and elementary release"
       record_type: "Lot, batch, bill-of-material, meter, invoice, service, waste-transfer, sales, and emission records"
-      raw_fields: "lot_id; fibre_name; supplier; composition; incoming_form; moisture_basis; route_steps; atomic_flow_name; flow_direction; flow_type; Tiangong_uuid_or_unresolved_status; quantity; unit; meter_or_scale_id; formulation_SKU; package_material; product_mass; secondary_product_mass; waste_stream; treatment_destination; exhaust_flow; particulate_concentration; operating_time; allocation_driver"
+      raw_fields: "lot_id; fibre_name; supplier; composition; incoming_form; moisture_basis; route_steps; atomic_flow_name; flow_direction; flow_type; Tiangong_uuid_or_unresolved_status; quantity; unit; meter_or_scale_id; formulation_SKU; package_material; product_mass; secondary_product_mass; waste_stream; treatment_destination; exhaust_flow; particulate_concentration; operating_time; allocation_driver, pipeline gas volume or mass, handover temperature, absolute pressure, composition and measured density for conversion"
       collection_method: "Create one record line per atomic flow and active route; use calibrated mass and utility measurement where practicable, supplier SKU and SDS/TDS for each formulation, service records for each refrigerant, and monitoring or a transparent calculation for releases. Never pool distinct fibre families, carriers, chemicals, packaging materials, wastes, wastewater streams, or emissions; reconcile stock changes and internal rework once, then normalize each atomic row to 1 kg output"
-      unit: "kg; kWh; Nm3; operating hour; concentration and exhaust volume as applicable"
+      unit: "kg; kWh; Nm3; operating hour; concentration and exhaust volume as applicable, gas in m3 or kg, density in kg/m3"
       frequency: "Each lot or campaign; utilities at meter interval; service and emissions at applicable event or monitoring interval"
       temporal_coverage: "At least 12 consecutive representative months or every lot when production is shorter"
       site_scope: "Every included line and shared service, with fibre family and route tags"
@@ -2180,7 +2180,7 @@ data_sources:
     used_for: "Intermediate-product mass reference, company-specific foreground records, multi-route representativeness, subdivision and allocation hierarchy, and data-quality framing"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c2c2c26091eb6a8256bd92961834c4ee4103329f1e45df28da44a54583866908"
+  source_sha256: "sha256:06352d36c36eb35446f39d870d1fcf2fa799df1cfb555355803332eb75e97719"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7335"
@@ -2231,16 +2231,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_193533"
+    - unit_id: "normative_192248"
       family: "allocation"
       span:
         start:
-          offset: 193533
-          line: 2399
+          offset: 192248
+          line: 2388
           column: 1
         end:
-          offset: 194838
-          line: 2408
+          offset: 193553
+          line: 2397
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | All foreground operations | Avoid allocation by separately metering or subdividing routes, fibre families, products, and equipment wherever practicable. | `eu-environmental-footprint-2021` |\n| `allocation_internal_rework` | Fibre returned within the same production system | Treat clean internal rework as an internal loop: record its mass for balance and quality control, but do not create a second input burden, output credit, or co-product. | `eu-textiles-bat-2022` |\n| `allocation_secondary_fibre` | Saleable noil or other secondary fibre | First apply physical subdivision; if subdivision is not possible, use a documented causal physical relationship, and use economic allocation only when no defensible physical relationship exists. Record mass, quality, destination, price period, and sensitivity to the chosen method. | `eu-environmental-footprint-2021` |\n| `allocation_waste` | Waste, recycling, recovery, and disposal | Do not allocate production burdens to waste merely because it is collected; model treatment and any recycling convention consistently with the goal and scope and disclose it. | `eu-textiles-bat-2022`; `eu-environmental-footprint-2021` |\n\n"
       headings:
@@ -2259,12 +2259,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 193533
-              line: 2399
+              offset: 192248
+              line: 2388
               column: 1
             end:
-              offset: 193573
-              line: 2399
+              offset: 192288
+              line: 2388
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2279,16 +2279,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_201634"
+    - unit_id: "normative_200503"
       family: "validation"
       span:
         start:
-          offset: 201634
-          line: 2441
+          offset: 200503
+          line: 2430
           column: 1
         end:
-          offset: 204699
-          line: 2457
+          offset: 203568
+          line: 2446
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Require product UUID `4f65996d-819a-4b51-8c1a-e3c3ecaa96b2`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, reference amount 1, and unit kg. |  |\n| `validate_required_qualifiers` | Product metadata | Fail conformance when fibre family, composition, input and output state, route, moisture basis, finish condition, site, geography, production period, allocation, or packaging state is missing. | `eu-textile-fibre-names-1007-2011` |\n| `validate_artificial_not_synthetic` | Category scope | Reject a dataset that uses only synthetic fibres or fails to establish a non-synthetic artificial fibre identity; blends shall report every component and remain within the declared product scope. | `eu-textile-fibre-names-1007-2011`; `un-cpc-3-0-2025` |\n| `validate_route_gate` | Process map | Require receipt/opening/blending, packing/dispatch, and at least one qualifying preparation path: carding, combing after carding, or a specifically named other spinning-preparation operation. | `hse-textile-machinery-standards` |\n| `validate_no_unconditional_average` | Aggregation | Reject an unqualified average across materially different fibre families or routes; any combined result shall expose component inventories, production weights, geography, and period. | `eu-environmental-footprint-2021` |\n| `validate_mass_basis` | Mass balance | Require input and output moisture bases, consistent reporting periods, stock change, internal rework, secondary fibre, waste, and unexplained imbalance disclosure. | `eu-textiles-bat-2022` |\n| `validate_environmental_crossings` | Emissions and waste | Require recorded or justified-not-applicable particulate, collected dust, fibre waste, packaging waste, water, wastewater, chemicals, and chemical waste for every active route. | `eu-textiles-bat-2022`; `hse-textile-dust-guidance` |\n| `validate_allocation` | Multi-output operations | Require subdivision where practicable and a documented causal physical or, only when necessary, economic allocation method with mass, quality, destination, price period, and sensitivity for saleable secondary fibre. | `eu-environmental-footprint-2021` |\n| `validate_estimates` | Provisional quantitative ranges | Flag every `reasoned_estimate` as provisional; active or published use requires replacement by reviewed evidence or explicit reviewer acceptance and disclosure. |  |\n| `validate_uuid_limit` | Inventory identity | Fail if an unverified UUID is assigned to a non-reference flow or if the exact generic product UUID is treated as route-specific evidence. |  |\n| `validate_atomic_flows` | Process inventory | Each inventory row shall represent one specific fibre, one energy carrier, one supplier formulation, one packaging material, one product, one waste stream, one wastewater stream, or one elementary flow; reject collection-type placeholder flows. | `eu-textiles-bat-2022` |\n\n"
       headings:
@@ -2307,12 +2307,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 201634
-              line: 2441
+              offset: 200503
+              line: 2430
               column: 1
             end:
-              offset: 201656
-              line: 2441
+              offset: 200525
+              line: 2430
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2383,197 +2383,197 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_193533"
+      unit_id: "normative_192248"
       source_span:
         start:
-          offset: 193646
-          line: 2403
+          offset: 192361
+          line: 2392
           column: 1
         end:
-          offset: 193859
-          line: 2403
+          offset: 192574
+          line: 2392
           column: 214
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_rework"
       identity_kind: "explicit"
-      unit_id: "normative_193533"
+      unit_id: "normative_192248"
       source_span:
         start:
-          offset: 193860
-          line: 2404
+          offset: 192575
+          line: 2393
           column: 1
         end:
-          offset: 194139
-          line: 2404
+          offset: 192854
+          line: 2393
           column: 280
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_secondary_fibre"
       identity_kind: "explicit"
-      unit_id: "normative_193533"
+      unit_id: "normative_192248"
       source_span:
         start:
-          offset: 194140
-          line: 2405
+          offset: 192855
+          line: 2394
           column: 1
         end:
-          offset: 194533
-          line: 2405
+          offset: 193248
+          line: 2394
           column: 394
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste"
       identity_kind: "explicit"
-      unit_id: "normative_193533"
+      unit_id: "normative_192248"
       source_span:
         start:
-          offset: 194534
-          line: 2406
+          offset: 193249
+          line: 2395
           column: 1
         end:
-          offset: 194836
-          line: 2406
+          offset: 193551
+          line: 2395
           column: 303
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_201634"
+      unit_id: "normative_200503"
       source_span:
         start:
-          offset: 201729
-          line: 2445
+          offset: 200598
+          line: 2434
           column: 1
         end:
-          offset: 201987
-          line: 2445
+          offset: 200856
+          line: 2434
           column: 259
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_201634"
+      unit_id: "normative_200503"
       source_span:
         start:
-          offset: 201988
-          line: 2446
+          offset: 200857
+          line: 2435
           column: 1
         end:
-          offset: 202273
-          line: 2446
+          offset: 201142
+          line: 2435
           column: 286
     - pointer: "/validation_rules/2"
       rule_id: "validate_artificial_not_synthetic"
       identity_kind: "explicit"
-      unit_id: "normative_201634"
+      unit_id: "normative_200503"
       source_span:
         start:
-          offset: 202274
-          line: 2447
+          offset: 201143
+          line: 2436
           column: 1
         end:
-          offset: 202584
-          line: 2447
+          offset: 201453
+          line: 2436
           column: 311
     - pointer: "/validation_rules/3"
       rule_id: "validate_route_gate"
       identity_kind: "explicit"
-      unit_id: "normative_201634"
+      unit_id: "normative_200503"
       source_span:
         start:
-          offset: 202585
-          line: 2448
+          offset: 201454
+          line: 2437
           column: 1
         end:
-          offset: 202854
-          line: 2448
+          offset: 201723
+          line: 2437
           column: 270
     - pointer: "/validation_rules/4"
       rule_id: "validate_no_unconditional_average"
       identity_kind: "explicit"
-      unit_id: "normative_201634"
+      unit_id: "normative_200503"
       source_span:
         start:
-          offset: 202855
-          line: 2449
+          offset: 201724
+          line: 2438
           column: 1
         end:
-          offset: 203129
-          line: 2449
+          offset: 201998
+          line: 2438
           column: 275
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_basis"
       identity_kind: "explicit"
-      unit_id: "normative_201634"
+      unit_id: "normative_200503"
       source_span:
         start:
-          offset: 203130
-          line: 2450
+          offset: 201999
+          line: 2439
           column: 1
         end:
-          offset: 203361
-          line: 2450
+          offset: 202230
+          line: 2439
           column: 232
     - pointer: "/validation_rules/6"
       rule_id: "validate_environmental_crossings"
       identity_kind: "explicit"
-      unit_id: "normative_201634"
+      unit_id: "normative_200503"
       source_span:
         start:
-          offset: 203362
-          line: 2451
+          offset: 202231
+          line: 2440
           column: 1
         end:
-          offset: 203655
-          line: 2451
+          offset: 202524
+          line: 2440
           column: 294
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_201634"
+      unit_id: "normative_200503"
       source_span:
         start:
-          offset: 203656
-          line: 2452
+          offset: 202525
+          line: 2441
           column: 1
         end:
-          offset: 203961
-          line: 2452
+          offset: 202830
+          line: 2441
           column: 306
     - pointer: "/validation_rules/8"
       rule_id: "validate_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_201634"
+      unit_id: "normative_200503"
       source_span:
         start:
-          offset: 203962
-          line: 2453
+          offset: 202831
+          line: 2442
           column: 1
         end:
-          offset: 204186
-          line: 2453
+          offset: 203055
+          line: 2442
           column: 225
     - pointer: "/validation_rules/9"
       rule_id: "validate_uuid_limit"
       identity_kind: "explicit"
-      unit_id: "normative_201634"
+      unit_id: "normative_200503"
       source_span:
         start:
-          offset: 204187
-          line: 2454
+          offset: 203056
+          line: 2443
           column: 1
         end:
-          offset: 204377
-          line: 2454
+          offset: 203246
+          line: 2443
           column: 191
     - pointer: "/validation_rules/10"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_201634"
+      unit_id: "normative_200503"
       source_span:
         start:
-          offset: 204378
-          line: 2455
+          offset: 203247
+          line: 2444
           column: 1
         end:
-          offset: 204697
-          line: 2455
+          offset: 203566
+          line: 2444
           column: 320
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -2602,27 +2602,27 @@ normative_context:
           column: 250
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_193533"
+      unit_id: "normative_192248"
       source_span:
         start:
-          offset: 193533
-          line: 2399
+          offset: 192248
+          line: 2388
           column: 1
         end:
-          offset: 193573
-          line: 2399
+          offset: 192288
+          line: 2388
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_201634"
+      unit_id: "normative_200503"
       source_span:
         start:
-          offset: 201634
-          line: 2441
+          offset: 200503
+          line: 2430
           column: 1
         end:
-          offset: 201656
-          line: 2441
+          offset: 200525
+          line: 2430
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2631,5 +2631,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c2c2c26091eb6a8256bd92961834c4ee4103329f1e45df28da44a54583866908"
-  generated_content_sha256: "sha256:09e59adadca77690e31c54a450b4e2c2fcada9dc8a1173bb4e6b4a7a93860ba7"
+    sha256: "sha256:06352d36c36eb35446f39d870d1fcf2fa799df1cfb555355803332eb75e97719"
+  generated_content_sha256: "sha256:50f56a8cb9bc19e327a4b0a0d73c9bc5397186e421a77ab799be705c756cc571"

@@ -683,14 +683,14 @@ process_inventory:
             ranges: []
         - row_id: smoking_natural_gas
           role: "Natural gas used for smoking heat"
-          name: "natural gas in the gaseous state"
+          name: "Natural gas, gaseous"
           flow_type: "product"
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
           description: "natural gas in the gaseous state is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
-            expression: "measured natural gas combusted for the smoked route; apply only when this fuel is used"
+            expression: "Use metered pipeline gas at the declared handover conditions. For mass records, divide kg by the measured gas density (kg/m3) at the same temperature, absolute pressure and composition. Include only fuel consumed by this route."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
@@ -1024,14 +1024,14 @@ process_inventory:
             ranges: []
         - row_id: drying_natural_gas
           role: "Natural gas used for drying"
-          name: "natural gas in the gaseous state"
+          name: "Natural gas, gaseous"
           flow_type: "product"
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
           description: "natural gas in the gaseous state is recorded as one separate product flow entering Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg dried octopus output."
           amount:
-            expression: "measured natural gas combusted for drying; apply only when this fuel is used"
+            expression: "Use metered pipeline gas at the declared handover conditions. For mass records, divide kg by the measured gas density (kg/m3) at the same temperature, absolute pressure and composition. Include only fuel consumed by this route."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
@@ -2240,9 +2240,9 @@ dataset_production:
       process_id: "smoked_route_dried_route"
       flow_role: "natural gas, diesel and LPG"
       record_type: "fuel meters, invoices, tank and cylinder ledgers"
-      raw_fields: "equipment_id; fuel_id; quantity; unit; stock_start; stock_end; net_calorific_value; operating_time"
+      raw_fields: "equipment_id; fuel_id; quantity; unit; stock_start; stock_end; net_calorific_value; operating_time, pipeline gas volume or mass, handover temperature, absolute pressure, composition and measured density for conversion"
       collection_method: "Reconcile each actual fuel separately to equipment and route. No generic thermal-energy or combined-fuel row."
-      unit: "kg; MJ"
+      unit: "kg; MJ, gas in m3 or kg, density in kg/m3"
       frequency: "monthly with lot allocation"
       temporal_coverage: "Same period as route production."
       site_scope: "Every on-site combustion source."
@@ -2480,7 +2480,7 @@ data_sources:
     used_for: "Fuel-specific CO2, CH4 and N2O calculation method when source measurements are unavailable; no default factor is copied into this PCR."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ade9d2c552305e0c1b10034656f523598c7c0ba7a2522fd707dd0a2e8375056c"
+  source_sha256: "sha256:fd990f1847f71a507ea7999962c0f672a068bc8f660119ebff3d3fe39ea2eb91"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4881"
@@ -2531,15 +2531,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_91694"
+    - unit_id: "normative_91966"
       family: "allocation"
       span:
         start:
-          offset: 91694
+          offset: 91966
           line: 1774
           column: 1
         end:
-          offset: 92402
+          offset: 92674
           line: 1782
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_avoid` | shared or multi-output processes | First avoid allocation by route subdivision and direct metering of each named input, waste and emission. | `eu-pef-2021-2279` |\n| `alloc_physical` | unavoidable shared operations | Use a documented physical causal relation, such as occupied mass-time for a common temperature zone, when subdivision is impossible. | `eu-pef-2021-2279` |\n| `alloc_economic_last_resort` | co-products without defensible physical relation | Use economic allocation only as a last resort and disclose market, price period and sensitivity. | `eu-pef-2021-2279` |\n\n"
@@ -2559,11 +2559,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 91694
+              offset: 91966
               line: 1774
               column: 1
             end:
-              offset: 91734
+              offset: 92006
               line: 1774
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -2579,15 +2579,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_103933"
+    - unit_id: "normative_104359"
       family: "validation"
       span:
         start:
-          offset: 103933
+          offset: 104359
           line: 1824
           column: 1
         end:
-          offset: 105783
+          offset: 106209
           line: 1837
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | reference flow | Require product UUID `5c8cdbc1-2f53-47ac-aa4a-e44125c18761`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, kg, and reference amount 1. | `unstats-cpc-v3-2025` |\n| `val_route_one_of` | route | Require exactly one of `frozen`, `smoked`, `dried`, `salted`, or `in_brine`; reject application of all route rows. | `codex-cxc-52-2003` |\n| `val_route_completeness` | applicable route | Require every applicable named material, electricity row, steam row, actual fuel, refrigerant, waste, product loss and direct pollutant; accept non-applicability only with process evidence. | `codex-cxc-52-2003`; `codex-cxc-68-2009`; `eu-pef-2021-2279` |\n| `val_no_collection_flows` | inventory | Reject a selected flow that is a plural collection, carrier list, material list, utility list, input/output placeholder, or selector instruction. | `eu-pef-2021-2279` |\n| `val_refrigerant_pairing` | freezing and storage | For each actual refrigerant require separate make-up and release rows; do not imply R717 and R404A are both used. | `eu-pef-2021-2279` |\n| `val_wastewater_pollutants` | on-site treatment and discharge | Require separate wastewater, brine, sludge, COD, BOD, TN, TP, TSS and applicable chloride records with sampling point and destination. | `eu-fdm-bat-2019-2031` |\n| `val_mass_balance` | each lot or period | Reconcile inputs, route output, loss, reject, moisture, glaze and brine changes and disclose unexplained imbalance. | `codex-cxc-52-2003` |\n| `val_range_evidence` | any authored range | Reject equal lower/upper empirical ranges and any inferred external range lacking at least two independent, original, boundary-compatible sources. |  |\n\n"
@@ -2607,11 +2607,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 103933
+              offset: 104359
               line: 1824
               column: 1
             end:
-              offset: 103955
+              offset: 104381
               line: 1824
               column: 23
           text: "## 9. Validation Rules"
@@ -2683,144 +2683,144 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_91694"
+      unit_id: "normative_91966"
       source_span:
         start:
-          offset: 91807
+          offset: 92079
           line: 1778
           column: 1
         end:
-          offset: 91987
+          offset: 92259
           line: 1778
           column: 181
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_physical"
       identity_kind: "explicit"
-      unit_id: "normative_91694"
+      unit_id: "normative_91966"
       source_span:
         start:
-          offset: 91988
+          offset: 92260
           line: 1779
           column: 1
         end:
-          offset: 92196
+          offset: 92468
           line: 1779
           column: 209
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_economic_last_resort"
       identity_kind: "explicit"
-      unit_id: "normative_91694"
+      unit_id: "normative_91966"
       source_span:
         start:
-          offset: 92197
+          offset: 92469
           line: 1780
           column: 1
         end:
-          offset: 92400
+          offset: 92672
           line: 1780
           column: 204
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_103933"
+      unit_id: "normative_104359"
       source_span:
         start:
-          offset: 104028
+          offset: 104454
           line: 1828
           column: 1
         end:
-          offset: 104297
+          offset: 104723
           line: 1828
           column: 270
     - pointer: "/validation_rules/1"
       rule_id: "val_route_one_of"
       identity_kind: "explicit"
-      unit_id: "normative_103933"
+      unit_id: "normative_104359"
       source_span:
         start:
-          offset: 104298
+          offset: 104724
           line: 1829
           column: 1
         end:
-          offset: 104467
+          offset: 104893
           line: 1829
           column: 170
     - pointer: "/validation_rules/2"
       rule_id: "val_route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_103933"
+      unit_id: "normative_104359"
       source_span:
         start:
-          offset: 104468
+          offset: 104894
           line: 1830
           column: 1
         end:
-          offset: 104770
+          offset: 105196
           line: 1830
           column: 303
     - pointer: "/validation_rules/3"
       rule_id: "val_no_collection_flows"
       identity_kind: "explicit"
-      unit_id: "normative_103933"
+      unit_id: "normative_104359"
       source_span:
         start:
-          offset: 104771
+          offset: 105197
           line: 1831
           column: 1
         end:
-          offset: 104981
+          offset: 105407
           line: 1831
           column: 211
     - pointer: "/validation_rules/4"
       rule_id: "val_refrigerant_pairing"
       identity_kind: "explicit"
-      unit_id: "normative_103933"
+      unit_id: "normative_104359"
       source_span:
         start:
-          offset: 104982
+          offset: 105408
           line: 1832
           column: 1
         end:
-          offset: 105171
+          offset: 105597
           line: 1832
           column: 190
     - pointer: "/validation_rules/5"
       rule_id: "val_wastewater_pollutants"
       identity_kind: "explicit"
-      unit_id: "normative_103933"
+      unit_id: "normative_104359"
       source_span:
         start:
-          offset: 105172
+          offset: 105598
           line: 1833
           column: 1
         end:
-          offset: 105399
+          offset: 105825
           line: 1833
           column: 228
     - pointer: "/validation_rules/6"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_103933"
+      unit_id: "normative_104359"
       source_span:
         start:
-          offset: 105400
+          offset: 105826
           line: 1834
           column: 1
         end:
-          offset: 105583
+          offset: 106009
           line: 1834
           column: 184
     - pointer: "/validation_rules/7"
       rule_id: "val_range_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_103933"
+      unit_id: "normative_104359"
       source_span:
         start:
-          offset: 105584
+          offset: 106010
           line: 1835
           column: 1
         end:
-          offset: 105781
+          offset: 106207
           line: 1835
           column: 198
   diagnostics:
@@ -2850,26 +2850,26 @@ normative_context:
           column: 205
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_91694"
+      unit_id: "normative_91966"
       source_span:
         start:
-          offset: 91694
+          offset: 91966
           line: 1774
           column: 1
         end:
-          offset: 91734
+          offset: 92006
           line: 1774
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_103933"
+      unit_id: "normative_104359"
       source_span:
         start:
-          offset: 103933
+          offset: 104359
           line: 1824
           column: 1
         end:
-          offset: 103955
+          offset: 104381
           line: 1824
           column: 23
 projection_metadata:
@@ -2879,5 +2879,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ade9d2c552305e0c1b10034656f523598c7c0ba7a2522fd707dd0a2e8375056c"
-  generated_content_sha256: "sha256:50045f65f45a1b03ea1fe42041b8da04367b6709086f5519cc5fcb2bd1eeb2ce"
+    sha256: "sha256:fd990f1847f71a507ea7999962c0f672a068bc8f660119ebff3d3fe39ea2eb91"
+  generated_content_sha256: "sha256:567c735ce2ba851f55d9fbec49ba9800ae77dd7a5c55a032c839b3ed7a64dc59"

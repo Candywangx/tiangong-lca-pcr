@@ -125,7 +125,7 @@ measurement_rules:
       name: "each row native extensive property"
       uuid: ""
     required_unit: "declared row unit"
-    rule: "Keep kg MJ m3 and t*km distinct. Mass/kg constrains the mix reference, not every energy/water/transport input. Silica native volume requires independently measured powder state/density for kg reconciliation."
+    rule: "Keep kg MJ m3 and t*km distinct. Mass/kg constrains the mix reference, not every energy/water/transport input. Report silica fume in kg. Retain measured volume and same-state bulk density for any conversion."
   - id: single_normalization
     applies_to: "all inventory rows"
     required_property_ref:
@@ -272,10 +272,10 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "cf0bbd10-aa7a-42eb-af87-fb8f0915fdaf"
-          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Collect actual delivered volume or weighed dry/as-received mass with independently measured same-state bulk density in cp_material. Physical mass accounting uses the independently determined mass; normalized inventory preserves native volume. Native silica fume is densified CAS69012-64-2, a silicon/ferrosilicon-production by-product; drying/calcination label, at-plant production mix and reference Volume/m3. Use only compatible densified supplied powder, not fumed silica, quartz or silica sol. Record actual moisture, densification and packing/settling state; determine same-state bulk density independently for any mass-volume conversion. Native volume has no permission to import water density or invent a powder density."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use the amorphous silicon or ferrosilicon by-product only when the supplier confirms the densified grade (CAS 69012-64-2). Exclude fumed silica, quartz and silica sol. Weigh the lot on the declared moisture basis. For volume records, measure bulk density independently at the same moisture, compaction and settling state. Never assume a water or generic powder density."
           amount:
-            expression: "Use the sole unit result defined in Section 8 for this row and its tagged manufacturing Q or original service Qc; cp_material. Preserve the actual numerator unit and do not divide again."
+            expression: "Use the weighed mass or V (m3) × measured bulk density (kg/m3) from cp_material. Apply the manufacturing Q normalization in Section 8 once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -2351,7 +2351,7 @@ dataset_production:
   calculation_rules:
     - id: raw_unit_conversion
       applies_to: "all inventory rows"
-      rule: "Convert each raw extensive numerator into its row unit before attribution. kWh*3.6 gives MJ. Sum payload_t*distance_km for actual freight legs. Mass=independently measured same-substance same-state density*volume when actually needed; silica m3 retains its native reference. Integrate true rates over their recorded times only; never multiply an already integrated volume by time. Counts require independently measured article mass/configuration for kg; item and Item(s) alone differ by factor1."
+      rule: "Convert each raw extensive numerator into its row unit before attribution. kWh*3.6 gives MJ. Sum payload_t*distance_km for actual freight legs. Mass=independently measured same-substance same-state density*volume when actually needed. For silica fume use the measured bulk density of the supplied powder. Integrate true rates over their recorded times only; never multiply an already integrated volume by time. Counts require independently measured article mass/configuration for kg; item and Item(s) alone differ by factor1."
       inputs:
         - raw_e
         - raw_units
@@ -2545,7 +2545,7 @@ data_sources:
     used_for: "Only declared attributional multifunctionality context: dedicated actual/virtual subdivision, exchange-specific determining physical causality and genuinely remaining common-gate contemporaneous market-value allocation. General bookkeeping/consistency method, not castable chemistry or predetermined shares; unrelated QFD figure fractions are not adopted."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f52aff27e837be776244d9871bbbae16f16f79d2d719f61f407ce691bc1fa3ba"
+  source_sha256: "sha256:d39d6d15e7709f1d3c2fb3725c89339a9db56be32bd34e57629b833928ac97d9"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6887"
@@ -2596,15 +2596,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_155553"
+    - unit_id: "normative_155146"
       family: "allocation"
       span:
         start:
-          offset: 155553
+          offset: 155146
           line: 1531
           column: 1
         end:
-          offset: 160401
+          offset: 159994
           line: 1542
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_scope | attributional study | Apply this hierarchy only within the declared attributional study and its valid multifunctionality decision context; no unrestricted choice between physical/economic allocation and no consequential substitution or automatic avoided credit. | `ilcd-detailed-guidance-2010` |\n| a_subdivide | each shared operation | First separate dedicated lines campaigns batches tests and services through actual or virtual subdivision and direct assignment. Preserve inherited input vectors and traceable submeter/task records. Lack of metering does not justify an arbitrary share; disclose remaining uncertainty and distortion. | `ilcd-detailed-guidance-2010` |\n| a_physical | each residual exchange | Identify and justify the determining physical causal relationship specific to that exchange: actual power/mixer duty, dedicated ingredient embodiment, observed occupied storage area/volume-time or measured handling work as applicable. A convenient mass share or the same key for every exchange is not established causality. | `ilcd-detailed-guidance-2010` |\n| a_residual | genuine remaining common process | Only after subdivision and determining causality leave a genuine residual, use documented contemporaneous market values of actual co-functions at the same process gate and physical condition. Align grade moisture delivery basis and period; do not use unrelated retail delivered or installed-lining prices. Retain sensitivities and absence of reliable prices as a gap, not fixed fractions. | `ilcd-detailed-guidance-2010` |\n| a_waste | dust rejects packaging and assets | Internal reclaim retains burden and no new procurement; rejects/wastes are not saleable coproducts by default. Evidence of an actual distinct functional output and market is required before coproduct allocation. Never reduce gross physical packaging FG gas or asset stock balances by an LCA/economic share; allocate burdens in a separately linked account. | `jrc-ceramic-bref-2007`; `ilcd-detailed-guidance-2010` |\n| asset_manufacture_conservation | existing capital/reusable manufacture attribution | Within the applicable allocation decision context, original manufacture burden attributed across uses of actual capital equipment or reusable articles already included in foreground production, packaging or observed services uses one persistent same-asset ledger across all crops, products, cohorts, manufacturing/postrelease services, owners and observation periods. D is its supported whole installed service: all realized historical service plus supported remaining service in the same units as actual beneficiary use u; D must be finite and positive. Period capacity, remaining-only capacity, the physical asset/article mass alone, or current-period product Q alone is not D; supported whole-service throughput in mass units may be used when it demonstrates the causal service and matches u. This does not amortize the manufactured reference product over downstream life or change its declared reference gate/Q. The fractions u/D and all previously assigned manufacture shares together must never exceed 1. Changes of window, custody, provider or repair never restart the original manufacture balance. Replacements have distinct identities and only their real new manufacture vectors; actual repair and treatment increments remain separately accounted. Revised capacity evidence requires transparent reconciliation of prior shares and sensitivity, not a fresh ledger. Keep full physical mass and stock movements independent of burden shares. Unknown D, prior shares or beneficiary coverage requires review and no final manufacture-attributed amount; no assumed lifetime, utilization, zero or arbitrary division is permitted. For each existing collection protocol that attributes manufacture of included production, packaging or observed-service assets across uses in this route (excluding amortization of the manufactured reference product itself), additionally retain a durable asset identity, its measured full physical mass and acquisition/installation/retirement stock history, original manufacture burden vector, all historical and current beneficiaries, matched-unit service readings, the evidenced whole installed-service denominator D, supported remaining-service basis and uncertainty, prior assigned shares and remaining original manufacture balance. Carry the ledger across reporting windows and custody/provider changes. Collect actual repair, replacement, recovery and treatment separately; these records do not normalize physical movements or create an additional asset purchase. These are added fields and conservation obligations for the existing applicable protocols, not a new assumed capital inventory. |  |\n\n"
@@ -2624,11 +2624,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 155553
+              offset: 155146
               line: 1531
               column: 1
             end:
-              offset: 155593
+              offset: 155186
               line: 1531
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -2644,15 +2644,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_180061"
+    - unit_id: "normative_179684"
       family: "validation"
       span:
         start:
-          offset: 180061
+          offset: 179684
           line: 1582
           column: 1
         end:
-          offset: 183356
+          offset: 182979
           line: 1593
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | product and process | Check complete dry CAC-bonded alumina-spinel formulation manufacture through first quality release, actual composition supplied forms and application-specific QC. Reject wrong material/bonding family, single-oxide, bought-final-mix-repack and installed-lining substitution. | `almatis-alumina-spinel-castables`; `idem-vesuvius-castable-line-2003`; `trent-factory-castables`; `trent-castable-testing` |\n| v_native | every consuming row | Verify whole native identity including all names aliases CAS route form grade geography medium type properties and reference units, and the complete restriction in its consuming description. Hard conflicts cannot be cured by taxonomy labels. Core unresolved identity is a usability hold; ordinary auxiliary/provider or future measurements alone are not a scientific hold. | `almatis-alumina-spinel-castables`; `idem-vesuvius-castable-line-2003`; `lancaster-refractory-mixing` |\n| v_basis | all denominators and history | Check unique Q with released closing FG included once, all raw/WIP/unassigned inheritance, real failures and no subtraction of released-FG production. Services bind original Qc and H. No Q=0 unit result, double normalization, duplicate supplier ingredient, assumed density/mass per article or retest production. | `idem-vesuvius-castable-line-2003`; `ilcd-detailed-guidance-2010` |\n| v_physical | all physical gates | Check independent total mass relevant elements actual gas/mineral species and water/reaction/phase evidence, gross FG returns/condition changes, each complete packaging ledger and machine/part/fluid stocks. Internal transfers cancel only on consolidation. One residual is not independent chemistry evidence. | `almatis-alumina-spinel-castables`; `idem-vesuvius-castable-line-2003`; `lancaster-refractory-mixing`; `ilcd-detailed-guidance-2010` |\n| v_complete | bilingual content projection and checks | Every applicable actual exchange, raw protocol, unit, one final result, source field and normative/native context must survive in both languages and the typed projection. Unknown amount or applicability is not zero/passing. Schema, fingerprints and finite measurement checks are engineering evidence only, not scientific/translation approval, accepted mapping or publication. | `almatis-alumina-spinel-castables`; `idem-vesuvius-castable-line-2003`; `trent-factory-castables`; `trent-castable-testing`; `jrc-ceramic-bref-2007`; `ilcd-detailed-guidance-2010` |\n| validate_asset_manufacture_conservation | existing capital/reusable manufacture attribution | For every included capital/reusable manufacture attribution verify same-asset continuity, whole installed service in matched units, all historical/current beneficiaries, prior assigned manufacture shares and cumulative share <= 1. Reject a reset by period, cohort, provider, owner or repair. Check distinct real replacement and incremental repair/treatment vectors separately and preserve gross physical mass. A missing denominator, unexplained previous allocation or incomplete beneficiary ledger requires explicit review and an unavailable final attributed amount; structural inspection cannot claim empirical completeness. |  |\n\n"
@@ -2672,11 +2672,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 180061
+              offset: 179684
               line: 1582
               column: 1
             end:
-              offset: 180083
+              offset: 179706
               line: 1582
               column: 23
           text: "## 9. Validation Rules"
@@ -2800,157 +2800,157 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_scope"
       identity_kind: "explicit"
-      unit_id: "normative_155553"
+      unit_id: "normative_155146"
       source_span:
         start:
-          offset: 155666
+          offset: 155259
           line: 1535
           column: 1
         end:
-          offset: 155973
+          offset: 155566
           line: 1535
           column: 308
     - pointer: "/allocation_rules/1"
       rule_id: "a_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_155553"
+      unit_id: "normative_155146"
       source_span:
         start:
-          offset: 155974
+          offset: 155567
           line: 1536
           column: 1
         end:
-          offset: 156347
+          offset: 155940
           line: 1536
           column: 374
     - pointer: "/allocation_rules/2"
       rule_id: "a_physical"
       identity_kind: "explicit"
-      unit_id: "normative_155553"
+      unit_id: "normative_155146"
       source_span:
         start:
-          offset: 156348
+          offset: 155941
           line: 1537
           column: 1
         end:
-          offset: 156745
+          offset: 156338
           line: 1537
           column: 398
     - pointer: "/allocation_rules/3"
       rule_id: "a_residual"
       identity_kind: "explicit"
-      unit_id: "normative_155553"
+      unit_id: "normative_155146"
       source_span:
         start:
-          offset: 156746
+          offset: 156339
           line: 1538
           column: 1
         end:
-          offset: 157218
+          offset: 156811
           line: 1538
           column: 473
     - pointer: "/allocation_rules/4"
       rule_id: "a_waste"
       identity_kind: "explicit"
-      unit_id: "normative_155553"
+      unit_id: "normative_155146"
       source_span:
         start:
-          offset: 157219
+          offset: 156812
           line: 1539
           column: 1
         end:
-          offset: 157681
+          offset: 157274
           line: 1539
           column: 463
     - pointer: "/allocation_rules/5"
       rule_id: "asset_manufacture_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_155553"
+      unit_id: "normative_155146"
       source_span:
         start:
-          offset: 157682
+          offset: 157275
           line: 1540
           column: 1
         end:
-          offset: 160399
+          offset: 159992
           line: 1540
           column: 2718
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_180061"
+      unit_id: "normative_179684"
       source_span:
         start:
-          offset: 180156
+          offset: 179779
           line: 1586
           column: 1
         end:
-          offset: 180591
+          offset: 180214
           line: 1586
           column: 436
     - pointer: "/validation_rules/1"
       rule_id: "v_native"
       identity_kind: "explicit"
-      unit_id: "normative_180061"
+      unit_id: "normative_179684"
       source_span:
         start:
-          offset: 180592
+          offset: 180215
           line: 1587
           column: 1
         end:
-          offset: 181104
+          offset: 180727
           line: 1587
           column: 513
     - pointer: "/validation_rules/2"
       rule_id: "v_basis"
       identity_kind: "explicit"
-      unit_id: "normative_180061"
+      unit_id: "normative_179684"
       source_span:
         start:
-          offset: 181105
+          offset: 180728
           line: 1588
           column: 1
         end:
-          offset: 181529
+          offset: 181152
           line: 1588
           column: 425
     - pointer: "/validation_rules/3"
       rule_id: "v_physical"
       identity_kind: "explicit"
-      unit_id: "normative_180061"
+      unit_id: "normative_179684"
       source_span:
         start:
-          offset: 181530
+          offset: 181153
           line: 1589
           column: 1
         end:
-          offset: 182010
+          offset: 181633
           line: 1589
           column: 481
     - pointer: "/validation_rules/4"
       rule_id: "v_complete"
       identity_kind: "explicit"
-      unit_id: "normative_180061"
+      unit_id: "normative_179684"
       source_span:
         start:
-          offset: 182011
+          offset: 181634
           line: 1590
           column: 1
         end:
-          offset: 182627
+          offset: 182250
           line: 1590
           column: 617
     - pointer: "/validation_rules/5"
       rule_id: "validate_asset_manufacture_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_180061"
+      unit_id: "normative_179684"
       source_span:
         start:
-          offset: 182628
+          offset: 182251
           line: 1591
           column: 1
         end:
-          offset: 183354
+          offset: 182977
           line: 1591
           column: 727
   diagnostics:
@@ -2980,26 +2980,26 @@ normative_context:
           column: 181
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_155553"
+      unit_id: "normative_155146"
       source_span:
         start:
-          offset: 155553
+          offset: 155146
           line: 1531
           column: 1
         end:
-          offset: 155593
+          offset: 155186
           line: 1531
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_180061"
+      unit_id: "normative_179684"
       source_span:
         start:
-          offset: 180061
+          offset: 179684
           line: 1582
           column: 1
         end:
-          offset: 180083
+          offset: 179706
           line: 1582
           column: 23
 projection_metadata:
@@ -3009,5 +3009,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f52aff27e837be776244d9871bbbae16f16f79d2d719f61f407ce691bc1fa3ba"
-  generated_content_sha256: "sha256:40ed9adf0a298a63cca87e5e5d79fce7e86cdab30286a05122c913b95030d5a5"
+    sha256: "sha256:d39d6d15e7709f1d3c2fb3725c89339a9db56be32bd34e57629b833928ac97d9"
+  generated_content_sha256: "sha256:e7d88e1d2a59d1fcbdbbac8a8506111218ea05d478e53943b2362deb9ddfbebb"
