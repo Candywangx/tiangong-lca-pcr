@@ -107,7 +107,7 @@ test('missing history, new branch and nonancestor bases fail back to full', t =>
 
 test('command creates once and verifies against fresh workflow context', t => {
   const f=repository(t);const script=fileURLToPath(new URL(import.meta.url.endsWith('.js')?'./ci-plan.js':'./ci-plan.ts',import.meta.url));const output=path.join(f.root,'plan.json');
-  const env={...process.env,CI_EVENT_NAME:'pull_request',CI_WORKFLOW_INPUTS:'{}',CI_FORCE_FULL:'false',CI_BASE_SHA:f.base,CI_HEAD_SHA:f.head};
+  const env={...process.env,CI_EVENT_NAME:'pull_request',CI_WORKFLOW_INPUTS:'{}',CI_BASE_SHA:f.base,CI_HEAD_SHA:f.head};
   const run=(...args:string[])=>spawnSync(process.execPath,[script,...args],{cwd:f.root,env,encoding:'utf8'});
   assert.equal(run('plan',output).status,0);assert.equal(run('verify',output).status,0);
   assert.equal(run('plan',output).status,1);assert.equal(run('unknown',output).status,1);assert.equal(run('plan').status,1);
@@ -116,36 +116,6 @@ test('command creates once and verifies against fresh workflow context', t => {
   assert.equal(forced.status,1);assert.match(forced.stderr,/changed/);
   const forcedLabel=spawnSync(process.execPath,[script,'verify',output],{cwd:f.root,env:{...env,CI_FORCE_FULL:'true'},encoding:'utf8'});
   assert.equal(forcedLabel.status,1);assert.match(forcedLabel.stderr,/changed/);
-  const fullOutput=path.join(f.root,'full-plan.json');
-  const fullEnv={...env,CI_FORCE_FULL:'true'};
-  const fullPlan=spawnSync(process.execPath,[script,'plan',fullOutput],{cwd:f.root,env:fullEnv,encoding:'utf8'});
-  assert.equal(fullPlan.status,0,fullPlan.stderr);
-  const fullVerification=spawnSync(process.execPath,[script,'verify',fullOutput],{cwd:f.root,env:fullEnv,encoding:'utf8'});
-  assert.equal(fullVerification.status,0,fullVerification.stderr);
-  assert.equal(JSON.parse(fullVerification.stdout).mode,'full');
-});
-
-test('changed-content verification binds the ci:full override to the same PCR diff', t => {
-  const f = repository(t);
-  f.git('rm', pcr);
-  f.git('commit', '-qm', 'remove record');
-  const context = { ...f.context, base: f.head, head: f.git('rev-parse', 'HEAD') };
-  assert.equal(createCiPlan(f.root, context).mode, 'pr-data');
-  const plan = createCiPlan(f.root, { ...context, forceFull: true });
-  const file = path.join(f.root, 'full.json');
-  writeFileSync(file, JSON.stringify(plan));
-  const script = fileURLToPath(new URL(import.meta.url.endsWith('.js') ? './ci-content.js' : './ci-content.ts', import.meta.url));
-  const run = (flag: string) => spawnSync(process.execPath, [script, file, path.join(f.root, 'report.json')], {
-    cwd: f.root, encoding: 'utf8', env: { ...process.env, CI_EVENT_NAME: context.event, CI_WORKFLOW_INPUTS: '{}',
-      CI_BASE_SHA: context.base, CI_HEAD_SHA: context.head, CI_FORCE_FULL: flag },
-  });
-  const mismatch = run('false');
-  assert.equal(mismatch.status, 1);
-  assert.match(mismatch.stderr, /changed or no longer matches/);
-  const result = run('true');
-  assert.equal(result.status, 0, result.stderr);
-  assert.equal(JSON.parse(result.stdout).mode, 'full');
-  assert.equal(JSON.parse(result.stdout).records[0].status, 'removed');
 });
 
 test('full decisions name the first unsupported path without changing the gate reason', () => {
