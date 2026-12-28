@@ -371,10 +371,6 @@ sync_with: pcr.en-US.md
   - 基准类型：过程输出（`process_output`）
   - 证据类型：推理估计（`reasoned_estimate`）
 
-##### 废物流
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -401,15 +397,15 @@ sync_with: pcr.en-US.md
   - 基准类型：过程输出（`process_output`）
   - 证据类型：推理估计（`reasoned_estimate`）
 
-##### 废物流
+###### 作为回收材料交付的废催化剂（`spent_hydrogenation_catalyst_recovery`）
 
-###### 废氢化催化剂（`spent_hydrogenation_catalyst`）
+按交接去向拆分，每一部分只计一次。
 
 原始记录基准　每 1,000 kg 氢化中间体。
 
 - 选定流：催化剂废料 `234379c3-585e-479e-8512-d647e4be69a2`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：实测回收或废弃催化剂加过滤介质中滞留催化剂，并与新鲜及复用催化剂核对
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：只称量有凭证作为产品交付回收的催化剂，扣除继续使用的部分。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -417,15 +413,27 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydrogenation_records`
 - 来源：`ec-jrc-fdm-bref-2019`
-- 数量范围：催化剂回收与损失 QA 上限
-  - 范围角色：QA 校验（`qa_guardrail`）
-  - 下限：0
-  - 上限：10
-  - 单位：kg
-  - 基准：来源所述镍催化技术每 1,000 kg 氢化中间体
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：外部来源（`external_source`）
-  - 来源：`ec-jrc-fdm-bref-2019`
+
+##### 废物流
+
+###### 送处理的废氢化催化剂（`spent_hydrogenation_catalyst`）
+
+按交接去向拆分，每一部分只计一次。
+
+催化剂回收与损失 QA 上限（QA 校验（`qa_guardrail`））仅用于整组核对，范围为 0 至 10 kg。适用基准为来源所述镍催化技术每 1,000 kg 氢化中间体（过程输出（`process_output`）），依据为外部来源（`external_source`）。不同量纲分开核对，不得将整组范围重复套用于单项。 `ec-jrc-fdm-bref-2019`
+
+原始记录基准　每 1,000 kg 氢化中间体。
+
+- 选定流：送处理的废氢化催化剂
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：计量废弃催化剂，滤材截留的催化剂仅计一次。用新鲜投入核对废弃、回收和回用各部分。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：技术特定（`technology_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_hydrogenation_records`
+- 来源：`ec-jrc-fdm-bref-2019`
 
 ##### 基本流
 

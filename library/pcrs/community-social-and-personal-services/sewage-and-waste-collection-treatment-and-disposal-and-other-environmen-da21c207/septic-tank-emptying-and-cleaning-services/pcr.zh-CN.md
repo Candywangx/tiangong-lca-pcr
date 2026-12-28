@@ -166,6 +166,21 @@ sync_with: pcr.en-US.md
 - 证据类型：`source_rule`
 - 来源：`michigan-egle-septage`
 
+###### 槽罐车独立抽排发动机用柴油（`independent_pump_diesel`）
+
+仅用于在同一槽罐车服务边界内有记录的独立柴油抽排发动机。核实实际油品、独立燃料与工况记录及供应方覆盖。车载发动机带动车载取力装置的抽排仍计入车用柴油，不产生独立泵燃料。本行仅核算一次独立发动机燃烧及有据归属未燃烧损失的实际供油。
+
+- 选定流：槽罐车独立抽排发动机所用已核实品级柴油
+- 流属性/单位：体积 / L
+- 数量规则：归属的独立抽排发动机仅上游供油升数除以 D
+- 数值来源模式：`foreground_record`
+- 适用范围：`site_specific`
+- 归一化基准：每 1 m3 参考流
+- 基准类型：`reference_flow`
+- 证据类型：`source_rule`
+- 采集协议：`cp_vehicle`
+- 来源：`epa-moves-onroad`；`epa-nonroad-ci-exhaust-2021`
+
 ##### 废物流
 
 ###### 接管的原始住宅化粪池抽排物（`collected_septage`）
@@ -181,21 +196,6 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`source_rule`
 - 来源：`epa-septage-guide-1994`
-
-###### 槽罐车独立抽排发动机用柴油（`independent_pump_diesel`）
-
-仅用于在同一槽罐车服务边界内有记录的独立柴油抽排发动机。核实实际油品、独立燃料与工况记录及供应方覆盖。车载发动机带动车载取力装置的抽排仍计入车用柴油，不产生独立泵燃料。本行仅核算一次独立发动机燃烧及有据归属未燃烧损失的实际供油。
-
-- 选定流：槽罐车独立抽排发动机所用已核实品级柴油
-- 流属性/单位：体积 / L
-- 数量规则：归属的独立抽排发动机仅上游供油升数除以 D
-- 数值来源模式：`foreground_record`
-- 适用范围：`site_specific`
-- 归一化基准：每 1 m3 参考流
-- 基准类型：`reference_flow`
-- 证据类型：`source_rule`
-- 采集协议：`cp_vehicle`
-- 来源：`epa-moves-onroad`；`epa-nonroad-ci-exhaust-2021`
 
 #### 输出
 

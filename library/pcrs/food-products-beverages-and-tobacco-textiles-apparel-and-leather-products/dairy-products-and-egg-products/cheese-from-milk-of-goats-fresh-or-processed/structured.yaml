@@ -2840,6 +2840,26 @@ process_inventory:
               kind: "identity_reference"
               source_ids: []
             ranges: []
+        - row_id: aluminium_foil_packaging_scrap_recovery
+          role: "New loose aluminium foil offcuts for recovery"
+          name: "Aluminium scrap, new, loose"
+          flow_type: "product"
+          flow_ref:
+            uuid: "0f5a6a98-22cc-4549-af43-6ed44014e5de"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Separate destinations at handover. Count each fraction once."
+          amount:
+            expression: "Weigh clean new loose foil offcuts accepted as a secondary product. Keep kg records and exclude composite or contaminated rejects."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_byproduct_and_waste
+              source_ids: []
+            ranges: []
       waste:
         - row_id: polyethylene_film_packaging_scrap
           role: "Polyethylene-film packaging scrap"
@@ -2896,15 +2916,13 @@ process_inventory:
                 evidence_kind: "calculated_from_collection"
                 source_ids: []
         - row_id: aluminium_foil_packaging_scrap
-          role: "Aluminium-foil packaging scrap"
-          name: "Aluminium scrap, new, loose"
+          role: "Aluminium foil packaging rejects for treatment"
+          name: "Aluminium foil packaging rejects for treatment"
           flow_type: "waste"
-          flow_ref:
-            uuid: "0f5a6a98-22cc-4549-af43-6ed44014e5de"
-          property_unit: "Mass / kg"
-          description: "Applicable only when Aluminium scrap, new, loose is present in the declared route, formulation, package configuration, waste disposition, or measured discharge; keep its amount separate from every adjacent card."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Separate destinations at handover. Count each fraction once. Site-and-package observed reject envelope (QA guardrail (qa_guardrail)) applies to the group only. Check minimum normalized reject amount calculated from comparable packing records to maximum normalized reject amount calculated from comparable packing records kg/kg net saleable cheese on the following basis — same package configuration and reject identity (Reference flow (reference_flow)). Evidence comes from Calculated from collection (calculated_from_collection). Keep unlike units separate and do not assign the group range to each exchange."
           amount:
-            expression: "Measured rejects by material and disposition"
+            expression: "Weigh actual discarded foil by material and treatment route, excluding offcuts transferred as a product."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -2914,15 +2932,7 @@ process_inventory:
               kind: "collected_record"
               collection_protocol_id: cp_byproduct_and_waste
               source_ids: []
-            ranges:
-              - role: qa_guardrail
-                lower: "minimum normalized reject amount calculated from comparable packing records"
-                upper: "maximum normalized reject amount calculated from comparable packing records"
-                unit: "kg/kg net saleable cheese"
-                basis: "same package configuration and reject identity"
-                basis_kind: "reference_flow"
-                evidence_kind: "calculated_from_collection"
-                source_ids: []
+            ranges: []
         - row_id: corrugated_box_packaging_waste
           role: "Corrugated-box packaging waste"
           name: "Packaging waste, cardboard"
@@ -4257,7 +4267,7 @@ data_sources:
     used_for: "Process and environmental inventory coverage, monitoring, resource records, sanitation, refrigeration, wastewater, and mass-balance data needs; BAT levels are not default LCI values"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:66d35d0bc9ffd08950ee8ed0b13a120a6d8ca452f11296df68c6b3ef7ae16b83"
+  source_sha256: "sha256:f2ba7a0dba9f49c141a8222154926351a89b4e84e56cddf5620ac50406a3877d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7351"
@@ -4308,16 +4318,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_187337"
+    - unit_id: "normative_188065"
       family: "allocation"
       span:
         start:
-          offset: 187337
-          line: 3208
+          offset: 188065
+          line: 3212
           column: 1
         end:
-          offset: 189446
-          line: 3219
+          offset: 190174
+          line: 3223
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_routes` | fresh, ripened, and processed product routes | Subdivide by product state, line, batch, and separately metered operation before allocating shared burdens. Do not average fresh, ripened, and processed routes unless the reporting dataset explicitly represents that production mix. | `eu-pef-2021-2279` |\n| `allocation_direct_measurement` | directly attributable inputs and outputs | Assign goat milk, same-category cheese inputs, ingredients, brine, packaging, product losses, and route-specific utilities directly from batch or line records wherever possible. | `eu-pef-2021-2279`; `eu-fdm-bat-2019` |\n| `allocation_dairy_outputs` | whey, cream, and other useful dairy outputs | Classify each output from its documented destination. If it is a co-product, apply the hierarchy required by the governing study method after subdivision and disclose the selected physical, economic, or other causal relation with site-period data. If it is waste, assign treatment without co-product credit. | `eu-pef-2021-2279` |\n| `allocation_shared_services` | shared refrigeration, steam, water, sanitation, and effluent systems | Use submetered or engineering-causal allocation based on the service driver supported by facility records. If neither is available, disclose the fallback basis and test its influence; do not prescribe a universal mass or economic factor. | `eu-pef-2021-2279`; `eu-fdm-bat-2019` |\n| `allocation_no_species_blending` | mixed-species dairy inputs | Allocation cannot convert a mixed-species product into goat-milk cheese. Any non-goat dairy constituent makes this PCR inapplicable and requires reclassification. | `unsd-cpc-3-22254`; `codex-cxs-206-1999` |\n| `allocation_brine_and_packaging` | brine and packaging | Keep packaging outside the reference mass. Assign brine production and loss according to measured use and the declared drained-cheese or cheese-plus-free-brine convention, without double counting retained brine. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -4336,12 +4346,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 187337
-              line: 3208
+              offset: 188065
+              line: 3212
               column: 1
             end:
-              offset: 187377
-              line: 3208
+              offset: 188105
+              line: 3212
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -4356,16 +4366,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_202210"
+    - unit_id: "normative_202938"
       family: "validation"
       span:
         start:
-          offset: 202210
-          line: 3260
+          offset: 202938
+          line: 3264
           column: 1
         end:
-          offset: 204889
-          line: 3274
+          offset: 205617
+          line: 3278
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Confirm UUID `e321b953-83b8-4428-9cce-3ac3aee6aae3`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg, with no dataset version stored. |  |\n| `validate_goat_only` | all dairy inputs | Fail validation if animal origin is absent, if sheep or another non-goat dairy constituent occurs, or if a mixed-species product is represented without reclassification. | `unsd-cpc-3-22254`; `codex-cxs-206-1999` |\n| `validate_state_route` | product state and process map | Require exactly one declared product state and verify that the included process records support that fresh or unripened, ripened, or processed route. | `codex-cxs-283-1978`; `codex-cxs-221-2001` |\n| `validate_brine_ingredients_packaging` | reference qualifiers | Require the brine state and mass convention, characterizing ingredients and additives, and packaging state; reject packaging included in reference cheese mass or inconsistent drained and free-brine mass bases. | `codex-cxs-206-1999`; `codex-cxs-283-1978`; `codex-cxs-221-2001` |\n| `validate_no_standard_as_lci` | all quantities | Confirm that Codex product-quality or compositional provisions and EU BAT performance information were not copied as site yield, energy, water, recipe, salt, emission, or waste quantities. Values without direct quantitative evidence shall come from identified site or batch records. | `codex-cxs-283-1978`; `codex-cxs-221-2001`; `eu-fdm-bat-2019` |\n| `validate_mass_reconciliation` | material flows | Reconcile dairy inputs, ingredients, brine, reference product, co-products, wastes, and inventory changes for each applicable batch and reporting period; investigate unexplained residuals. | `eu-fdm-bat-2019` |\n| `validate_allocation` | multifunctional and shared processes | Verify subdivision was attempted first, the selected allocation driver is supported by site-period evidence, and co-product or waste classification matches documented destination. | `eu-pef-2021-2279` |\n| `validate_temporal_coverage` | foreground data | Verify that utilities, sanitation, storage, effluent, product, co-product, and waste records cover the same included production period or have a documented reconciliation. | `eu-fdm-bat-2019`; `eu-pef-2021-2279` |\n| `validate_observed_ranges` | QA envelopes | Confirm every non-numeric observed range was calculated only from comparable site or batch records and includes sample count, period, product state, and route; do not use it as a cross-site allowed range or default. |  |\n\n"
       headings:
@@ -4384,12 +4394,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 202210
-              line: 3260
+              offset: 202938
+              line: 3264
               column: 1
             end:
-              offset: 202232
-              line: 3260
+              offset: 202960
+              line: 3264
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -4486,197 +4496,197 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_routes"
       identity_kind: "explicit"
-      unit_id: "normative_187337"
+      unit_id: "normative_188065"
       source_span:
         start:
-          offset: 187450
-          line: 3212
+          offset: 188178
+          line: 3216
           column: 1
         end:
-          offset: 187785
-          line: 3212
+          offset: 188513
+          line: 3216
           column: 336
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_direct_measurement"
       identity_kind: "explicit"
-      unit_id: "normative_187337"
+      unit_id: "normative_188065"
       source_span:
         start:
-          offset: 187786
-          line: 3213
+          offset: 188514
+          line: 3217
           column: 1
         end:
-          offset: 188084
-          line: 3213
+          offset: 188812
+          line: 3217
           column: 299
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_dairy_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_187337"
+      unit_id: "normative_188065"
       source_span:
         start:
-          offset: 188085
-          line: 3214
+          offset: 188813
+          line: 3218
           column: 1
         end:
-          offset: 188492
-          line: 3214
+          offset: 189220
+          line: 3218
           column: 408
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_shared_services"
       identity_kind: "explicit"
-      unit_id: "normative_187337"
+      unit_id: "normative_188065"
       source_span:
         start:
-          offset: 188493
-          line: 3215
+          offset: 189221
+          line: 3219
           column: 1
         end:
-          offset: 188876
-          line: 3215
+          offset: 189604
+          line: 3219
           column: 384
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_no_species_blending"
       identity_kind: "explicit"
-      unit_id: "normative_187337"
+      unit_id: "normative_188065"
       source_span:
         start:
-          offset: 188877
-          line: 3216
+          offset: 189605
+          line: 3220
           column: 1
         end:
-          offset: 189150
-          line: 3216
+          offset: 189878
+          line: 3220
           column: 274
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_brine_and_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_187337"
+      unit_id: "normative_188065"
       source_span:
         start:
-          offset: 189151
-          line: 3217
+          offset: 189879
+          line: 3221
           column: 1
         end:
-          offset: 189444
-          line: 3217
+          offset: 190172
+          line: 3221
           column: 294
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_202210"
+      unit_id: "normative_202938"
       source_span:
         start:
-          offset: 202305
-          line: 3264
+          offset: 203033
+          line: 3268
           column: 1
         end:
-          offset: 202564
-          line: 3264
+          offset: 203292
+          line: 3268
           column: 260
     - pointer: "/validation_rules/1"
       rule_id: "validate_goat_only"
       identity_kind: "explicit"
-      unit_id: "normative_202210"
+      unit_id: "normative_202938"
       source_span:
         start:
-          offset: 202565
-          line: 3265
+          offset: 203293
+          line: 3269
           column: 1
         end:
-          offset: 202823
-          line: 3265
+          offset: 203551
+          line: 3269
           column: 259
     - pointer: "/validation_rules/2"
       rule_id: "validate_state_route"
       identity_kind: "explicit"
-      unit_id: "normative_202210"
+      unit_id: "normative_202938"
       source_span:
         start:
-          offset: 202824
-          line: 3266
+          offset: 203552
+          line: 3270
           column: 1
         end:
-          offset: 203079
-          line: 3266
+          offset: 203807
+          line: 3270
           column: 256
     - pointer: "/validation_rules/3"
       rule_id: "validate_brine_ingredients_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_202210"
+      unit_id: "normative_202938"
       source_span:
         start:
-          offset: 203080
-          line: 3267
+          offset: 203808
+          line: 3271
           column: 1
         end:
-          offset: 203424
-          line: 3267
+          offset: 204152
+          line: 3271
           column: 345
     - pointer: "/validation_rules/4"
       rule_id: "validate_no_standard_as_lci"
       identity_kind: "explicit"
-      unit_id: "normative_202210"
+      unit_id: "normative_202938"
       source_span:
         start:
-          offset: 203425
-          line: 3268
+          offset: 204153
+          line: 3272
           column: 1
         end:
-          offset: 203824
-          line: 3268
+          offset: 204552
+          line: 3272
           column: 400
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_202210"
+      unit_id: "normative_202938"
       source_span:
         start:
-          offset: 203825
-          line: 3269
+          offset: 204553
+          line: 3273
           column: 1
         end:
-          offset: 204087
-          line: 3269
+          offset: 204815
+          line: 3273
           column: 263
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_202210"
+      unit_id: "normative_202938"
       source_span:
         start:
-          offset: 204088
-          line: 3270
+          offset: 204816
+          line: 3274
           column: 1
         end:
-          offset: 204355
-          line: 3270
+          offset: 205083
+          line: 3274
           column: 268
     - pointer: "/validation_rules/7"
       rule_id: "validate_temporal_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_202210"
+      unit_id: "normative_202938"
       source_span:
         start:
-          offset: 204356
-          line: 3271
+          offset: 205084
+          line: 3275
           column: 1
         end:
-          offset: 204620
-          line: 3271
+          offset: 205348
+          line: 3275
           column: 265
     - pointer: "/validation_rules/8"
       rule_id: "validate_observed_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_202210"
+      unit_id: "normative_202938"
       source_span:
         start:
-          offset: 204621
-          line: 3272
+          offset: 205349
+          line: 3276
           column: 1
         end:
-          offset: 204887
-          line: 3272
+          offset: 205615
+          line: 3276
           column: 267
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -4705,27 +4715,27 @@ normative_context:
           column: 246
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_187337"
+      unit_id: "normative_188065"
       source_span:
         start:
-          offset: 187337
-          line: 3208
+          offset: 188065
+          line: 3212
           column: 1
         end:
-          offset: 187377
-          line: 3208
+          offset: 188105
+          line: 3212
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_202210"
+      unit_id: "normative_202938"
       source_span:
         start:
-          offset: 202210
-          line: 3260
+          offset: 202938
+          line: 3264
           column: 1
         end:
-          offset: 202232
-          line: 3260
+          offset: 202960
+          line: 3264
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -4734,5 +4744,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:66d35d0bc9ffd08950ee8ed0b13a120a6d8ca452f11296df68c6b3ef7ae16b83"
-  generated_content_sha256: "sha256:dead2c41259dca4de8f78ef4a75daff1a188dbb82889a73e2f8a88d73660eb06"
+    sha256: "sha256:f2ba7a0dba9f49c141a8222154926351a89b4e84e56cddf5620ac50406a3877d"
+  generated_content_sha256: "sha256:8d51bc23c2fdffccf4d48d7cb1242a47927ff53f7406e6909dac470db08fa544"

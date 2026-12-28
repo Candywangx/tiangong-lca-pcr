@@ -387,10 +387,6 @@ Source basis — per 1,000 kg hydrogenated intermediate.
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Waste flows
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -419,17 +415,15 @@ Source basis — per 1,000 kg hydrogenated intermediate.
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Waste flows
+###### Spent catalyst transferred as recovered material (`spent_hydrogenation_catalyst_recovery`)
 
-###### Spent hydrogenation catalyst (`spent_hydrogenation_catalyst`)
-
-Record recovered catalyst as a product output only when it is transferred for verified recovery; otherwise select the correct waste-flow identity and treatment route.
+Separate destinations at handover. Count each fraction once.
 
 Source basis — per 1,000 kg hydrogenated intermediate.
 
 - Selected flow: Spent catalyst `234379c3-585e-479e-8512-d647e4be69a2`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured recovered or discarded catalyst plus catalyst retained in filter media, reconciled with fresh and reused catalyst
+- Amount rule: Weigh only catalyst transferred as a product for documented recovery. Exclude catalyst still in use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -437,15 +431,27 @@ Source basis — per 1,000 kg hydrogenated intermediate.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydrogenation_records`
 - Sources: `ec-jrc-fdm-bref-2019`
-- Range: Catalyst recovery and loss QA ceiling
-  - Range role: QA guardrail (`qa_guardrail`)
-  - Lower: 0
-  - Upper: 10
-  - Unit: kg
-  - Basis: per 1,000 kg hydrogenated intermediate for the nickel-catalysed technique described by the source
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: External source (`external_source`)
-  - Sources: `ec-jrc-fdm-bref-2019`
+
+##### Waste flows
+
+###### Discarded hydrogenation catalyst for treatment (`spent_hydrogenation_catalyst`)
+
+Separate destinations at handover. Count each fraction once.
+
+Catalyst recovery and loss QA ceiling (QA guardrail (`qa_guardrail`)) applies to the group only. Check 0 to 10 kg on the following basis — per 1,000 kg hydrogenated intermediate for the nickel-catalysed technique described by the source (Process output (`process_output`)). Evidence comes from External source (`external_source`). Keep unlike units separate and do not assign the group range to each exchange. `ec-jrc-fdm-bref-2019`
+
+Source basis — per 1,000 kg hydrogenated intermediate.
+
+- Selected flow: Discarded hydrogenation catalyst for treatment
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Measure discarded catalyst, including catalyst retained in filter media only once. Reconcile discarded, recovered and reused fractions against fresh inputs.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Technology-specific (`technology_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_hydrogenation_records`
+- Sources: `ec-jrc-fdm-bref-2019`
 
 ##### Elementary flows
 

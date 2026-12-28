@@ -52,7 +52,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | reference_mass | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | M = 同一配置的一台完整设备的验收净质量，单位 kg；采用 cp_mass 采集。 |
 | electricity_energy | frame_power; coat_power; system_power; test_power | Energy `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 计量实际电能，kWh乘3.6MJ/kWh，不以额定功率乘假定时间替代。 |
-| scrap_volume | al_scrap | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 为此废物参考属性实测含空隙松散堆积体积；独立废料kg核金属平衡，不用100kg/m3默认换算。 |
+| scrap_volume | al_scrap | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 为作为产品交付的边角料实测含空隙松散堆积体积；独立废料kg核金属平衡，不用100kg/m3默认换算。 |
 
 ## 5. 系统边界
 
@@ -152,23 +152,34 @@ sync_with: pcr.en-US.md
 - 采集协议： `cp_airframe`
 - 来源：
 
-##### 废物流
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
 
+###### 供回收的松散新铝边角料（`al_scrap`）
+
+按交接去向拆分，每一部分只计一次。 仅对作为产品交付的边角料按验收设备用经校准的容器及填充记录计量未压实含空隙体积 m3。独立称量 kg 核对金属平衡，禁用默认 100 kg/m3。
+
+- 选定流：新铝废料 松散态 `0f5a6a98-22cc-4549-af43-6ed44014e5de`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_airframe。
+- 数值来源模式： foreground_record
+- 适用范围： site_specific
+- 归一化基准： 每 1 kg 参考流；采集基准为每台验收成品设备
+- 基准类型： reference_flow
+- 证据类型： collected_record
+- 采集协议： `cp_airframe`
+- 来源：
+
 ##### 废物流
 
-###### 新铝废料 松散态（`al_scrap`）
+###### 送处理的废弃铝边角料（`al_scrap_treatment`）
 
-实际松散未压实新边角出厂，采含空隙堆积体积m3，校准容器尺寸填充原始观测按验收设备归属；独立称废料kg核金属平衡，不采用公开默认堆积密度100kg/m3。
+按交接去向拆分，每一部分只计一次。 按验收设备独立称量废弃铝料 kg，排除回收产品和内部回用。
 
-- 选定流： 新铝废料 松散态 `0f5a6a98-22cc-4549-af43-6ed44014e5de`
-- 流属性/单位： 体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
-- 数量规则： 对 q_item 应用 normalize_mass；reference_mass；cp_airframe。
+- 选定流：送处理的废弃铝边角料
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_airframe。
 - 数值来源模式： foreground_record
 - 适用范围： site_specific
 - 归一化基准： 每 1 kg 参考流；采集基准为每台验收成品设备
@@ -638,7 +649,7 @@ sync_with: pcr.en-US.md
 
 | rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| normalize_mass | sheet; steel_tube; solid_rivet; frame_power; al_scrap; particle_air; epoxy_primer; coat_water; coat_power; paint_residue; xylene_air; piston_engine; propeller; landing_gear; brake_unit; windshield; seat; radio; harness; battery; engine_oil; coolant; system_power; test_gasoline; test_power; used_oil; fossil_co2_air; no_air; film | q_ref = q_item / M; q_item = 每台验收成品设备的交换数量; q_ref = 每 1 kg 参考流的交换数量。 | q_item; M; cp_mass | q_ref |  |
+| normalize_mass | sheet; steel_tube; solid_rivet; frame_power; al_scrap; al_scrap_treatment; particle_air; epoxy_primer; coat_water; coat_power; paint_residue; xylene_air; piston_engine; propeller; landing_gear; brake_unit; windshield; seat; radio; harness; battery; engine_oil; coolant; system_power; test_gasoline; test_power; used_oil; fossil_co2_air; no_air; film | q_ref = q_item / M; q_item = 每台验收成品设备的交换数量; q_ref = 每 1 kg 参考流的交换数量。 | q_item; M; cp_mass | q_ref |  |
 
 q_item为实测退料库存回收返工后归属交换除匹配验收台数，保留kg、MJ或m3分子：松散废料m3/kg、电量MJ/kg；发动机q_item为安装供货发动机kg，非Item(s)。任何件体积换算须实测同件质量几何状态及不确定性，不用目录飞机发动机质量、标准燃油密度或最大起飞质量。
 

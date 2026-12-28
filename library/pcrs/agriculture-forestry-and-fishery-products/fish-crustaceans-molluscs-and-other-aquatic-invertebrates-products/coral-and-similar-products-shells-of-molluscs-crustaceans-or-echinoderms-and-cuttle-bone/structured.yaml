@@ -277,14 +277,14 @@ process_inventory:
       waste:
         []
       elementary:
-        - row_id: collection_direct_releases
-          role: "Direct collection interactions or releases"
-          name: "Select the applicable Tiangong elementary flow for the measured resource or emission."
+        - row_id: collection_resource_extraction
+          role: "Natural resources extracted during collection"
+          name: "Site-specific natural resource in its source compartment"
           flow_type: "elementary"
           property_unit: "Use the selected Tiangong flow property and unit."
-          description: "Instantiate this row only for measured or permit-reported resource extraction, habitat interaction, or direct emissions caused by controlled collection."
+          description: "Use only verified extraction. Document habitat interactions separately, with a distinct elementary exchange only when supported by data."
           amount:
-            expression: "Use direct monitoring, permit records, or an approved calculation from collected activity data."
+            expression: "Use measured or permitted extraction by resource and source compartment."
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
@@ -337,7 +337,24 @@ process_inventory:
               source_ids: []
             ranges: []
       elementary:
-        []
+        - row_id: collection_direct_releases
+          role: "Direct emissions from collection"
+          name: "Emitted substance in the receiving environmental compartment"
+          flow_type: "elementary"
+          property_unit: "Use the selected Tiangong flow property and unit."
+          description: "Record this exchange only when supported by the selected route and site records."
+          amount:
+            expression: "Use monitoring, permit reports or an approved calculation from collected activity data for each released substance and receiving compartment."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_direct_releases
+              source_ids: []
+            ranges: []
   - id: cleaning_drying_and_sorting
     label: "Cleaning, drying, and sorting"
     inputs:
@@ -1042,7 +1059,7 @@ data_sources:
     used_for: "Importance of actual collection and transport distance, upstream scenario, and allocation or avoided-disposal assumptions; no universal distance threshold adopted."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:49744dad2602dcf7d9290dd8f642d838c4f0d63b4d4581ba7dbda5a6aa65d3d2"
+  source_sha256: "sha256:3a9875ff2ea690ab5546ec7c7ba0812972ddbc6743a90182db3d22b1badd8dad"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6871"
@@ -1093,16 +1110,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36484"
+    - unit_id: "normative_37184"
       family: "allocation"
       span:
         start:
-          offset: 36484
-          line: 618
+          offset: 37184
+          line: 632
           column: 1
         end:
-          offset: 38040
-          line: 628
+          offset: 38740
+          line: 642
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_rule_1` | Separable unit operations and batches | Avoid allocation by subdividing processes, meters, batches, grades, and material families wherever records permit. | `eu-pef-method-2021` |\n| `allocation_rule_2` | Incoming processing residues, by-products, or wastes | Preserve the supplier's documented product or waste status and upstream burden rule. Do not assign zero upstream burden solely because the incoming material was called waste. | `eu-pef-method-2021`; `oyster-shell-lca-2012` |\n| `allocation_rule_3` | Shared preparation producing multiple saleable grades | When subdivision is not possible, use a causal physical relationship such as measured dry mass, equipment time, or metered energy if that relationship explains resource use. State the basis and formula. | `eu-pef-method-2021` |\n| `allocation_rule_4` | Multi-functional process without a defensible physical relationship | Use another documented relationship, including economic allocation where appropriate, only after subdivision and physical allocation are shown unsuitable; disclose prices, period, geography, and a sensitivity result. | `eu-pef-method-2021` |\n| `allocation_rule_5` | Recovered residues and off-spec fractions | Treat a fraction as a co-product only when it has a separate reference flow and documented destination or market. Otherwise retain it as waste requiring recovery, treatment, or disposal modelling. | `eu-pef-method-2021` |\n\n"
       headings:
@@ -1121,12 +1138,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36484
-              line: 618
+              offset: 37184
+              line: 632
               column: 1
             end:
-              offset: 36524
-              line: 618
+              offset: 37224
+              line: 632
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1141,16 +1158,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49076"
+    - unit_id: "normative_49776"
       family: "validation"
       span:
         start:
-          offset: 49076
-          line: 668
+          offset: 49776
+          line: 682
           column: 1
         end:
-          offset: 51690
-          line: 683
+          offset: 52390
+          line: 697
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_rule_1` | Product identity and scope | Confirm that the output is unworked or simply prepared and unshaped, or is a declared powder or waste fraction within the category; reject chemically transformed or finished downstream products. | `unsd-cpc3-hs-scope` |\n| `validation_rule_2` | Reference flow | Confirm the reference product, mass flow property, mass unit group, 1 kg amount, and every required qualifier. |  |\n| `validation_rule_3` | Process applicability | Include every applicable process and flow row or provide a documented not-applicable reason; do not apply mollusc-shell preparation assumptions to another material family without disclosure. | `shell-waste-management-2023`; `bivalve-shell-valorization-2022` |\n| `validation_rule_4` | Instantiated flow identities | Resolve every instantiated product, waste, and elementary row to the applicable Tiangong UUID before publishing a dataset; route-specific placeholders are not complete flow selections. |  |\n| `validation_rule_5` | Foreground records | Verify that normalized values trace to the declared collection protocol and retain unnormalized totals, units, temporal scope, and site or route scope. | `eu-pef-method-2021` |\n| `validation_rule_6` | Mass and moisture balance | Reconcile receipt, preparation, grading, and final output on a consistent moisture or dry-mass basis and disclose the unclosed difference and acceptance threshold. |  |\n| `validation_rule_7` | Cleaning water screening | When freshwater salt-reduction cleaning applies, compare the recorded result with 0.2–0.8 m3/t shell feed as literature screening evidence; values outside this interval require explanation but are not automatically nonconforming. | `shell-waste-management-2023` |\n| `validation_rule_8` | Allocation and prior burden | Verify the subdivision or allocation hierarchy, prior product or waste status, formula, data period, and sensitivity; reject undocumented zero-burden assumptions. | `eu-pef-method-2021`; `oyster-shell-lca-2012` |\n| `validation_rule_9` | Wastewater, residues, and direct releases | Confirm identities, quantities, compartments or destinations, and absence of double counting with energy-provider or treatment datasets. | `eu-pef-method-2021` |\n| `validation_rule_10` | Coral legality and provenance | For coral or coral-derived source material, check the current applicable CITES listing and retain required permits, certificates, source and trade terms, or documented exemption evidence. | `cites-current-coral-controls` |\n\n"
       headings:
@@ -1169,12 +1186,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49076
-              line: 668
+              offset: 49776
+              line: 682
               column: 1
             end:
-              offset: 49098
-              line: 668
+              offset: 49798
+              line: 682
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1258,197 +1275,197 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_36484"
+      unit_id: "normative_37184"
       source_span:
         start:
-          offset: 36597
-          line: 622
+          offset: 37297
+          line: 636
           column: 1
         end:
-          offset: 36800
-          line: 622
+          offset: 37500
+          line: 636
           column: 204
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_36484"
+      unit_id: "normative_37184"
       source_span:
         start:
-          offset: 36801
-          line: 623
+          offset: 37501
+          line: 637
           column: 1
         end:
-          offset: 37104
-          line: 623
+          offset: 37804
+          line: 637
           column: 304
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_36484"
+      unit_id: "normative_37184"
       source_span:
         start:
-          offset: 37105
-          line: 624
+          offset: 37805
+          line: 638
           column: 1
         end:
-          offset: 37412
-          line: 624
+          offset: 38112
+          line: 638
           column: 308
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_36484"
+      unit_id: "normative_37184"
       source_span:
         start:
-          offset: 37413
-          line: 625
+          offset: 38113
+          line: 639
           column: 1
         end:
-          offset: 37748
-          line: 625
+          offset: 38448
+          line: 639
           column: 336
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_36484"
+      unit_id: "normative_37184"
       source_span:
         start:
-          offset: 37749
-          line: 626
+          offset: 38449
+          line: 640
           column: 1
         end:
-          offset: 38038
-          line: 626
+          offset: 38738
+          line: 640
           column: 290
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_49076"
+      unit_id: "normative_49776"
       source_span:
         start:
-          offset: 49171
-          line: 672
+          offset: 49871
+          line: 686
           column: 1
         end:
-          offset: 49443
-          line: 672
+          offset: 50143
+          line: 686
           column: 273
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_49076"
+      unit_id: "normative_49776"
       source_span:
         start:
-          offset: 49444
-          line: 673
+          offset: 50144
+          line: 687
           column: 1
         end:
-          offset: 49600
-          line: 673
+          offset: 50300
+          line: 687
           column: 157
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_49076"
+      unit_id: "normative_49776"
       source_span:
         start:
-          offset: 49601
-          line: 674
+          offset: 50301
+          line: 688
           column: 1
         end:
-          offset: 49908
-          line: 674
+          offset: 50608
+          line: 688
           column: 308
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_49076"
+      unit_id: "normative_49776"
       source_span:
         start:
-          offset: 49909
-          line: 675
+          offset: 50609
+          line: 689
           column: 1
         end:
-          offset: 50153
-          line: 675
+          offset: 50853
+          line: 689
           column: 245
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_49076"
+      unit_id: "normative_49776"
       source_span:
         start:
-          offset: 50154
-          line: 676
+          offset: 50854
+          line: 690
           column: 1
         end:
-          offset: 50375
-          line: 676
+          offset: 51075
+          line: 690
           column: 222
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_49076"
+      unit_id: "normative_49776"
       source_span:
         start:
-          offset: 50376
-          line: 677
+          offset: 51076
+          line: 691
           column: 1
         end:
-          offset: 50596
-          line: 677
+          offset: 51296
+          line: 691
           column: 221
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "explicit"
-      unit_id: "normative_49076"
+      unit_id: "normative_49776"
       source_span:
         start:
-          offset: 50597
-          line: 678
+          offset: 51297
+          line: 692
           column: 1
         end:
-          offset: 50911
-          line: 678
+          offset: 51611
+          line: 692
           column: 315
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "explicit"
-      unit_id: "normative_49076"
+      unit_id: "normative_49776"
       source_span:
         start:
-          offset: 50912
-          line: 679
+          offset: 51612
+          line: 693
           column: 1
         end:
-          offset: 51178
-          line: 679
+          offset: 51878
+          line: 693
           column: 267
     - pointer: "/validation_rules/8"
       rule_id: "validation_rule_9"
       identity_kind: "explicit"
-      unit_id: "normative_49076"
+      unit_id: "normative_49776"
       source_span:
         start:
-          offset: 51179
-          line: 680
+          offset: 51879
+          line: 694
           column: 1
         end:
-          offset: 51408
-          line: 680
+          offset: 52108
+          line: 694
           column: 230
     - pointer: "/validation_rules/9"
       rule_id: "validation_rule_10"
       identity_kind: "explicit"
-      unit_id: "normative_49076"
+      unit_id: "normative_49776"
       source_span:
         start:
-          offset: 51409
-          line: 681
+          offset: 52109
+          line: 695
           column: 1
         end:
-          offset: 51688
-          line: 681
+          offset: 52388
+          line: 695
           column: 280
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1477,27 +1494,27 @@ normative_context:
           column: 388
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36484"
+      unit_id: "normative_37184"
       source_span:
         start:
-          offset: 36484
-          line: 618
+          offset: 37184
+          line: 632
           column: 1
         end:
-          offset: 36524
-          line: 618
+          offset: 37224
+          line: 632
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49076"
+      unit_id: "normative_49776"
       source_span:
         start:
-          offset: 49076
-          line: 668
+          offset: 49776
+          line: 682
           column: 1
         end:
-          offset: 49098
-          line: 668
+          offset: 49798
+          line: 682
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1506,5 +1523,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:49744dad2602dcf7d9290dd8f642d838c4f0d63b4d4581ba7dbda5a6aa65d3d2"
-  generated_content_sha256: "sha256:79fd1db1e5312eb6f647219213a41a1293ee03fb6364623bc7ee270c84b756ac"
+    sha256: "sha256:3a9875ff2ea690ab5546ec7c7ba0812972ddbc6743a90182db3d22b1badd8dad"
+  generated_content_sha256: "sha256:801b1fb485764ebdc6906e6e3235e50919ae8ad3a0bd8ee617688517f2627ebc"

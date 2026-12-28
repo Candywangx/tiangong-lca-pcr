@@ -506,17 +506,16 @@ process_inventory:
                 basis_kind: "process_output"
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
-      waste:
-        - row_id: spent_hydrogenation_catalyst
-          role: "Spent hydrogenation catalyst"
+        - row_id: spent_hydrogenation_catalyst_recovery
+          role: "Spent catalyst transferred as recovered material"
           name: "Spent catalyst"
-          flow_type: "waste"
+          flow_type: "product"
           flow_ref:
             uuid: "234379c3-585e-479e-8512-d647e4be69a2"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record recovered catalyst as a product output only when it is transferred for verified recovery; otherwise select the correct waste-flow identity and treatment route. Source basis — per 1,000 kg hydrogenated intermediate."
+          description: "Separate destinations at handover. Count each fraction once. Source basis — per 1,000 kg hydrogenated intermediate."
           amount:
-            expression: "measured recovered or discarded catalyst plus catalyst retained in filter media, reconciled with fresh and reused catalyst"
+            expression: "Weigh only catalyst transferred as a product for documented recovery. Exclude catalyst still in use."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
@@ -527,16 +526,27 @@ process_inventory:
               collection_protocol_id: cp_hydrogenation_records
               source_ids:
                 - ec-jrc-fdm-bref-2019
-            ranges:
-              - role: qa_guardrail
-                lower: "0"
-                upper: "10"
-                unit: "kg"
-                basis: "per 1,000 kg hydrogenated intermediate for the nickel-catalysed technique described by the source"
-                basis_kind: "process_output"
-                evidence_kind: "external_source"
-                source_ids:
-                  - ec-jrc-fdm-bref-2019
+            ranges: []
+      waste:
+        - row_id: spent_hydrogenation_catalyst
+          role: "Discarded hydrogenation catalyst for treatment"
+          name: "Discarded hydrogenation catalyst for treatment"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Separate destinations at handover. Count each fraction once. Catalyst recovery and loss QA ceiling (QA guardrail (qa_guardrail)) applies to the group only. Check 0 to 10 kg on the following basis — per 1,000 kg hydrogenated intermediate for the nickel-catalysed technique described by the source (Process output (process_output)). Evidence comes from External source (external_source). Keep unlike units separate and do not assign the group range to each exchange. ec-jrc-fdm-bref-2019 Source basis — per 1,000 kg hydrogenated intermediate."
+          amount:
+            expression: "Measure discarded catalyst, including catalyst retained in filter media only once. Reconcile discarded, recovered and reused fractions against fresh inputs."
+            value_mode: "foreground_record"
+            specificity: "technology_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hydrogenation_records
+              source_ids:
+                - ec-jrc-fdm-bref-2019
+            ranges: []
       elementary:
         - row_id: hydrogen_to_air
           role: "Fugitive or vented hydrogen to air"
@@ -1331,7 +1341,7 @@ data_sources:
     used_for: "Functional-unit completeness, foreground and secondary data, data quality, cut-off disclosure, system boundary, and the allocation hierarchy."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b1d8b096d35406f5bdbf556c5be07398f6700c7744063f0aba83d3e23a143d62"
+  source_sha256: "sha256:acb3e6687be7c07b2ed4547f8b9d7d4de9856b01f580fe59380c0f69a1d29b8b"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7517"
@@ -1382,16 +1392,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51822"
+    - unit_id: "normative_52594"
       family: "allocation"
       span:
         start:
-          offset: 51822
-          line: 919
+          offset: 52594
+          line: 925
           column: 1
         end:
-          offset: 53840
-          line: 930
+          offset: 54612
+          line: 936
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | separable processes, batches, meters, and product lines | Avoid allocation by subdividing unit processes and collecting directly attributable material, energy, emission, and waste records for the covered product. | `eu-environmental-footprint-2021-2279` |\n| `allocation_system_expansion` | multifunctional outputs with a defensible substituted function | If subdivision is not possible, evaluate system expansion before partitioning burdens and document the substituted function and dataset. | `eu-environmental-footprint-2021-2279` |\n| `allocation_physical` | remaining shared inputs and outputs | If allocation cannot be avoided, use a relevant quantifiable physical relationship that reflects the function provided; simple mass allocation is allowed only when mass is demonstrably relevant. | `eu-environmental-footprint-2021-2279` |\n| `allocation_other_relationship` | cases without a defensible physical relationship | Use another relationship such as economic value only after documenting why subdivision, system expansion, and physical allocation are not applicable; prices must match the process stage and reporting period. | `eu-environmental-footprint-2021-2279` |\n| `allocation_internal_recycle` | internal rework, recovered catalyst, recovered fat, and solvent or water recycle | Keep internal recycle inside the foreground balance and count only net purchased inputs and net outputs crossing the boundary. Do not assign avoided burdens to internal recycle. | `eu-environmental-footprint-2021-2279` |\n| `allocation_residue_status` | recovered fat, distillate, spent catalyst, filter media, and other residues | Classify an output as co-product, recoverable material, or waste from documented destination and market function. Disclose the allocation or treatment applied and test sensitivity when the choice is material. | `eu-environmental-footprint-2021-2279` |\n\n"
       headings:
@@ -1410,12 +1420,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51822
-              line: 919
+              offset: 52594
+              line: 925
               column: 1
             end:
-              offset: 51862
-              line: 919
+              offset: 52634
+              line: 925
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1430,16 +1440,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_65061"
+    - unit_id: "normative_65833"
       family: "validation"
       span:
         start:
-          offset: 65061
-          line: 967
+          offset: 65833
+          line: 973
           column: 1
         end:
-          offset: 67975
-          line: 982
+          offset: 68747
+          line: 988
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | product category and reference flow | The canonical PCR id, reference flow UUID, mass property UUID, unit-group UUID, CPC context, product name, and required qualifiers are present and mutually consistent. | `unsd-cpc-3-0-21590` |\n| `validate_reference_mass` | final dataset | Exactly one reference product is normalized to 1 kg conforming net output; packaging, off-spec material, rework, and co-products are not counted as reference product. | `eu-environmental-footprint-2021-2279` |\n| `validate_route_processes` | process map | `feedstock_receipt_conditioning` and `finishing_and_dispatch` are present; every declared hydrogenation, interesterification, re-esterification, or elaidinisation route has a matching process inventory and collection protocol. | `ec-jrc-fdm-bref-2019` |\n| `validate_uuid_integrity` | all UUID-bearing rows | Every stored UUID is confirmed without a dataset version and its flow type, property, unit, route, and compartment match the row. Unresolved route-specific identities remain explicit blockers and are never replaced by a semantically wrong proxy. |  |\n| `validate_mass_balance` | each process and full foreground | Inputs, outputs, wastes, elementary releases, recycle, and inventory change reconcile; every unexplained residual is quantified, investigated, and disclosed. | `eu-environmental-footprint-2021-2279` |\n| `validate_hydrogenation` | hydrogenation route | Hydrogen supply route, net use, vent or fugitive release, catalyst identity, active content, reuse, recovery, spent-catalyst destination, and achieved product modification are reported. | `ec-jrc-fdm-bref-2019` |\n| `validate_water_and_waste` | water, wastewater, catalyst, filter media, and residues | Intake, recirculation, discharge, treatment destination, pollutant data, recovered materials, and waste status are consistent with water and mass balances. | `ec-jrc-fdm-bref-2019` |\n| `validate_allocation` | shared and multifunctional operations | Allocation is avoided by subdivision or system expansion where possible; any physical or other allocation is justified, reproducible, and disclosed with sensitivity when material. | `eu-environmental-footprint-2021-2279` |\n| `validate_grade_and_law` | food-, feed-, or technical-grade output | The declared grade, jurisdiction, source-fat eligibility, quality specification, and applicable legal or customer limits are supported by current records; this PCR does not convert Codex or EU examples into universal limits. | `codex-cxs-211-1999`; `eu-regulation-853-2004` |\n| `validate_data_quality` | foreground and upstream data | Coverage, calibration, technological, geographical and time representativeness, precision, substitutions, missing data, and every provisional estimate are reported. | `eu-environmental-footprint-2021-2279` |\n\n"
       headings:
@@ -1458,12 +1468,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 65061
-              line: 967
+              offset: 65833
+              line: 973
               column: 1
             end:
-              offset: 65083
-              line: 967
+              offset: 65855
+              line: 973
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1560,210 +1570,210 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_51822"
+      unit_id: "normative_52594"
       source_span:
         start:
-          offset: 51935
-          line: 923
+          offset: 52707
+          line: 929
           column: 1
         end:
-          offset: 52219
-          line: 923
+          offset: 52991
+          line: 929
           column: 285
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_system_expansion"
       identity_kind: "explicit"
-      unit_id: "normative_51822"
+      unit_id: "normative_52594"
       source_span:
         start:
-          offset: 52220
-          line: 924
+          offset: 52992
+          line: 930
           column: 1
         end:
-          offset: 52498
-          line: 924
+          offset: 53270
+          line: 930
           column: 279
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_51822"
+      unit_id: "normative_52594"
       source_span:
         start:
-          offset: 52499
-          line: 925
+          offset: 53271
+          line: 931
           column: 1
         end:
-          offset: 52800
-          line: 925
+          offset: 53572
+          line: 931
           column: 302
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_other_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_51822"
+      unit_id: "normative_52594"
       source_span:
         start:
-          offset: 52801
-          line: 926
+          offset: 53573
+          line: 932
           column: 1
         end:
-          offset: 53138
-          line: 926
+          offset: 53910
+          line: 932
           column: 338
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_internal_recycle"
       identity_kind: "explicit"
-      unit_id: "normative_51822"
+      unit_id: "normative_52594"
       source_span:
         start:
-          offset: 53139
-          line: 927
+          offset: 53911
+          line: 933
           column: 1
         end:
-          offset: 53476
-          line: 927
+          offset: 54248
+          line: 933
           column: 338
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_residue_status"
       identity_kind: "explicit"
-      unit_id: "normative_51822"
+      unit_id: "normative_52594"
       source_span:
         start:
-          offset: 53477
-          line: 928
+          offset: 54249
+          line: 934
           column: 1
         end:
-          offset: 53838
-          line: 928
+          offset: 54610
+          line: 934
           column: 362
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_65061"
+      unit_id: "normative_65833"
       source_span:
         start:
-          offset: 65156
-          line: 971
+          offset: 65928
+          line: 977
           column: 1
         end:
-          offset: 65410
-          line: 971
+          offset: 66182
+          line: 977
           column: 255
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_65061"
+      unit_id: "normative_65833"
       source_span:
         start:
-          offset: 65411
-          line: 972
+          offset: 66183
+          line: 978
           column: 1
         end:
-          offset: 65666
-          line: 972
+          offset: 66438
+          line: 978
           column: 256
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_processes"
       identity_kind: "explicit"
-      unit_id: "normative_65061"
+      unit_id: "normative_65833"
       source_span:
         start:
-          offset: 65667
-          line: 973
+          offset: 66439
+          line: 979
           column: 1
         end:
-          offset: 65965
-          line: 973
+          offset: 66737
+          line: 979
           column: 299
     - pointer: "/validation_rules/3"
       rule_id: "validate_uuid_integrity"
       identity_kind: "explicit"
-      unit_id: "normative_65061"
+      unit_id: "normative_65833"
       source_span:
         start:
-          offset: 65966
-          line: 974
+          offset: 66738
+          line: 980
           column: 1
         end:
-          offset: 66270
-          line: 974
+          offset: 67042
+          line: 980
           column: 305
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_65061"
+      unit_id: "normative_65833"
       source_span:
         start:
-          offset: 66271
-          line: 975
+          offset: 67043
+          line: 981
           column: 1
         end:
-          offset: 66534
-          line: 975
+          offset: 67306
+          line: 981
           column: 264
     - pointer: "/validation_rules/5"
       rule_id: "validate_hydrogenation"
       identity_kind: "explicit"
-      unit_id: "normative_65061"
+      unit_id: "normative_65833"
       source_span:
         start:
-          offset: 66535
-          line: 976
+          offset: 67307
+          line: 982
           column: 1
         end:
-          offset: 66798
-          line: 976
+          offset: 67570
+          line: 982
           column: 264
     - pointer: "/validation_rules/6"
       rule_id: "validate_water_and_waste"
       identity_kind: "explicit"
-      unit_id: "normative_65061"
+      unit_id: "normative_65833"
       source_span:
         start:
-          offset: 66799
-          line: 977
+          offset: 67571
+          line: 983
           column: 1
         end:
-          offset: 67070
-          line: 977
+          offset: 67842
+          line: 983
           column: 272
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_65061"
+      unit_id: "normative_65833"
       source_span:
         start:
-          offset: 67071
-          line: 978
+          offset: 67843
+          line: 984
           column: 1
         end:
-          offset: 67359
-          line: 978
+          offset: 68131
+          line: 984
           column: 289
     - pointer: "/validation_rules/8"
       rule_id: "validate_grade_and_law"
       identity_kind: "explicit"
-      unit_id: "normative_65061"
+      unit_id: "normative_65833"
       source_span:
         start:
-          offset: 67360
-          line: 979
+          offset: 68132
+          line: 985
           column: 1
         end:
-          offset: 67706
-          line: 979
+          offset: 68478
+          line: 985
           column: 347
     - pointer: "/validation_rules/9"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_65061"
+      unit_id: "normative_65833"
       source_span:
         start:
-          offset: 67707
-          line: 980
+          offset: 68479
+          line: 986
           column: 1
         end:
-          offset: 67973
-          line: 980
+          offset: 68745
+          line: 986
           column: 267
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1864,27 +1874,27 @@ normative_context:
           column: 310
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51822"
+      unit_id: "normative_52594"
       source_span:
         start:
-          offset: 51822
-          line: 919
+          offset: 52594
+          line: 925
           column: 1
         end:
-          offset: 51862
-          line: 919
+          offset: 52634
+          line: 925
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_65061"
+      unit_id: "normative_65833"
       source_span:
         start:
-          offset: 65061
-          line: 967
+          offset: 65833
+          line: 973
           column: 1
         end:
-          offset: 65083
-          line: 967
+          offset: 65855
+          line: 973
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1893,5 +1903,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b1d8b096d35406f5bdbf556c5be07398f6700c7744063f0aba83d3e23a143d62"
-  generated_content_sha256: "sha256:66cb228ed0ed24aa7e042fe2e7de7b6399211cbb84a171f9672186f5b7100e23"
+    sha256: "sha256:acb3e6687be7c07b2ed4547f8b9d7d4de9856b01f580fe59380c0f69a1d29b8b"
+  generated_content_sha256: "sha256:603e75947f379a81f0494f76f229cc20c6d15ad0d2da341a56773a7d550942bb"

@@ -52,7 +52,7 @@ Exclude unmanned aircraft, helicopters/rotorcraft, unpowered or powered gliders,
 | --- | --- | --- | --- | --- |
 | reference_mass | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_mass. |
 | electricity_energy | frame_power; coat_power; system_power; test_power | Energy `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Meter actual electrical energy; kWh multiplied by3.6MJ/kWh, no rated-power-times-assumed-time substitution. |
-| scrap_volume | al_scrap | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Measure loose bulk volume including voids for this waste reference property. Keep independent scrap kg for metal balance; no100kg/m3 default conversion. |
+| scrap_volume | al_scrap | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Measure loose bulk volume including voids for offcuts transferred as a product. Keep independent scrap kg for metal balance; no100kg/m3 default conversion. |
 
 ## 5. System Boundary
 
@@ -152,22 +152,33 @@ Actual below1kV grid-user cutting/forming/drilling/joining/jigging demand; compr
 - Collection protocol: `cp_airframe`
 - Sources:
 
-##### Waste flows
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
 
-##### Waste flows
+###### Loose new aluminium offcuts for recovery (`al_scrap`)
 
-###### Aluminium scrap, new, loose (`al_scrap`)
-
-Actual loose uncompacted new offcuts leaving plant, collected bulk volume m3 including voids; calibrated container dimensions/fill and original observations per accepted unit. Independently weigh scrap kg for metal balance; do not apply public default bulk density100kg/m3.
+Separate destinations at handover. Count each fraction once. Measure uncompacted bulk m3 including voids by calibrated container fill per accepted unit only for offcuts transferred as a product. Weigh kg independently for the metal balance. Never assume 100 kg/m3.
 
 - Selected flow: Aluminium scrap, new, loose `0f5a6a98-22cc-4549-af43-6ed44014e5de`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_airframe.
+- Value mode: foreground_record
+- Specificity: site_specific
+- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
+- Basis kind: reference_flow
+- Evidence kind: collected_record
+- Collection protocol: `cp_airframe`
+- Sources:
+
+##### Waste flows
+
+###### Discarded aluminium offcuts for treatment (`al_scrap_treatment`)
+
+Separate destinations at handover. Count each fraction once. Weigh discarded aluminium in kg per accepted unit separately from recovered offcuts and internal returns.
+
+- Selected flow: Discarded aluminium offcuts for treatment
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_airframe.
 - Value mode: foreground_record
 - Specificity: site_specific
@@ -638,7 +649,7 @@ Only individually measured NO CAS10102-43-9 immediate unspecified air from actua
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| normalize_mass | sheet; steel_tube; solid_rivet; frame_power; al_scrap; particle_air; epoxy_primer; coat_water; coat_power; paint_residue; xylene_air; piston_engine; propeller; landing_gear; brake_unit; windshield; seat; radio; harness; battery; engine_oil; coolant; system_power; test_gasoline; test_power; used_oil; fossil_co2_air; no_air; film | q_ref = q_item / M; q_item = exchange amount per one accepted finished unit; q_ref = exchange amount per 1 kg reference flow. | q_item; M; cp_mass | q_ref |  |
+| normalize_mass | sheet; steel_tube; solid_rivet; frame_power; al_scrap; al_scrap_treatment; particle_air; epoxy_primer; coat_water; coat_power; paint_residue; xylene_air; piston_engine; propeller; landing_gear; brake_unit; windshield; seat; radio; harness; battery; engine_oil; coolant; system_power; test_gasoline; test_power; used_oil; fossil_co2_air; no_air; film | q_ref = q_item / M; q_item = exchange amount per one accepted finished unit; q_ref = exchange amount per 1 kg reference flow. | q_item; M; cp_mass | q_ref |  |
 
 q_item is actual attributed exchange after measured returns/stock/recovery and rework divided by matched accepted unit count. Preserve kg, MJ or m3 numerator: m3/kg for loose scrap, MJ/kg for electricity. Engine q_item is installed supplied-engine kg, not Item(s). Any count/volume conversion needs actual same-item mass/geometry/state evidence and uncertainty. Do not use catalogue aircraft/engine mass, standard fuel density or MTOW.
 

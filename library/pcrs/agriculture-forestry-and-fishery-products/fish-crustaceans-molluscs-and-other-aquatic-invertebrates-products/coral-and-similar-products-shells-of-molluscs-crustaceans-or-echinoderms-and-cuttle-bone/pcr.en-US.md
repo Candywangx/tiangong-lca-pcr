@@ -201,13 +201,13 @@ No default waste input is prescribed.
 
 ##### Elementary flows
 
-###### Direct collection interactions or releases (`collection_direct_releases`)
+###### Natural resources extracted during collection (`collection_resource_extraction`)
 
-Instantiate this row only for measured or permit-reported resource extraction, habitat interaction, or direct emissions caused by controlled collection.
+Use only verified extraction. Document habitat interactions separately, with a distinct elementary exchange only when supported by data.
 
-- Selected flow: Select the applicable Tiangong elementary flow for the measured resource or emission.
+- Selected flow: Site-specific natural resource in its source compartment
 - Flow property / unit: Use the selected Tiangong flow property and unit.
-- Amount rule: Use direct monitoring, permit records, or an approved calculation from collected activity data.
+- Amount rule: Use measured or permitted extraction by resource and source compartment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -252,6 +252,20 @@ Record lost, spilled, damaged, or rejected material only when it occurs and assi
 ##### Elementary flows
 
 Direct releases are recorded in `collection_direct_releases`; do not duplicate emissions already represented by a linked fuel-combustion or transport process.
+
+###### Direct emissions from collection (`collection_direct_releases`)
+
+Record this exchange only when supported by the selected route and site records.
+
+- Selected flow: Emitted substance in the receiving environmental compartment
+- Flow property / unit: Use the selected Tiangong flow property and unit.
+- Amount rule: Use monitoring, permit reports or an approved calculation from collected activity data for each released substance and receiving compartment.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Route-specific (`route_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_direct_releases`
 
 ### Process: Cleaning, drying, and sorting (`cleaning_drying_and_sorting`)
 
