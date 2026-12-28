@@ -112,7 +112,7 @@ test('current fork PR can recover without trusting run.pull_requests or executin
 
 test('budgets, publication, ordinary cancellations, mixed real failures and unknown identities do not retry', async () => {
   for (const options of [
-    { run: { run_attempt: 3 } }, { run: { event: 'workflow_dispatch' } },
+    { run: { run_attempt: 4 } }, { run: { event: 'workflow_dispatch' } },
     { run: { path: '.github/workflows/publish.yml' } }, { run: { status: 'in_progress' } },
     { run: { conclusion: 'success' } }, { run: { head_branch: 'other' } },
     { branchSha: 'b'.repeat(40) }, { annotations: [] },
@@ -126,8 +126,10 @@ test('budgets, publication, ordinary cancellations, mixed real failures and unkn
     assert.equal((await recoverRunnerAllocation(f.context, f.api)).action, 'skip', JSON.stringify(options));
     assert.equal(f.calls.some(c => c.method === 'POST'), false);
   }
-  const f = fixture({ run: { run_attempt: 2 }, jobs: [job({ run_attempt: 2 })] });
-  assert.equal((await recoverRunnerAllocation(f.context, f.api)).action, 'rerun');
+  for (const attempt of [2, 3]) {
+    const f = fixture({ run: { run_attempt: attempt }, jobs: [job({ run_attempt: attempt })] });
+    assert.equal((await recoverRunnerAllocation(f.context, f.api)).action, 'rerun');
+  }
   const aggregate = fixture({ jobs: [job({ name: 'validate', conclusion: 'failure' })] });
   assert.equal((await recoverRunnerAllocation(aggregate.context, aggregate.api)).action, 'rerun');
 });

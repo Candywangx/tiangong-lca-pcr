@@ -438,7 +438,8 @@ with `complete-attempt-required`. The controller never requests a whole-workflow
 rerun. A fresh full qualification must still collect all required shard and
 coverage evidence together. The original attempts stay visible.
 
-Only attempts 1 and 2 can request a retry (three total, including manual reruns).
+Only attempts 1 through 3 can request a retry. The initial run and up to three
+retries share a four-attempt budget that includes manual reruns.
 Per-run concurrency serializes recovery. API or evidence errors stop it. The run
 summary records the decision, attempt and affected job IDs. Publication workflows
 retain their separate retry contract.

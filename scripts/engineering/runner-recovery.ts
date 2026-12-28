@@ -99,8 +99,8 @@ export async function recoverRunnerAllocation(context: RecoveryEvent, api: Api):
   const original = context.run, runId = integer(original.id), attempt = integer(original.run_attempt);
   const result = (reason: string, jobIds: number[] = [], action: 'skip' | 'rerun' = 'skip'): RecoveryResult =>
     ({ action, reason, runId, attempt, jobIds });
-  // Absolute attempt cap also counts manual reruns; no separate mutable retry counter.
-  if (attempt >= 3) return result('attempt-limit');
+  // Allow three retries after the initial run. Manual reruns consume the same budget.
+  if (attempt >= 4) return result('attempt-limit');
   if (original.path !== workflowPath || !['push', 'pull_request'].includes(String(original.event))) return result('unsupported-workflow');
   const root = `/repos/${context.repository}`;
   let run = object(await api(`${root}/actions/runs/${runId}`));
