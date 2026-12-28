@@ -410,10 +410,10 @@ process_inventory:
           flow_type: "elementary"
           flow_ref:
             uuid: "419682fe-60fb-4b43-be89-bf2824b51104"
-          property_unit: "Mass / kg"
-          description: "Water withdrawal is recorded as an input elementary flow. Amount rule: calculated from irrigation water record; normalization basis: per 1,000 kg harvested seed crop. Source basis — per 1,000 kg harvested seed crop."
+          property_unit: "Volume / m3"
+          description: "For irrigated fields, count only direct raw abstraction attributable to the field. Exclude reuse and extraction covered by a supplier or linked water node. Keep delivered water separate and document conveyance losses. Use the generic resource only where the source and compartment match. Distinguish freshwater from seawater and select a regional or scarcity-specific freshwater flow for water scarcity assessment. Source basis — per 1,000 kg harvested seed crop."
           amount:
-            expression: "calculated from irrigation water record"
+            expression: "Use assigned raw withdrawal in m3 (L divided by 1,000) or divide raw mass (kg) by measured positive density (kg/m3) for that source and temperature. Normalize once to the stated output."
             value_mode: "calculated_value"
             specificity: "generic"
             basis:
@@ -1125,9 +1125,9 @@ dataset_production:
       process_id: "field_seed_multiplication"
       flow_role: "irrigation water"
       record_type: "irrigation record"
-      raw_fields: "water source; volume or mass; pumping period; field id"
-      collection_method: "meter reading, pumping log, or water invoice. sum irrigation water and convert to mass where needed"
-      unit: "kg or m3 converted to kg"
+      raw_fields: "water source; withdrawal point; period; field id; raw and delivered quantities; losses; reuse; provider coverage; temperature and density when converting"
+      collection_method: "Use meters, pump logs and invoices. Separate direct abstraction from delivered irrigation water. Multiply delivered m3 by measured delivery density (kg/m3) for product mass."
+      unit: "kg for supplied product and m3 for direct withdrawal"
       frequency: "per irrigation event"
       temporal_coverage: "crop cycle"
       site_scope: "irrigated seed multiplication field"
@@ -1333,11 +1333,11 @@ dataset_production:
         - usda-seed-cleaning-handling
     - id: calculate_water_withdrawal
       applies_to: "irrigation water withdrawal"
-      rule: "convert metered irrigation volume to mass and normalize to harvested seed output"
+      rule: "Normalize attributable raw volume (m3 metered or kg divided by source density in kg/m3) once to harvested seed output. Exclude reuse and supplier-covered withdrawals."
       inputs:
         - cp_irrigation_water_records
         - cp_harvested_seed_mass
-      output: "kg water withdrawal per reference output"
+      output: "m3 water withdrawal per reference output"
       source_ids: []
     - id: calculate_field_energy_co2
       applies_to: "field energy fossil CO2"
@@ -1471,7 +1471,7 @@ data_sources:
     used_for: "QA guardrails for reference outputs and mass-balance checks."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:693ceacf6df5f0b676f9b6c82231ae9ec6103a904f5eed9e1e90000865deaec2"
+  source_sha256: "sha256:5bb6e8daf44533116f868b4ae3b0c5f7b25e5bd49741e97171b4e3b333d5780a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4817"
@@ -1522,15 +1522,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45714"
+    - unit_id: "normative_46110"
       family: "allocation"
       span:
         start:
-          offset: 45714
+          offset: 46110
           line: 946
           column: 1
         end:
-          offset: 46395
+          offset: 46791
           line: 957
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nApply allocation decisions in this order:\n\n1. Avoid allocation by subdividing seed production, screenings, straw management, and reject handling processes.\n2. Use substitution only when the displaced product and market are supported by evidence.\n3. Use economic allocation when seed, screenings, and straw are all marketable products and price data are reliable.\n4. Use mass allocation only as a fallback and disclose the sensitivity.\n\nRejected seed, screenings, straw, and packaging waste must have declared fates, such as product output, waste treatment, field return, incorporation, feed use, open burning, or another evidenced route.\n\n"
@@ -1550,11 +1550,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45714
+              offset: 46110
               line: 946
               column: 1
             end:
-              offset: 45754
+              offset: 46150
               line: 946
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1570,15 +1570,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_58990"
+    - unit_id: "normative_59673"
       family: "validation"
       span:
         start:
-          offset: 58990
+          offset: 59673
           line: 1005
           column: 1
         end:
-          offset: 59731
+          offset: 60414
           line: 1018
           column: 1
       markdown: "## 9. Validation Rules\n\nBefore publishing a foreground data package using this PCR, check:\n\n- reference flow includes mass, gate, seed treatment status, and seed quality qualifiers\n- dataset metadata distinguishes seed product from commodity grain\n- field seed multiplication and seed conditioning are separate when data are available\n- fertilizer, fuel, irrigation, conditioning energy, packaging, and seed treatment inputs are addressed\n- N2O, ammonia, nitrate, fossil CO2, water withdrawal, and land occupation are considered when in scope\n- screenings, rejected seed, straw, and packaging waste have declared fates\n- allocation method is declared and justified\n- values outside typical ranges include a source note and method rationale\n\n"
@@ -1598,11 +1598,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 58990
+              offset: 59673
               line: 1005
               column: 1
             end:
-              offset: 59012
+              offset: 59695
               line: 1005
               column: 23
           text: "## 9. Validation Rules"
@@ -1700,170 +1700,170 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_45714"
+      unit_id: "normative_46110"
       source_span:
         start:
-          offset: 45799
+          offset: 46195
           line: 950
           column: 1
         end:
-          offset: 45911
+          offset: 46307
           line: 950
           column: 113
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_45714"
+      unit_id: "normative_46110"
       source_span:
         start:
-          offset: 45912
+          offset: 46308
           line: 951
           column: 1
         end:
-          offset: 46001
+          offset: 46397
           line: 951
           column: 90
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_45714"
+      unit_id: "normative_46110"
       source_span:
         start:
-          offset: 46002
+          offset: 46398
           line: 952
           column: 1
         end:
-          offset: 46118
+          offset: 46514
           line: 952
           column: 117
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_45714"
+      unit_id: "normative_46110"
       source_span:
         start:
-          offset: 46119
+          offset: 46515
           line: 953
           column: 1
         end:
-          offset: 46190
+          offset: 46586
           line: 953
           column: 72
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_45714"
+      unit_id: "normative_46110"
       source_span:
         start:
-          offset: 46192
+          offset: 46588
           line: 955
           column: 1
         end:
-          offset: 46393
+          offset: 46789
           line: 955
           column: 202
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_58990"
+      unit_id: "normative_59673"
       source_span:
         start:
-          offset: 59082
+          offset: 59765
           line: 1009
           column: 1
         end:
-          offset: 59170
+          offset: 59853
           line: 1009
           column: 89
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_58990"
+      unit_id: "normative_59673"
       source_span:
         start:
-          offset: 59171
+          offset: 59854
           line: 1010
           column: 1
         end:
-          offset: 59237
+          offset: 59920
           line: 1010
           column: 67
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_58990"
+      unit_id: "normative_59673"
       source_span:
         start:
-          offset: 59238
+          offset: 59921
           line: 1011
           column: 1
         end:
-          offset: 59324
+          offset: 60007
           line: 1011
           column: 87
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_58990"
+      unit_id: "normative_59673"
       source_span:
         start:
-          offset: 59325
+          offset: 60008
           line: 1012
           column: 1
         end:
-          offset: 59428
+          offset: 60111
           line: 1012
           column: 104
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_58990"
+      unit_id: "normative_59673"
       source_span:
         start:
-          offset: 59429
+          offset: 60112
           line: 1013
           column: 1
         end:
-          offset: 59532
+          offset: 60215
           line: 1013
           column: 104
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_58990"
+      unit_id: "normative_59673"
       source_span:
         start:
-          offset: 59533
+          offset: 60216
           line: 1014
           column: 1
         end:
-          offset: 59608
+          offset: 60291
           line: 1014
           column: 76
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_58990"
+      unit_id: "normative_59673"
       source_span:
         start:
-          offset: 59609
+          offset: 60292
           line: 1015
           column: 1
         end:
-          offset: 59654
+          offset: 60337
           line: 1015
           column: 46
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "snapshot_local"
-      unit_id: "normative_58990"
+      unit_id: "normative_59673"
       source_span:
         start:
-          offset: 59655
+          offset: 60338
           line: 1016
           column: 1
         end:
-          offset: 59729
+          offset: 60412
           line: 1016
           column: 75
   diagnostics:
@@ -1893,26 +1893,26 @@ normative_context:
           column: 148
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45714"
+      unit_id: "normative_46110"
       source_span:
         start:
-          offset: 45714
+          offset: 46110
           line: 946
           column: 1
         end:
-          offset: 45754
+          offset: 46150
           line: 946
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_58990"
+      unit_id: "normative_59673"
       source_span:
         start:
-          offset: 58990
+          offset: 59673
           line: 1005
           column: 1
         end:
-          offset: 59012
+          offset: 59695
           line: 1005
           column: 23
 projection_metadata:
@@ -1922,5 +1922,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:693ceacf6df5f0b676f9b6c82231ae9ec6103a904f5eed9e1e90000865deaec2"
-  generated_content_sha256: "sha256:a1e49d39985e56f56d5df92a99e4fed137cdfcf939ff48ab3eba2c97b9ac8a20"
+    sha256: "sha256:5bb6e8daf44533116f868b4ae3b0c5f7b25e5bd49741e97171b4e3b333d5780a"
+  generated_content_sha256: "sha256:4a3666cee2fa81b70d783924286d3959fad300f7364b4fba4fecc052fe523c71"

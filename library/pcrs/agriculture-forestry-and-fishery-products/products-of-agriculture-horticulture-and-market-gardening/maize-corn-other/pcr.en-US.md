@@ -289,13 +289,13 @@ Source basis — per crop cycle.
 
 ###### Water withdrawal (`water_withdrawal`)
 
-Water withdrawal is calculated from irrigation water records when irrigation is included.
+For irrigated fields, count only direct raw abstraction attributable to the field. Exclude reuse and extraction covered by a supplier or linked water node. Keep delivered water separate and document conveyance losses. Use the generic resource only where the source and compartment match. Distinguish freshwater from seawater and select a regional or scarcity-specific freshwater flow for water scarcity assessment.
 
 Source basis — per 1,000 kg harvested maize grain.
 
 - Selected flow: water `419682fe-60fb-4b43-be89-bf2824b51104`
-- Flow property / unit: Mass / kg
-- Amount rule: calculated from irrigation water source, volume, and conversion basis
+- Flow property / unit: Volume / m3
+- Amount rule: Use assigned raw withdrawal in m3 (L divided by 1,000) or divide raw mass (kg) by measured positive density (kg/m3) for that source and temperature. Normalize once to the stated output.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -767,7 +767,7 @@ Residue fate must be declared as field return, removal for feed, bedding, fuel, 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_seed_input_records | field_maize_production | maize seed input | planting record | seed product; variety or hybrid; seed count or mass; field id; planting date | invoice, seed tag, planter monitor, or farm log. sum seed input and normalize to harvested grain output | kg or seed count converted to kg | per planting event | crop cycle | maize field | per 1 kg reference flow | invoice, seed tag, farm log, or planter monitor |
 | cp_fertilizer_input_records | field_maize_production | fertilizer inputs | fertilizer application record | product; nutrient content; product mass; application date; field id | invoice, applicator record, or farm operation log. sum product and nutrient mass and normalize to harvested grain output | kg product and kg nutrient | per application | crop cycle | maize field | per 1 kg reference flow | invoice, applicator record, or farm log |
-| cp_irrigation_water_records | field_maize_production | irrigation water | irrigation record | water source; volume or mass; pumping period; field id | meter reading, pumping log, or water invoice. sum irrigation water and convert to mass where needed | kg or m3 converted to kg | per irrigation event | crop cycle | irrigated maize field | per 1 kg reference flow | meter record, pumping log, or water invoice |
+| cp_irrigation_water_records | field_maize_production | irrigation water | irrigation record | water source; withdrawal point; period; field id; raw and delivered quantities; losses; reuse; provider coverage; temperature and density when converting | Use meters, pump logs and invoices. Separate direct abstraction from delivered irrigation water. Multiply delivered m3 by measured delivery density (kg/m3) for product mass. | kg for supplied product and m3 for direct withdrawal | per irrigation event | crop cycle | irrigated maize field | per 1 kg reference flow | meter record, pumping log, or water invoice |
 | cp_field_fuel_records | field_maize_production | field machinery fuel | field operation fuel record | operation; machine; fuel type; fuel quantity; field id | fuel log, invoice, or machine telematics. sum fuel by operation and normalize to harvested grain output | kg or L converted to kg | per field operation | crop cycle | maize field | per 1 kg reference flow | fuel log, invoice, or telematics record |
 | cp_crop_protection_records | field_maize_production | crop protection product | crop protection application record | product; active ingredient; formulated product mass; application date; field id | spray log, applicator record, or product invoice. sum active ingredient or product mass and normalize to harvested grain output | kg active ingredient or kg product | per application | crop cycle | maize field | per 1 kg reference flow | spray log, product label, applicator record |
 | cp_land_use_records | field_maize_production | land occupation | field area record | field id; planted area; crop duration | farm field record or GIS area record. multiply area by crop duration where area-time is required | ha and crop duration | per crop cycle | crop cycle | maize field | per 1 kg reference flow | field map, GIS record, or farm record |
@@ -787,7 +787,7 @@ Residue fate must be declared as field return, removal for feed, bedding, fuel, 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | normalize_harvested_grain | harvested grain mass | convert harvested mass from recorded moisture to declared moisture basis, then normalize to reference output | cp_harvested_grain_records; cp_saleable_grain_records | kg harvested maize grain per reference output | `fao-maize-postharvest-operations` |
-| calculate_water_withdrawal | irrigation water withdrawal | convert metered irrigation volume to mass and normalize to harvested grain output | cp_irrigation_water_records; cp_harvested_grain_records | kg water withdrawal per reference output |  |
+| calculate_water_withdrawal | irrigation water withdrawal | Normalize attributable raw volume (m3 metered or kg divided by source density in kg/m3) once to harvested maize grain output. Exclude reuse and supplier-covered withdrawals. | cp_irrigation_water_records; cp_harvested_grain_records | m3 water withdrawal per reference output |  |
 | calculate_soil_n2o | managed soil N2O | apply declared IPCC tier or reviewed regional method using synthetic N, organic N, residue N, mineralized N, and leaching or volatilization parameters where required | cp_fertilizer_input_records; cp_residue_management_records | kg N2O per reference output | `ipcc-2019-managed-soils-n2o` |
 | calculate_field_energy_co2 | field energy fossil CO2 | fuel quantity multiplied by declared fuel emission factor, normalized to harvested grain output | cp_field_fuel_records; cp_harvested_grain_records | kg fossil CO2 from field energy per reference output |  |
 | calculate_postharvest_energy_co2 | post-harvest energy fossil CO2 | drying, handling, and storage energy multiplied by declared emission factors, normalized to saleable grain output | cp_postharvest_energy_records; cp_saleable_grain_records | kg fossil CO2 from post-harvest energy per reference output |  |

@@ -42,13 +42,13 @@ sync_with: pcr.en-US.md
 | 字段 | 值 |
 | --- | --- |
 | 参考数量 | 1000 |
-| 参考产品流 | 化纤布类 `95a493a4-1e51-4eb5-9b7c-e06bf912e993` |
+| 参考产品流 | 经纺纱前加工的合成短纤维 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | 参考单位 | kg |
-| 必需限定信息 | CPC 26210 范围确认；材料状态为已作纺纱前加工的合成短纤维且明确不是 cloth；聚合物种类；各混纤组分及质量分数；原生或回收来源；纤维长度分布；线密度；卷曲；油剂、润滑剂及抗静电剂含量；梳理、精梳、并条或其他加工状态；湿法/热处理状态；水分基准；散纤维、纤网、条子或包的交付形态；生产地域；技术路线；报告期 |
+| 必需限定信息 | CPC 26210 范围确认；材料状态为已作纺纱前加工的合成短纤维且非织物；聚合物种类；各混纤组分及质量分数；原生或回收来源；纤维长度分布；线密度；卷曲；油剂、润滑剂及抗静电剂含量；梳理、精梳、并条或其他加工状态；湿法/热处理状态；水分基准；散纤维、纤网、条子或包的交付形态；生产地域；技术路线；报告期 |
 
-经核验的天工产品流为 state_code=100 的 Product flow，CPC 26210 语义精确，但名称 “Synthetic Fiber Cloth” 会误导。该 UUID 仅作为天工数据库身份使用。每个前景数据包必须在限定信息和产品描述中明确写明“经纺纱前加工的合成短纤维，不是机织物”，绝不得据此名称纳入机织或任何织物制造。分类范围由 `un-cpc-v3-2025` 支持，产品状态区分由 `ec-jrc-txt-bref-2023` 和 `ifc-textile-ehs-2007` 支持。
+应记录未纺短纤维的组成、加工状态和交付形态。仅在产品流与这些特征一致时绑定 UUID，不能只依据分类代码。分类范围由 `un-cpc-v3-2025` 支持，产品状态区分由 `ec-jrc-txt-bref-2023` 和 `ifc-textile-ehs-2007` 支持。
 
 产品及交付条件　功能单位由声明调湿状态下恰好 1,000 kg 净参考产品实现
 
@@ -1767,13 +1767,13 @@ Record electricity for baling, compression, wrapping, conveying and dispatch equ
 
 ###### Net prepared synthetic staple fibre output (`reference_output`)
 
-This is the reference output. It represents synthetic staple fibre processed for spinning and explicitly does not represent cloth, yarn or fabric despite the selected Tiangong flow name.
+净产出为已完成纺纱前加工的合成短纤维，不包括纱线或织物。
 
-产出计量　fixed reference amount of 1,000 kg net fibre excluding packaging at the declared moisture state。原始记录基准　exactly 1,000 kg net prepared synthetic staple fibre。
+产出计量　按声明的水分基准固定为 1,000 kg 净纤维，不含包装。原始记录基准　1,000 kg 经纺纱前加工的合成短纤维净重。
 
-- 选定流：化纤布类 `95a493a4-1e51-4eb5-9b7c-e06bf912e993`
-- UUID 状态：confirmed Tiangong Product flow; CPC 26210 semantic identity only; misleading name does not denote cloth
-- 适用条件：Required reference output for every conforming data package
+- 选定流：经纺纱前加工的合成短纤维
+- UUID 状态：待匹配相同加工状态的合成短纤维产品流
+- 适用条件：所有适用数据包均须包含该参考产出。
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：1000 kg
 - 数值来源模式：Fixed value (`fixed_value`)
@@ -1964,7 +1964,7 @@ Record discarded wooden pallets separately from reused pallets and other packagi
 
 | rule_id | 适用对象 | 规则 | 来源 |
 | --- | --- | --- | --- |
-| `validation_reference_identity` | 参考流和产品描述 | 必须使用产品流 UUID 95a493a4-1e51-4eb5-9b7c-e06bf912e993、Mass UUID 93a60a56-a3c8-11da-a746-0800200b9a66、Units of mass UUID 93a60a57-a4c8-11da-a746-0800200c9a66 和 kg；把 “Synthetic Fiber Cloth” 解释为织物而非 CPC 26210 加工后短纤维时拒绝。 | `un-cpc-v3-2025` |
+| `validation_reference_identity` | 参考流和产品描述 | 要求 1,000 kg 经纺纱前加工且未纺成纱的合成短纤维净重，质量 UUID 为 93a60a56-a3c8-11da-a746-0800200b9a66，质量单位组 UUID 为 93a60a57-a4c8-11da-a746-0800200c9a66。绑定产品 UUID 前核实组成、加工状态和交付形态，拒绝纱线或织物。 | `un-cpc-v3-2025` |
 | `validation_scope_state` | 产品类别 | 确认产出是已梳理、精梳或其他纺纱前加工的未纺合成短纤维；拒绝纱线、连续长丝、机织、针织、簇绒、非织造、染色、印花、涂层或后整理产品。 | `un-cpc-v3-2025`; `ec-jrc-txt-bref-2023`; `ifc-textile-ehs-2007` |
 | `validation_required_qualifiers` | 参考产品元数据 | 缺失聚合物/混纤、原料来源、纤维性质、加工状态、可选处理、水分、产出形态、地域、路线或报告期时判不完整。 | `eu-pef-method-2021`; `ec-jrc-txt-bref-2023` |
 | `validation_route_conditioning` | 数据集汇总 | 拒绝跨聚合物、混纤、原生/回收以及干式、精梳/并条、湿式或热路线的无条件平均，要求路线记录或同质性检验。 | `ec-jrc-txt-bref-2023`; `eu-pef-method-2021` |
@@ -1982,8 +1982,8 @@ Record discarded wooden pallets separately from reused pallets and other packagi
 | dataset_role | 加工设施大门处合成短纤维纺纱前加工的路线、产品和设施特定前景数据集 |
 | downstream_use | 只有在方法审查、UUID 补全以及暂定证据替换或批准后，方可作为纱线/纺织品系统的 `secondary_dataset` 或 `background_dataset` |
 | allowed_use | 用于已声明 CPC 26210 聚合物、混纤、原料来源、准备路线、地域、期间和产品状态，并连接独立上游纤维制造与下游纺纱数据集 |
-| excluded_use | 机织或其他 cloth 制造；纺纱/加捻；初级聚合物或化学纤维制造；人造/再生短纤维；未判定混纤；无条件代理其他聚合物、回收路线、湿/热路线、地域或技术 |
-| required_metadata | canonical PCR id；CPC；参考 UUID 和语义限制；聚合物/混纤；原生/回收；纤维长度、线密度、卷曲和油剂；工序；可选处理；水分；产出形态；设施/地域；技术；报告期；分配；上游数据；所有者；审查状态 |
+| excluded_use | 机织或其他织物制造；纺纱/加捻；初级聚合物或化学纤维制造；人造/再生短纤维；未判定混纤；无条件代理其他聚合物、回收路线、湿/热路线、地域或技术 |
+| required_metadata | canonical PCR id；CPC；参考产品身份及加工状态证据；聚合物/混纤；原生/回收；纤维长度、线密度、卷曲和油剂；工序；可选处理；水分；产出形态；设施/地域；技术；报告期；分配；上游数据；所有者；审查状态 |
 | required_quality_disclosure | 前景/次级值；仪器校准；时间和路线覆盖；质量、水量和库存核对；汇总和分配；未解析 UUID；估计登记；来源版本；异常期间；完整性缺口和不确定性 |
 | update_trigger | 新前景测量或审查范围；原子流 UUID 解析；聚合物、混纤、回收含量、化学品、设备、工序、除尘、湿/热处理、包装、分配、上游数据、法规、BAT、分类或参考流语义变化 |
 

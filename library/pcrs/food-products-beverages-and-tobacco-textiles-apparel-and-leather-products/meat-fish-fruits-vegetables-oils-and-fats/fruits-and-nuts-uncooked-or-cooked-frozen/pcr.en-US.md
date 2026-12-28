@@ -15,7 +15,7 @@ This PCR covers factory-gate production of uncooked or cooked fruits and nuts pr
 
 The PCR does not cover fresh, dried, canned, fermented, juiced, pureed, pasted, jammed, provisionally preserved, roasted, salted, or otherwise prepared products whose primary market identity is not frozen fruit or frozen nuts. Agricultural production, inbound transport, downstream distribution, retail, consumer thawing or cooking, and end of life are outside the foreground process boundary but shall be represented by appropriate upstream or downstream datasets when the study boundary includes them.
 
-The selected Tiangong product flow is named **Banana**. UUID `ce6b2d04-9b60-4b60-a4e7-553d7ae67ce0` is a narrow representative identity for a frozen-banana case only. It shall not be treated as the product-flow identity for every fruit or nut in this PCR. A dataset for any other species, mixture, or materially different banana product shall replace this product flow with an appropriate reviewed Tiangong flow or undergo manual identity review before publication.
+Select the frozen product by species or declared mixture, preparation state and release specification. Fresh agricultural produce is an upstream input. Keep its identity separate from each frozen intermediate and the final product.
 
 Codex product standards cited here are applied only to the products expressly covered by each standard. CXS 52-1981 applies to the specified quick-frozen strawberries and CXS 69-1981 to the specified quick-frozen raspberries. CXS 320-2015 is a standard for quick-frozen vegetables and supplies no category-wide requirement for the fruits and nuts covered by this PCR.
 
@@ -27,7 +27,7 @@ Codex product standards cited here are applied only to the products expressly co
 | classification_refs | CPC 3.0: 21493 - Fruits and nuts, uncooked or cooked, frozen |
 | covered_products | Uncooked or cooked frozen fruits; uncooked or cooked frozen nuts; declared mixtures whose primary identity remains frozen fruit or frozen nuts; quick-frozen products only where the declared product and process meet the applicable product-specific standard |
 | excluded_products | Fresh, dried, canned, fermented, juiced, pureed, pasted, jammed, provisionally preserved, roasted, salted, or otherwise prepared products outside the frozen-fruit-or-nut identity; frozen vegetables; products intended to be represented by a different principal food category |
-| representative_product | Frozen banana for the supplied Tiangong product-flow UUID only; this representative is narrower than the category and is not a default identity for other species |
+| representative_product | Frozen banana is one example. Match each lot to the declared frozen product. |
 | production_route | Receipt and preparation of identified fruit or nut material; conditional cooking or blanching; freezing; conditional packaging; on-site frozen storage and factory-gate dispatch |
 | market_state | Frozen product at factory gate, with species, composition, presentation, thermal condition, packaging condition, and intended market use declared |
 
@@ -44,13 +44,13 @@ Codex product standards cited here are applied only to the products expressly co
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Banana `ce6b2d04-9b60-4b60-a4e7-553d7ae67ce0` |
+| Reference product flow | Frozen fruit or nut product at the facility gate |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
-| Required qualifiers | Fruit or nut species and variety where material; single product or mixture composition; raw-material condition; uncooked, cooked, or blanched state; whole, sliced, diced, pure pieces, or other presentation; individual quick frozen, block frozen, or other declared freezing route; product-core release temperature specification and measured result; added ingredients and processing aids; net product mass and packaging exclusion; packaging format; production geography and reference period; on-site frozen-storage temperature and duration; intended direct-consumption or industrial use; applicable product-specific standard; confirmation that the Banana UUID is used only for frozen banana or evidence of replacement/manual identity review |
+| Required qualifiers | Fruit or nut species and variety where material; single product or mixture composition; raw-material condition; uncooked, cooked, or blanched state; whole, sliced, diced, pure pieces, or other presentation; individual quick frozen, block frozen, or other declared freezing route; product-core release temperature specification and measured result; added ingredients and processing aids; net product mass and packaging exclusion; packaging format; production geography and reference period; on-site frozen-storage temperature and duration; intended direct-consumption or industrial use; applicable product-specific standard; verified frozen-product identity |
 
-When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Missing qualifiers make the reference-flow definition incomplete. The Banana UUID is usable without replacement only when the represented product is frozen banana and all other qualifiers match the dataset.
+When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Missing qualifiers make the reference-flow definition incomplete. Verify that the flow covers the frozen state at the declared gate.
 
 Product and gate — The reference flow is the net mass of conforming frozen product needed to deliver the declared 1 kg unit
 
@@ -73,15 +73,15 @@ Quantity basis — 1 kg net frozen product
 | --- | --- |
 | declared_starting_condition | Identified fruit or nut raw material received at the processing facility, with species or mixture, supplier, origin, preparation state, mass, and temperature or preservation condition recorded |
 | starting_condition_role | Foreground entry point for converting received fruit or nut material into conforming frozen product |
-| product_classification_scope | Frozen fruits and nuts within the semantic scope of CPC 3.0 subclass 21493; classification does not authorize use of the Banana UUID for non-banana products |
+| product_classification_scope | Frozen fruits and nuts within CPC 3.0 subclass 21493. Verify the frozen state independently of classification. |
 | recursive_input_rule | A purchased frozen fruit or nut input in the same category shall be recorded as an upstream product input with its own supplier dataset and shall not be recursively reprocessed through this PCR unless the foreground facility actually performs the represented operation |
 | upstream_dataset_requirement | Use product-, geography-, technology-, and time-representative datasets for agricultural production, ingredient production, packaging production, energy supply, water supply, refrigerant production, waste treatment, and inbound transport when those processes fall within the study boundary |
-| disclosure | Declare raw-material entry condition, included facility processes, excluded life-cycle stages, product-specific standard claims, cold-chain hand-off point, allocation choices, data gaps, and whether the reference UUID is retained for frozen banana or replaced/manual-reviewed |
+| disclosure | Declare raw-material entry condition, included facility processes, excluded life-cycle stages, product-specific standard claims, cold-chain hand-off point, allocation choices, data gaps, and evidence of frozen-product identity at release |
 
 | rule_id | Applies to | Rule | source_ids |
 | --- | --- | --- | --- |
 | `boundary_foreground_operations` | Foreground production | Include receiving and preparation, all performed cooking or blanching, freezing, all performed packaging, on-site frozen storage, cleaning attributable to the represented production, process waste and wastewater, utility use, and direct refrigerant losses through factory-gate release. | `eu-pef-2021-2279` |
-| `boundary_upstream_links` | Upstream product inputs | Link every material, ingredient, packaging, energy carrier, water supply, refrigerant, and waste-treatment service to an appropriate upstream dataset when included in the study; do not substitute the Banana reference flow for another species. | `eu-pef-2021-2279` |
+| `boundary_upstream_links` | Upstream product inputs | Link every material, ingredient, packaging, energy carrier, water supply, refrigerant, and waste-treatment service to an appropriate upstream dataset when included in the study; keep the raw input and frozen output distinct. | `eu-pef-2021-2279` |
 | `boundary_exclusions` | Excluded stages | Document and justify excluded processes. Downstream distribution, retail, use, and end of life are outside this factory-gate foreground profile unless the declared study adds them explicitly. | `eu-pef-2021-2279` |
 | `boundary_standard_specificity` | Product-standard claims | Apply CXS 52-1981 only to its specified quick-frozen strawberries and CXS 69-1981 only to its specified quick-frozen raspberries. CXS 320-2015 covers quick-frozen vegetables and shall not be used as evidence for category-wide fruit or nut requirements. | `codex-cxs-52-1981`; `codex-cxs-69-1981`; `codex-cxs-320-2015` |
 
@@ -345,7 +345,7 @@ Record frozen output mass, core-temperature result, freezing route, conformity s
 
 Source basis — per freezing batch.
 
-- Selected flow: Product-appropriate frozen fruit or nut flow; Banana `ce6b2d04-9b60-4b60-a4e7-553d7ae67ce0` only for frozen banana
+- Selected flow: Conforming frozen fruit or nut material before packaging
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured conforming frozen output mass
 - Value mode: Foreground record (`foreground_record`)
@@ -404,7 +404,7 @@ Record the measured frozen material transferred to packaging or repacking.
 
 Source basis — per kg net packed frozen product.
 
-- Selected flow: Product-appropriate frozen fruit or nut flow; Banana UUID only for frozen banana
+- Selected flow: Conforming frozen fruit or nut material before packaging
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured incoming frozen material mass
 - Value mode: Foreground record (`foreground_record`)
@@ -444,7 +444,7 @@ Record net product mass separately from packaging mass and retain lot-to-package
 
 Source basis — per packaging batch.
 
-- Selected flow: Product-appropriate frozen fruit or nut flow; Banana `ce6b2d04-9b60-4b60-a4e7-553d7ae67ce0` only for frozen banana
+- Selected flow: Packed frozen fruit or nut product before storage
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Sum verified net product mass in conforming packages
 - Value mode: Foreground record (`foreground_record`)
@@ -486,7 +486,7 @@ Record lot mass, entry time, entry temperature, storage zone, and packaging cond
 
 Source basis — per kg net frozen product dispatched.
 
-- Selected flow: Product-appropriate frozen fruit or nut flow; Banana UUID only for frozen banana
+- Selected flow: Packed frozen fruit or nut product before storage
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured net frozen product mass entering on-site storage
 - Value mode: Foreground record (`foreground_record`)
@@ -522,11 +522,11 @@ Source basis — per kg net frozen product dispatched.
 
 ###### Factory-gate frozen product (`reference_product`)
 
-This is the quantitative reference output. Retain the selected Banana UUID only for a frozen-banana dataset; replace it or complete manual identity review for every other product.
+This quantitative reference output is the released frozen lot. Verify species, preparation, frozen condition and net edible mass excluding packaging.
 
 Output measurement — Fixed reference amount of 1 kg net conforming frozen product after normalization.
 
-- Selected flow: Banana `ce6b2d04-9b60-4b60-a4e7-553d7ae67ce0`
+- Selected flow: Frozen fruit or nut product at the facility gate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
@@ -611,7 +611,7 @@ Source basis — per kg net frozen product dispatched.
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| `dqr_product_identity` | Reference flow and all product intermediates | Species or mixture, preparation state, composition, presentation, freezing route, release condition, and intended use shall be traceable to each represented lot. The Banana UUID shall appear only for frozen banana unless a documented manual review accepts the exact use. | Product specification; lot records; Tiangong flow selection; identity-review record where applicable |
+| `dqr_product_identity` | Reference flow and all product intermediates | Trace species or mixture, preparation, composition, presentation, freezing route, release condition and intended use to each lot. Verify each flow against its actual stage. | Product specification; lot records; Tiangong flow selection; identity-review record where applicable |
 | `dqr_temporal` | Foreground activity data | Use a declared period that represents the production route and relevant seasonal, start-up, shutdown, defrost, cleaning, and storage conditions; disclose excluded abnormal events and the reason. | Dataset reference period; production calendar; exception log |
 | `dqr_technology_geography` | Facility processes and upstream links | Identify facility, line, freezer technology, storage system, refrigerant, energy supply geography, and raw-material origin sufficiently to select representative upstream data. | Equipment register; supplier records; utility contract; dataset metadata |
 | `dqr_measurement` | Mass, utility, temperature, and refrigerant records | Retain instrument identity, unit, calibration or verification status, reading interval, allocation method, and responsible record. | Calibration certificates; meter checks; service logs; signed batch records |
@@ -623,7 +623,7 @@ Source basis — per kg net frozen product dispatched.
 
 | rule_id | Applies to | Rule | source_ids |
 | --- | --- | --- | --- |
-| `validate_reference_identity` | Reference product flow | Fail validation when Banana UUID `ce6b2d04-9b60-4b60-a4e7-553d7ae67ce0` is used for a non-banana product, an undeclared mixture, or a materially different identity without documented manual review; require a replacement Tiangong product flow otherwise. |  |
+| `validate_reference_identity` | Reference product flow | Reject a fresh produce flow at any frozen stage or an undeclared mixture. Require a verified product identity matching the actual frozen lot before publication. |  |
 | `validate_reference_mass` | Reference flow | Confirm that the quantitative reference is exactly 1 kg net conforming frozen product using Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg, with packaging excluded. | `eu-pef-2021-2279` |
 | `validate_process_coverage` | Foreground system | Confirm receiving and preparation, freezing, and on-site frozen storage/dispatch are represented; include cooking or blanching and packaging when performed; account for cleaning, waste, wastewater, energy, and direct refrigerant loss where applicable. | `eu-pef-2021-2279` |
 | `validate_temperature_claim` | Quick-frozen strawberry or raspberry conformity claim | For a CXS 52-1981 strawberry or CXS 69-1981 raspberry claim, verify recorded thermal-centre temperature reached -18 °C after thermal stabilization and that handling, packaging, and product scope match the cited standard. Do not run this criterion for banana, nuts, or other non-covered products. | `codex-cxs-52-1981`; `codex-cxs-69-1981` |
@@ -639,10 +639,10 @@ Source basis — per kg net frozen product dispatched.
 | dataset_role | Factory-gate foreground dataset for an identified frozen fruit or nut product |
 | downstream_use | `secondary_dataset`; `background_dataset` |
 | allowed_use | Use in process or lifecycle models whose product identity, composition, preparation state, freezing route, geography, time, packaging condition, storage profile, and system boundary are compatible with the published dataset |
-| excluded_use | Automatic representation of all CPC 21493 products by the Banana UUID; use for a non-banana species without flow replacement or manual review; use as a fresh, dried, canned, pureed, jammed, roasted, salted, or frozen-vegetable dataset; extrapolation of product-specific Codex requirements beyond covered products; undisclosed cradle-to-grave claims from this factory-gate profile |
-| required_metadata | PCR id and status; actual product-flow name and UUID; explicit Banana-UUID applicability decision; species or mixture and variety where material; ingredient composition; raw-material state and origin; uncooked/cooked/blanched state; presentation and freezing route; release-temperature specification and result; facility geography and technology; reference period; packaging; on-site storage temperature and duration; applicable standards; boundary; allocation; upstream datasets; data-quality and uncertainty disclosures |
+| excluded_use | Using fresh produce flows for frozen products; use as a fresh, dried, canned, pureed, jammed, roasted, salted, or frozen-vegetable dataset; extrapolation of product-specific Codex requirements beyond covered products; undisclosed cradle-to-grave claims from this factory-gate profile |
+| required_metadata | PCR id and status; actual product-flow name and UUID; verification of species and frozen state; species or mixture and variety where material; ingredient composition; raw-material state and origin; uncooked/cooked/blanched state; presentation and freezing route; release-temperature specification and result; facility geography and technology; reference period; packaging; on-site storage temperature and duration; applicable standards; boundary; allocation; upstream datasets; data-quality and uncertainty disclosures |
 | required_quality_disclosure | Primary-data coverage; meter, scale, probe, and refrigerant-record evidence; process and mass reconciliation; allocation drivers; data gaps and exclusions; temporal, geographic, and technological representativeness; standard-scope checks; deviations and sensitivity results |
-| update_trigger | New or corrected Tiangong product-flow identity; use for any non-banana product; changed species, composition, cooking state, freezing technology, release specification, packaging, storage system, refrigerant, facility, material supplier region, allocation relationship, product-specific standard, or material foreground data; evidence that a cited source has been revised or superseded |
+| update_trigger | New or corrected Tiangong product-flow identity; changed species, composition, cooking state, freezing technology, release specification, packaging, storage system, refrigerant, facility, material supplier region, allocation relationship, product-specific standard, or material foreground data; evidence that a cited source has been revised or superseded |
 
 ## 11. Data Sources
 

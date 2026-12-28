@@ -350,10 +350,10 @@ process_inventory:
           flow_type: "elementary"
           flow_ref:
             uuid: "419682fe-60fb-4b43-be89-bf2824b51104"
-          property_unit: "Mass / kg"
-          description: "Water withdrawal is calculated from irrigation water records when irrigation is included. Source basis — per 1,000 kg harvested maize grain."
+          property_unit: "Volume / m3"
+          description: "For irrigated fields, count only direct raw abstraction attributable to the field. Exclude reuse and extraction covered by a supplier or linked water node. Keep delivered water separate and document conveyance losses. Use the generic resource only where the source and compartment match. Distinguish freshwater from seawater and select a regional or scarcity-specific freshwater flow for water scarcity assessment. Source basis — per 1,000 kg harvested maize grain."
           amount:
-            expression: "calculated from irrigation water source, volume, and conversion basis"
+            expression: "Use assigned raw withdrawal in m3 (L divided by 1,000) or divide raw mass (kg) by measured positive density (kg/m3) for that source and temperature. Normalize once to the stated output."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -901,9 +901,9 @@ dataset_production:
       process_id: "field_maize_production"
       flow_role: "irrigation water"
       record_type: "irrigation record"
-      raw_fields: "water source; volume or mass; pumping period; field id"
-      collection_method: "meter reading, pumping log, or water invoice. sum irrigation water and convert to mass where needed"
-      unit: "kg or m3 converted to kg"
+      raw_fields: "water source; withdrawal point; period; field id; raw and delivered quantities; losses; reuse; provider coverage; temperature and density when converting"
+      collection_method: "Use meters, pump logs and invoices. Separate direct abstraction from delivered irrigation water. Multiply delivered m3 by measured delivery density (kg/m3) for product mass."
+      unit: "kg for supplied product and m3 for direct withdrawal"
       frequency: "per irrigation event"
       temporal_coverage: "crop cycle"
       site_scope: "irrigated maize field"
@@ -1077,11 +1077,11 @@ dataset_production:
         - fao-maize-postharvest-operations
     - id: calculate_water_withdrawal
       applies_to: "irrigation water withdrawal"
-      rule: "convert metered irrigation volume to mass and normalize to harvested grain output"
+      rule: "Normalize attributable raw volume (m3 metered or kg divided by source density in kg/m3) once to harvested maize grain output. Exclude reuse and supplier-covered withdrawals."
       inputs:
         - cp_irrigation_water_records
         - cp_harvested_grain_records
-      output: "kg water withdrawal per reference output"
+      output: "m3 water withdrawal per reference output"
       source_ids: []
     - id: calculate_soil_n2o
       applies_to: "managed soil N2O"
@@ -1239,7 +1239,7 @@ data_sources:
     used_for: "QA guardrails for reference outputs and mass-balance checks"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3a305e39a61f918c75fafe1bf31d5434f24fb187df849c4d632d139eedbf3525"
+  source_sha256: "sha256:04f4680fc94197bd3b1c022c050e2133e35dd674c00287dee90871e1b5cfef67"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4921"
@@ -1290,15 +1290,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35935"
+    - unit_id: "normative_36378"
       family: "allocation"
       span:
         start:
-          offset: 35935
+          offset: 36378
           line: 750
           column: 1
         end:
-          offset: 36901
+          offset: 37344
           line: 762
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nApply allocation decisions in this order:\n\n1. Avoid allocation by subdividing field production, post-harvest handling, residue management, and storage or delivery processes where records allow.\n2. Treat maize stover, cobs, husks, screenings, broken grain, spoiled grain, and dust as wastes when they are discarded or treated without product credit.\n3. Use physical mass allocation for maize grain and removed residues only when both are co-products and no more causal subdivision is available.\n4. Use economic allocation only when maize grain, stover, cobs, screenings, or other outputs are marketable co-products and price evidence is available.\n5. Disclose any substitution or avoided-burden treatment separately with evidence for the displaced product and market.\n\nResidue fate must be declared as field return, removal for feed, bedding, fuel, soil amendment, open burning, waste treatment, or another evidenced route.\n\n"
@@ -1318,11 +1318,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35935
+              offset: 36378
               line: 750
               column: 1
             end:
-              offset: 35975
+              offset: 36418
               line: 750
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1338,15 +1338,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49563"
+    - unit_id: "normative_50299"
       family: "validation"
       span:
         start:
-          offset: 49563
+          offset: 50299
           line: 810
           column: 1
         end:
-          offset: 50634
+          offset: 51370
           line: 824
           column: 1
       markdown: "## 9. Validation Rules\n\nBefore publishing a foreground data package using this PCR, check:\n\n- reference flow uses kg non-seed maize grain at a declared moisture basis\n- dataset metadata distinguishes CPC 01122 maize grain from maize seed, forage maize, sweet corn, and processed maize products\n- crop year, geography, declared gate, grade or intended use, storage inclusion, and delivery inclusion are declared\n- field production and post-harvest handling are separated when records allow\n- fertilizer, fuel, irrigation, crop protection, drying energy, storage energy, transport, and packaging inputs are addressed when in scope\n- N2O, nitrate, fossil CO2, water withdrawal, land occupation, and residue fate are considered when in scope\n- harvested grain, saleable grain, moisture change, rejected material, and storage loss are reconciled by mass balance\n- allocation method is declared when stover, cobs, screenings, or other co-products receive product credit\n- values outside source-backed or internally reviewed ranges include a method note and evidence rationale\n\n"
@@ -1366,11 +1366,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49563
+              offset: 50299
               line: 810
               column: 1
             end:
-              offset: 49585
+              offset: 50321
               line: 810
               column: 23
           text: "## 9. Validation Rules"
@@ -1455,196 +1455,196 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_35935"
+      unit_id: "normative_36378"
       source_span:
         start:
-          offset: 36020
+          offset: 36463
           line: 754
           column: 1
         end:
-          offset: 36170
+          offset: 36613
           line: 754
           column: 151
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_35935"
+      unit_id: "normative_36378"
       source_span:
         start:
-          offset: 36171
+          offset: 36614
           line: 755
           column: 1
         end:
-          offset: 36325
+          offset: 36768
           line: 755
           column: 155
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_35935"
+      unit_id: "normative_36378"
       source_span:
         start:
-          offset: 36326
+          offset: 36769
           line: 756
           column: 1
         end:
-          offset: 36470
+          offset: 36913
           line: 756
           column: 145
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_35935"
+      unit_id: "normative_36378"
       source_span:
         start:
-          offset: 36471
+          offset: 36914
           line: 757
           column: 1
         end:
-          offset: 36623
+          offset: 37066
           line: 757
           column: 153
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_35935"
+      unit_id: "normative_36378"
       source_span:
         start:
-          offset: 36624
+          offset: 37067
           line: 758
           column: 1
         end:
-          offset: 36743
+          offset: 37186
           line: 758
           column: 120
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_35935"
+      unit_id: "normative_36378"
       source_span:
         start:
-          offset: 36745
+          offset: 37188
           line: 760
           column: 1
         end:
-          offset: 36899
+          offset: 37342
           line: 760
           column: 155
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49563"
+      unit_id: "normative_50299"
       source_span:
         start:
-          offset: 49655
+          offset: 50391
           line: 814
           column: 1
         end:
-          offset: 49729
+          offset: 50465
           line: 814
           column: 75
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49563"
+      unit_id: "normative_50299"
       source_span:
         start:
-          offset: 49730
+          offset: 50466
           line: 815
           column: 1
         end:
-          offset: 49856
+          offset: 50592
           line: 815
           column: 127
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49563"
+      unit_id: "normative_50299"
       source_span:
         start:
-          offset: 49857
+          offset: 50593
           line: 816
           column: 1
         end:
-          offset: 49973
+          offset: 50709
           line: 816
           column: 117
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49563"
+      unit_id: "normative_50299"
       source_span:
         start:
-          offset: 49974
+          offset: 50710
           line: 817
           column: 1
         end:
-          offset: 50051
+          offset: 50787
           line: 817
           column: 78
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49563"
+      unit_id: "normative_50299"
       source_span:
         start:
-          offset: 50052
+          offset: 50788
           line: 818
           column: 1
         end:
-          offset: 50191
+          offset: 50927
           line: 818
           column: 140
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49563"
+      unit_id: "normative_50299"
       source_span:
         start:
-          offset: 50192
+          offset: 50928
           line: 819
           column: 1
         end:
-          offset: 50300
+          offset: 51036
           line: 819
           column: 109
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49563"
+      unit_id: "normative_50299"
       source_span:
         start:
-          offset: 50301
+          offset: 51037
           line: 820
           column: 1
         end:
-          offset: 50419
+          offset: 51155
           line: 820
           column: 119
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49563"
+      unit_id: "normative_50299"
       source_span:
         start:
-          offset: 50420
+          offset: 51156
           line: 821
           column: 1
         end:
-          offset: 50526
+          offset: 51262
           line: 821
           column: 107
     - pointer: "/validation_rules/8"
       rule_id: "validation_rule_9"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49563"
+      unit_id: "normative_50299"
       source_span:
         start:
-          offset: 50527
+          offset: 51263
           line: 822
           column: 1
         end:
-          offset: 50632
+          offset: 51368
           line: 822
           column: 106
   diagnostics:
@@ -1674,26 +1674,26 @@ normative_context:
           column: 213
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35935"
+      unit_id: "normative_36378"
       source_span:
         start:
-          offset: 35935
+          offset: 36378
           line: 750
           column: 1
         end:
-          offset: 35975
+          offset: 36418
           line: 750
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49563"
+      unit_id: "normative_50299"
       source_span:
         start:
-          offset: 49563
+          offset: 50299
           line: 810
           column: 1
         end:
-          offset: 49585
+          offset: 50321
           line: 810
           column: 23
 projection_metadata:
@@ -1703,5 +1703,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3a305e39a61f918c75fafe1bf31d5434f24fb187df849c4d632d139eedbf3525"
-  generated_content_sha256: "sha256:366a8529f61a08357c41d0a5d7273182f958f41ebd6da223cf17f888e195ce27"
+    sha256: "sha256:04f4680fc94197bd3b1c022c050e2133e35dd674c00287dee90871e1b5cfef67"
+  generated_content_sha256: "sha256:bf42885491133b791047b1f7a1d8944b3ddb93e84b53374054f88a6491948697"

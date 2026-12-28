@@ -41,7 +41,7 @@ review_metadata:
     source_commit: "fd5a79bcbd1b66c61553e274c0bea075e5c99ba7"
     range_basis: "Retain combined screening estimates at their original scope only. Measure separate exchanges from the linked protocol. Never sum different units or duplicate the combined estimate."
     row_mapping:
-      damaged_sponges_non_target_material_and_landing_residues: [landing_discarded_biomass]
+      damaged_sponges_non_target_material_and_landing_residues: [landing_discarded_biomass, landing_wastewater_transfer]
       trimming_residues_wash_water_and_packaging_waste: [packout_discarded_biomass, packout_wastewater_transfer, packout_discarded_packaging]
   split_inventory_review:
     source_commit: "13428264582c5a496bf04d919004929fac013c53"
@@ -52,6 +52,9 @@ review_metadata:
       delivery_fuel_electricity_and_packaging_support: [delivery_electricity, delivery_diesel, delivery_freight, delivery_reuse]
   unresolved:
     inventory_flow_uuids:
+      - row_id: landing_wastewater_transfer
+        reason_code: specific_identity_pending
+        explanation: "Require a distinct wastewater handover at landing. Exclude free drainage and transfers recorded during preparation."
       - row_id: landing_discarded_biomass
         reason_code: specific_identity_pending
         explanation: "Weigh discarded non-target material and rejected biomass separately. Retain species, counts, bycatch fate and landing records. Exclude live returns and free drainage."
@@ -60,7 +63,7 @@ review_metadata:
         explanation: "Weigh discarded biomass by fraction. Keep rejects, mortalities, trimmings and shell residues separate where applicable. Retain counts and reconcile handling losses without counting marketed by-products."
       - row_id: packout_wastewater_transfer
         reason_code: specific_identity_pending
-        explanation: "Use metered volume or a documented water balance excluding recirculation, retention and separately managed streams. Track bleed water, spent ice and drainage only where collected. Keep direct releases by substance and receiving compartment separate. A mass link requires measured stream density at handover."
+        explanation: "Use metered volume or a documented water balance excluding recirculation, retention and separately managed streams. Exclude landing wastewater already transferred. Count combined wash water and spent baths once. Keep direct releases by substance and receiving compartment separate. A mass link requires measured stream density at handover."
       - row_id: packout_discarded_packaging
         reason_code: specific_identity_pending
         explanation: "Weigh discarded packaging by material and treatment at the point of discard. Deduct contents, returnable items and packaging already counted at an earlier stage."

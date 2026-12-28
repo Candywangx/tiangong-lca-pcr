@@ -332,6 +332,24 @@ process_inventory:
                 basis_kind: "process_output"
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
+        - row_id: landing_wastewater_transfer
+          role: "Landing wastewater sent for treatment"
+          name: "Landing wastewater sent for treatment"
+          flow_type: "waste"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          description: "Include only collected wastewater with a separate treatment handover at landing. Exclude free drainage. If held for combined treatment during preparation, record the transfer only under packout_wastewater_transfer. Source basis — per 1,000 kg marketable reference product."
+          amount:
+            expression: "Meter the liquid volume delivered by lot, excluding reuse. Record direct releases separately by substance and receiving compartment. Convert m3 to kg only with measured density of the same stream at handover."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_reject_residue_and_discharge_records
+              source_ids: []
+            ranges: []
       elementary:
         []
   - id: primary_preparation_drying_and_packout
@@ -553,7 +571,7 @@ process_inventory:
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
           description: "Use only for a separately documented exchange in this process. Source basis — per 1,000 kg marketable reference product."
           amount:
-            expression: "Use metered volume or a documented water balance excluding recirculation, retention and separately managed streams. Track bleed water, spent ice and drainage only where collected. Keep direct releases by substance and receiving compartment separate. A mass link requires measured stream density at handover."
+            expression: "Use metered volume or a documented water balance excluding recirculation, retention and separately managed streams. Include wash water and spent baths transferred together only once. Exclude wastewater already handed over at landing. Keep direct releases by substance and receiving compartment separate. A mass link requires measured stream density at handover."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -767,7 +785,7 @@ dataset_production:
       process_id: "harvest_collection_and_landing_primary_preparation_drying_and_packout"
       flow_role: "damaged sponge, rejected sponge, trimming residue, wash water, wastewater, packaging waste"
       record_type: "reject log, residue record, wastewater record, disposal note, waste ticket"
-      raw_fields: "date, species or material, count, mass, volume, cause, fate, disposal route, recovery route, receiving environment"
+      raw_fields: "date, species or material, count, mass, volume, cause, fate, disposal route, recovery route, receiving environment, lot, handover point, transferred wastewater volume, recipient, density if converted"
       collection_method: "landing records, handling records, waste tickets, and discharge records. sum by material and fate; reconcile to collected mass, accepted mass, marketable output, and disposal route"
       unit: "kg, L, m3, item, date"
       frequency: "each event and monthly reconciliation"
@@ -915,7 +933,7 @@ data_sources:
     used_for: "normalization, allocation, landing balance, yield, and delivery calculations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f90bf25106a7424f94b5154b0244f79acf6bf58b3c55e50777e84f2de1f0db9a"
+  source_sha256: "sha256:2c058c1009e6544b1564e7905315322518ed9de0533c48141364974e19f8cc12"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6695"
@@ -966,16 +984,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35777"
+    - unit_id: "normative_36857"
       family: "allocation"
       span:
         start:
-          offset: 35777
-          line: 540
+          offset: 36857
+          line: 556
           column: 1
         end:
-          offset: 37304
-          line: 548
+          offset: 38384
+          line: 564
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| allocation_id | Applies to | Rule | Required data | Source |\n| --- | --- | --- | --- | --- |\n| `single_reference_product_default` | marketable natural sponge output | Treat the declared reference product as the single reference product unless trimming residues, damaged sponge, or non-target material are intentionally recovered as co-products. | marketable mass, rejected mass, recovered co-product mass, destination, and revenue or physical relation where co-products are claimed | `mass-balance-identity` |\n| `habitat_and_reject_handling` | damaged sponge, non-target material, residues, and protected habitat disclosure | Do not allocate away rejected sponge, damaged material, or habitat disturbance by excluding them from the foreground package. Record fate and disclose bed or protected-area status where relevant. | damaged mass, reject mass, non-target material, harvest area, disposal or recovery route, permit, and habitat disclosure | `fao-sponge-production` |\n| `shared_trip_and_preparation_allocation` | multi-product trips or shared preparation services | Allocate shared vessel fuel, diving support, electricity, water, drying, storage, and packaging by direct measurement, trip log, accepted mass, dry-mass output, holding or drying time, package count, or another declared physical driver before economic allocation. | trip records, landed mass, accepted mass, dry mass, service logs, package counts, drying time, and allocation driver | `mass-balance-identity` |\n\n"
       headings:
@@ -994,12 +1012,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35777
-              line: 540
+              offset: 36857
+              line: 556
               column: 1
             end:
-              offset: 35817
-              line: 540
+              offset: 36897
+              line: 556
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1014,16 +1032,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46987"
+    - unit_id: "normative_48152"
       family: "validation"
       span:
         start:
-          offset: 46987
-          line: 581
+          offset: 48152
+          line: 597
           column: 1
         end:
-          offset: 48140
-          line: 591
+          offset: 49305
+          line: 607
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | Severity | Failure message |\n| --- | --- | --- | --- |\n| `val_reference_flow_uuid` | Reference product flow UUID equals `972e9d63-d123-4b6e-ad97-5b72d0735453` unless a more specific Tiangong natural sponge product flow is documented. | error | Reference flow must use the natural sponges of aquatic animal origin product identity or document a reviewed replacement. |\n| `val_natural_origin` | Product is natural aquatic animal sponge and not synthetic, plastic, shaped manufactured, chemically finished, or composite sponge article. | error | Product identity is outside the natural aquatic animal sponge PCR scope. |\n| `val_mass_basis` | Product mass basis is declared as wet, drained, cleaned, dried, or another stated basis. | error | Product mass basis is missing or ambiguous. |\n| `val_required_qualifiers` | Required qualifiers are present in metadata or process notes. | warning | Reference flow qualifiers are incomplete. |\n| `val_structured_sync` | `structured.yaml` is regenerated from the bilingual Markdown after edits. | error | Structured projection is out of sync with authored PCR Markdown. |\n\n"
       headings:
@@ -1042,12 +1060,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46987
-              line: 581
+              offset: 48152
+              line: 597
               column: 1
             end:
-              offset: 47009
-              line: 581
+              offset: 48174
+              line: 597
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1118,106 +1136,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_35777"
+      unit_id: "normative_36857"
       source_span:
         start:
-          offset: 35914
-          line: 544
+          offset: 36994
+          line: 560
           column: 1
         end:
-          offset: 36330
-          line: 544
+          offset: 37410
+          line: 560
           column: 417
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_35777"
+      unit_id: "normative_36857"
       source_span:
         start:
-          offset: 36331
-          line: 545
+          offset: 37411
+          line: 561
           column: 1
         end:
-          offset: 36793
-          line: 545
+          offset: 37873
+          line: 561
           column: 463
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_35777"
+      unit_id: "normative_36857"
       source_span:
         start:
-          offset: 36794
-          line: 546
+          offset: 37874
+          line: 562
           column: 1
         end:
-          offset: 37302
-          line: 546
+          offset: 38382
+          line: 562
           column: 509
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_flow_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_46987"
+      unit_id: "normative_48152"
       source_span:
         start:
-          offset: 47085
-          line: 585
+          offset: 48250
+          line: 601
           column: 1
         end:
-          offset: 47397
-          line: 585
+          offset: 48562
+          line: 601
           column: 313
     - pointer: "/validation_rules/1"
       rule_id: "val_natural_origin"
       identity_kind: "explicit"
-      unit_id: "normative_46987"
+      unit_id: "normative_48152"
       source_span:
         start:
-          offset: 47398
-          line: 586
+          offset: 48563
+          line: 602
           column: 1
         end:
-          offset: 47647
-          line: 586
+          offset: 48812
+          line: 602
           column: 250
     - pointer: "/validation_rules/2"
       rule_id: "val_mass_basis"
       identity_kind: "explicit"
-      unit_id: "normative_46987"
+      unit_id: "normative_48152"
       source_span:
         start:
-          offset: 47648
-          line: 587
+          offset: 48813
+          line: 603
           column: 1
         end:
-          offset: 47813
-          line: 587
+          offset: 48978
+          line: 603
           column: 166
     - pointer: "/validation_rules/3"
       rule_id: "val_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_46987"
+      unit_id: "normative_48152"
       source_span:
         start:
-          offset: 47814
-          line: 588
+          offset: 48979
+          line: 604
           column: 1
         end:
-          offset: 47961
-          line: 588
+          offset: 49126
+          line: 604
           column: 148
     - pointer: "/validation_rules/4"
       rule_id: "val_structured_sync"
       identity_kind: "explicit"
-      unit_id: "normative_46987"
+      unit_id: "normative_48152"
       source_span:
         start:
-          offset: 47962
-          line: 589
+          offset: 49127
+          line: 605
           column: 1
         end:
-          offset: 48138
-          line: 589
+          offset: 49303
+          line: 605
           column: 177
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1246,27 +1264,27 @@ normative_context:
           column: 367
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35777"
+      unit_id: "normative_36857"
       source_span:
         start:
-          offset: 35777
-          line: 540
+          offset: 36857
+          line: 556
           column: 1
         end:
-          offset: 35817
-          line: 540
+          offset: 36897
+          line: 556
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46987"
+      unit_id: "normative_48152"
       source_span:
         start:
-          offset: 46987
-          line: 581
+          offset: 48152
+          line: 597
           column: 1
         end:
-          offset: 47009
-          line: 581
+          offset: 48174
+          line: 597
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1275,5 +1293,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f90bf25106a7424f94b5154b0244f79acf6bf58b3c55e50777e84f2de1f0db9a"
-  generated_content_sha256: "sha256:9314c3f466c22e47d3c40ea74766dc114d25ffdd5bdc3420ae059566ca6c5c5c"
+    sha256: "sha256:2c058c1009e6544b1564e7905315322518ed9de0533c48141364974e19f8cc12"
+  generated_content_sha256: "sha256:ea2032e855be3aae49ef839189898416bb334f14b20b532b4ba400c02daea2b4"

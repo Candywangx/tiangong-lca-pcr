@@ -42,13 +42,13 @@ Polymer synthesis, primary chemical-fibre manufacture, tow conversion to staple 
 | Field | Value |
 | --- | --- |
 | Reference amount | 1000 |
-| Reference product flow | Synthetic Fiber Cloth `95a493a4-1e51-4eb5-9b7c-e06bf912e993` |
+| Reference product flow | Synthetic staple fibres prepared for spinning |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | CPC 26210 scope confirmation; material state as synthetic staple fibre processed for spinning and explicitly not cloth; polymer family; each blend component and mass fraction; virgin or recovered feedstock status; fibre length distribution; linear density; crimp; finish, lubricant and antistatic content; carded, combed, drawn or other preparation state; wet or thermal treatment status; moisture basis; loose, web, sliver or bale delivery form; production geography; technology route; reporting period |
 
-The verified Tiangong product flow is a state-code-100 Product flow and is CPC-exact for 26210, but its name, “Synthetic Fiber Cloth”, is semantically misleading. This PCR uses the UUID only as the required Tiangong database identity. Every foreground data package must override the misleading implication through the required qualifiers and a product description that states “synthetic staple fibre processed for spinning, not woven fabric”. The flow name must never be used to include weaving or any fabric manufacture. Classification scope is supported by `un-cpc-v3-2025`; the process-state distinction is supported by `ec-jrc-txt-bref-2023` and `ifc-textile-ehs-2007`.
+Describe the unspun fibre, its composition, preparation state and delivery form. Bind a product UUID only when these characteristics agree with the product record. A classification code alone cannot establish this match. Classification scope is supported by `un-cpc-v3-2025`; the process-state distinction is supported by `ec-jrc-txt-bref-2023` and `ifc-textile-ehs-2007`.
 
 Product and gate — The functional unit is realized by exactly 1,000 kg net reference product at the declared conditioned state
 
@@ -1765,12 +1765,12 @@ Source basis — per 1,000 kg net reference product.
 
 ###### Net prepared synthetic staple fibre output (`reference_output`)
 
-This is the reference output. It represents synthetic staple fibre processed for spinning and explicitly does not represent cloth, yarn or fabric despite the selected Tiangong flow name.
+The net output is prepared synthetic staple fibre before spinning. Yarn and fabric are excluded.
 
 Output measurement — fixed reference amount of 1,000 kg net fibre excluding packaging at the declared moisture state. Source basis — exactly 1,000 kg net prepared synthetic staple fibre.
 
-- Selected flow: Synthetic Fiber Cloth `95a493a4-1e51-4eb5-9b7c-e06bf912e993`
-- UUID status: confirmed Tiangong Product flow; CPC 26210 semantic identity only; misleading name does not denote cloth
+- Selected flow: Synthetic staple fibres prepared for spinning
+- UUID status: Unresolved pending a matching prepared fibre product flow
 - Applicability: Required reference output for every conforming data package
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: 1000 kg
@@ -1963,7 +1963,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 
 | rule_id | Applies to | rule | source_ids |
 | --- | --- | --- | --- |
-| `validation_reference_identity` | Reference flow and product description | Require product flow UUID 95a493a4-1e51-4eb5-9b7c-e06bf912e993, Mass UUID 93a60a56-a3c8-11da-a746-0800200b9a66, Units of mass UUID 93a60a57-a4c8-11da-a746-0800200c9a66 and kg. Reject a package that interprets “Synthetic Fiber Cloth” as woven or other fabric instead of CPC 26210 prepared staple fibre. | `un-cpc-v3-2025` |
+| `validation_reference_identity` | Reference flow and product description | Require 1,000 kg of net unspun synthetic staple fibre prepared for spinning, Mass UUID 93a60a56-a3c8-11da-a746-0800200b9a66 and Units of mass UUID 93a60a57-a4c8-11da-a746-0800200c9a66. Verify composition, preparation and delivery form before binding any product UUID. Reject yarn and fabric. | `un-cpc-v3-2025` |
 | `validation_scope_state` | Product category | Confirm that output is unspun synthetic staple fibre already carded, combed or otherwise prepared for spinning. Reject yarn, continuous filament, woven, knitted, tufted, nonwoven, dyed, printed, coated or finished products. | `un-cpc-v3-2025`; `ec-jrc-txt-bref-2023`; `ifc-textile-ehs-2007` |
 | `validation_required_qualifiers` | Reference product metadata | Fail completeness when polymer and blend composition, feedstock origin, fibre properties, preparation state, optional treatments, moisture basis, output form, geography, route or reporting period is missing. | `eu-pef-method-2021`; `ec-jrc-txt-bref-2023` |
 | `validation_route_conditioning` | Dataset aggregation | Reject an unconditional category average across polymer families, mixed compositions, virgin and recovered feedstock, or dry, combed/drawn, wet or thermal routes. Require route-specific records or a documented homogeneity test. | `ec-jrc-txt-bref-2023`; `eu-pef-method-2021` |
@@ -1982,7 +1982,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | downstream_use | May serve as a `secondary_dataset` or `background_dataset` for yarn and textile product systems only after methodology review, UUID completion and replacement or approval of provisional evidence |
 | allowed_use | Model the disclosed CPC 26210 polymer, blend, feedstock origin, preparation route, geography, period and product state; connect separate upstream fibre-production and downstream spinning datasets |
 | excluded_use | Woven or other cloth production; yarn spinning or twisting; primary polymer or chemical-fibre manufacture; artificial/regenerated staple fibre; undisclosed mixed-fibre classification; unconditional proxy for another polymer, recovered-content route, wet/thermal route, geography or technology |
-| required_metadata | Canonical PCR id; CPC coordinate; reference UUIDs and semantic caveat; polymer and blend composition; virgin or recovered basis; fibre length, linear density, crimp and finish; preparation sequence; optional treatment status; moisture basis; output form; facility and geography; technology; reporting period; allocation; upstream datasets; data owner; review state |
+| required_metadata | Canonical PCR id; CPC coordinate; reference product identity and preparation evidence; polymer and blend composition; virgin or recovered basis; fibre length, linear density, crimp and finish; preparation sequence; optional treatment status; moisture basis; output form; facility and geography; technology; reporting period; allocation; upstream datasets; data owner; review state |
 | required_quality_disclosure | Foreground versus secondary values; instrument and calibration status; temporal and route coverage; mass, water and stock reconciliation; aggregation rationale; allocation method; missing UUIDs; estimate register; source versions; abnormal periods; completeness gaps and uncertainty |
 | update_trigger | New foreground measurements or reviewed range evidence; resolution of inventory-flow UUIDs; change in polymer, blend, recovered-content basis, auxiliary chemistry, equipment, process sequence, dust control, wet/thermal treatment, packaging, allocation, upstream dataset, regulation, BAT conclusion, classification or reference-flow semantics |
 
