@@ -88,7 +88,7 @@ function buildRepoFixture(t: import("node:test").TestContext) {
 test("verifyChangedPcrs incrementally renders and verifies changed PCRs and rejects invalid inputs", async (t) => {
   const f = buildRepoFixture(t);
   const plan = createCiPlan(f.root, { event: "pull_request", reusable: false, base: f.base, head: f.head });
-  assert.equal(plan.mode, "full");
+  assert.equal(plan.mode, "pr-data");
 
   const result = await verifyChangedPcrs(f.root, plan);
   assert.equal(result.status, "passed");
