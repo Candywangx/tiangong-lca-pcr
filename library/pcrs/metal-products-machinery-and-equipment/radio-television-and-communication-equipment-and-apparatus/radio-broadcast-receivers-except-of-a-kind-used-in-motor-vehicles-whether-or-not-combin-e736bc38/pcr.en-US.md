@@ -135,25 +135,6 @@ Source basis — per accepted electronics assembly delivered to final assembly.
 - Collection protocol: `cp_factory_energy`
 - Sources: `eu-recommendation-2021-2279`
 
-##### Waste flows
-
-###### Electronics scrap and rejected assemblies (`electronics_scrap_output`)
-
-Record rejected boards, component scrap, solder residues, cleaning residues, and their documented treatment destinations without netting them from purchased inputs.
-
-Source basis — per accepted electronics assembly delivered to final assembly.
-
-- Selected flow: Select treatment-specific waste flows by material and hazard class
-- Flow property / unit: Mass / kg
-- Amount rule: Weighed or waste-transfer-record quantity attributable to electronics assembly
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_scrap_and_emissions`
-- Sources: `eu-recommendation-2021-2279`
-
 #### Outputs
 
 ##### Product flows
@@ -176,6 +157,23 @@ Source basis — reporting-period accepted output.
 - Sources: `iec-82474-1-2025`
 
 ##### Waste flows
+
+###### Electronics scrap and rejected assemblies (`electronics_scrap_output`)
+
+Record rejected boards, component scrap, solder residues, cleaning residues, and their documented treatment destinations without netting them from purchased inputs.
+
+Source basis — per accepted electronics assembly delivered to final assembly.
+
+- Selected flow: Select treatment-specific waste flows by material and hazard class
+- Flow property / unit: Mass / kg
+- Amount rule: Weighed or waste-transfer-record quantity attributable to electronics assembly
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_scrap_and_emissions`
+- Sources: `eu-recommendation-2021-2279`
 
 ##### Elementary flows
 
@@ -236,25 +234,6 @@ Source basis — per 1 kg net accepted finished receiver output.
 - Collection protocol: `cp_factory_energy`
 - Sources: `eu-recommendation-2021-2279`
 
-##### Waste flows
-
-###### Assembly scrap and rejected receivers (`assembly_scrap_output`)
-
-Record enclosure, cable, fastener, adhesive, battery, and mixed-product scrap plus rejected receivers by destination.
-
-Source basis — per 1 kg net accepted finished receiver output.
-
-- Selected flow: Select treatment-specific waste flows by material and hazard class
-- Flow property / unit: Mass / kg
-- Amount rule: Weighed or waste-transfer-record quantity attributable to final assembly
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_scrap_and_emissions`
-- Sources: `eu-recommendation-2021-2279`
-
 #### Outputs
 
 ##### Product flows
@@ -277,6 +256,23 @@ Output measurement — Measured net accepted finished-product mass. Source basis
 - Sources:
 
 ##### Waste flows
+
+###### Assembly scrap and rejected receivers (`assembly_scrap_output`)
+
+Record enclosure, cable, fastener, adhesive, battery, and mixed-product scrap plus rejected receivers by destination.
+
+Source basis — per 1 kg net accepted finished receiver output.
+
+- Selected flow: Select treatment-specific waste flows by material and hazard class
+- Flow property / unit: Mass / kg
+- Amount rule: Weighed or waste-transfer-record quantity attributable to final assembly
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_scrap_and_emissions`
+- Sources: `eu-recommendation-2021-2279`
 
 ##### Elementary flows
 
@@ -320,27 +316,6 @@ Source basis — per 1 kg net accepted finished receiver output.
 - Collection protocol: `cp_power_mode_test`
 - Sources: `iec-62087-6-2015`; `iec-62301-2026`
 
-##### Waste flows
-
-###### Test failures and replaced parts (`test_failure_output`)
-
-Record receivers or parts rejected during test and distinguish rework returns from waste sent to treatment.
-
-Source basis — per 1 kg net accepted finished receiver output.
-
-- Selected flow: Select product- or treatment-specific waste flows
-- Flow property / unit: Mass / kg
-- Amount rule: Weighed rejected mass minus documented rework returned to production
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_scrap_and_emissions`
-- Sources: `eu-recommendation-2021-2279`
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -362,7 +337,22 @@ Record accepted receiver mass and the measured playback or active, standby, off,
 
 ##### Waste flows
 
-##### Elementary flows
+###### Test failures and replaced parts (`test_failure_output`)
+
+Record receivers or parts rejected during test and distinguish rework returns from waste sent to treatment.
+
+Source basis — per 1 kg net accepted finished receiver output.
+
+- Selected flow: Select product- or treatment-specific waste flows
+- Flow property / unit: Mass / kg
+- Amount rule: Weighed rejected mass minus documented rework returned to production
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_scrap_and_emissions`
+- Sources: `eu-recommendation-2021-2279`
 
 ### Process: Product packaging (`packaging`)
 
@@ -404,27 +394,6 @@ Source basis — per 1 kg net finished receiver shipped.
 - Collection protocol: `cp_factory_energy`
 - Sources: `eu-recommendation-2021-2279`
 
-##### Waste flows
-
-###### Packaging-line waste (`packaging_waste_output`)
-
-Record offcuts, damaged packaging, and rejected printed materials by treatment destination.
-
-Source basis — per 1 kg net finished receiver shipped.
-
-- Selected flow: Select treatment-specific packaging waste flows
-- Flow property / unit: Mass / kg
-- Amount rule: Weighed packaging-line waste allocated to shipped receivers
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_scrap_and_emissions`
-- Sources: `eu-recommendation-2021-2279`
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -448,7 +417,22 @@ Source basis — shipped reporting-period output.
 
 ##### Waste flows
 
-##### Elementary flows
+###### Packaging-line waste (`packaging_waste_output`)
+
+Record offcuts, damaged packaging, and rejected printed materials by treatment destination.
+
+Source basis — per 1 kg net finished receiver shipped.
+
+- Selected flow: Select treatment-specific packaging waste flows
+- Flow property / unit: Mass / kg
+- Amount rule: Weighed packaging-line waste allocated to shipped receivers
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_scrap_and_emissions`
+- Sources: `eu-recommendation-2021-2279`
 
 ### Process: Receiver use-phase operation (`use_phase_operation`)
 
@@ -471,25 +455,6 @@ For cradle-to-grave studies, record electricity, primary batteries, rechargeable
 - Collection protocol: `cp_use_scenario`
 - Sources: `iec-62087-6-2015`; `iec-62301-2026`; `eu-regulation-2023-826`; `eu-recommendation-2021-2279`
 
-##### Waste flows
-
-###### Spent replacement batteries (`spent_battery_output`)
-
-Record spent batteries removed during use by chemistry and regional collection or treatment route.
-
-- Selected flow: Select chemistry- and treatment-specific waste battery flows
-- Flow property / unit: Mass / kg
-- Amount rule: Declared battery mass multiplied by documented replacement count, excluding the original battery counted at receiver end-of-life
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_use_scenario`
-- Sources: `eu-regulation-2023-1542-batteries`; `eu-recommendation-2021-2279`
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -511,7 +476,20 @@ Record the declared service delivered over the assumed life, preserving the hour
 
 ##### Waste flows
 
-##### Elementary flows
+###### Spent replacement batteries (`spent_battery_output`)
+
+Record spent batteries removed during use by chemistry and regional collection or treatment route.
+
+- Selected flow: Select chemistry- and treatment-specific waste battery flows
+- Flow property / unit: Mass / kg
+- Amount rule: Declared battery mass multiplied by documented replacement count, excluding the original battery counted at receiver end-of-life
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Scenario-specific (`scenario_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_use_scenario`
+- Sources: `eu-regulation-2023-1542-batteries`; `eu-recommendation-2021-2279`
 
 ### Process: Receiver end-of-life treatment (`end_of_life`)
 

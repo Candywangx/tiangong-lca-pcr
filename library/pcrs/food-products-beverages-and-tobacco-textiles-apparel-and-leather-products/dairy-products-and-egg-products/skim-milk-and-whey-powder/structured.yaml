@@ -169,24 +169,7 @@ process_inventory:
                 - eda-dairy-pefcr-2025
             ranges: []
       waste:
-        - row_id: conditioning_rejects
-          role: "Rejected feed and conditioning residues"
-          name: "Dairy processing residue or rejected feed waste"
-          flow_type: "waste"
-          property_unit: "Mass / kg"
-          description: "Record rejected liquid feed, filter residue, and other conditioning losses by destination without subtracting them from utility records. Source basis — per declared production lot and per 1 kg net saleable powder."
-          amount:
-            expression: "measured or mass-balance-calculated residue sent to the declared destination"
-            value_mode: "calculated_value"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "calculated_from_collection"
-              collection_protocol_id: cp_feed_and_composition
-              source_ids: []
-            ranges: []
+        []
       elementary:
         []
     outputs:
@@ -231,7 +214,24 @@ process_inventory:
                 - eda-dairy-pefcr-2025
             ranges: []
       waste:
-        []
+        - row_id: conditioning_rejects
+          role: "Rejected feed and conditioning residues"
+          name: "Dairy processing residue or rejected feed waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record rejected liquid feed, filter residue, and other conditioning losses by destination without subtracting them from utility records. Source basis — per declared production lot and per 1 kg net saleable powder."
+          amount:
+            expression: "measured or mass-balance-calculated residue sent to the declared destination"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_feed_and_composition
+              source_ids: []
+            ranges: []
       elementary:
         - row_id: conditioning_refrigerant_loss
           role: "Refrigerant leakage to air"
@@ -898,7 +898,7 @@ data_sources:
     used_for: "Life-cycle boundary, allocation hierarchy, data-quality disclosure, and downstream-use limitations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7da787af10416289a98243502212e408cdfb960104dcc92760957d918cde14d6"
+  source_sha256: "sha256:7f4b8f4295f7eca16e623fff1de6e17458791b4e9e12afbd5c9304ab1683c856"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5858"
@@ -949,16 +949,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31039"
+    - unit_id: "normative_31020"
       family: "allocation"
       span:
         start:
-          offset: 31039
-          line: 590
+          offset: 31020
+          line: 588
           column: 1
         end:
-          offset: 32568
-          line: 599
+          offset: 32549
+          line: 597
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_direct_assignment` | product_specific_processes_and_inputs | First assign metered process energy, materials, packaging, wastes, and emissions directly to the product and stage that causes them. Subdivide independently measured processes before applying allocation. | `eda-dairy-pefcr-2025`; `eu-pef-method-2021` |\n| `allocation_dry_matter` | joint_dairy_products | When direct assignment is not possible for a joint dairy operation, allocate raw dairy feed, transport burdens, and joint processing burdens in proportion to each co-product's measured dry matter output: share_i = DM_i × Q_i / sum(DM_j × Q_j). | `eda-dairy-pefcr-2025` |\n| `allocation_factory_remainder` | whole_factory_or_shared_utility_data | Assign available product-specific data first, subtract those quantities from the verified factory total, then allocate only the remainder among covered co-products by measured dry matter output. Directly attributable packaging and ingredients are never included in this remainder. | `eda-dairy-pefcr-2025` |\n| `allocation_waste_and_rework` | rejected_product_rework_and_waste | Keep internally reworked material inside the mass balance without counting a second product. Record exported residues and wastes by actual destination; do not claim avoided burdens unless the downstream substitution scenario and quality equivalence are explicitly modelled and disclosed. | `eu-pef-method-2021` |\n\n"
       headings:
@@ -977,12 +977,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31039
-              line: 590
+              offset: 31020
+              line: 588
               column: 1
             end:
-              offset: 31079
-              line: 590
+              offset: 31060
+              line: 588
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -997,16 +997,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42552"
+    - unit_id: "normative_42533"
       family: "validation"
       span:
         start:
-          offset: 42552
-          line: 633
+          offset: 42533
+          line: 631
           column: 1
         end:
-          offset: 44751
-          line: 645
+          offset: 44732
+          line: 643
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | reference_product | Require exactly 1 kg net saleable powder with the Mass flow property, Units of mass unit group, kg reference unit, selected product-flow UUID, and all required qualifiers. | `codex-cxs-207-1999`; `codex-cxs-289-1995` |\n| `validate_route_scope` | product_and_process_identity | Reject a package that does not identify skimmed milk powder, whey powder, or acid whey powder and its liquid feed origin, or that includes an excluded concentrated protein, lactose, casein, infant-formula, or blended product without a reviewed scope extension. | `codex-cxs-207-1999`; `codex-cxs-289-1995` |\n| `validate_required_processes` | foreground_process_map | Require all four process-map entries and a quantitative record or explicit zero with reason for every conditional route-specific operation and every inventory row applicable to the site. | `eda-dairy-pefcr-2025`; `eu-fdm-bat-2019` |\n| `validate_mass_and_solids_balance` | foreground_inventory | Require wet-mass and dry-matter reconciliation across accepted feed, co-products, saleable powder, rework, wastes, wastewater solids, and measured losses; unresolved imbalance is a finding. | `eda-dairy-pefcr-2025` |\n| `validate_allocation` | shared_and_joint_operations | Require direct assignment before allocation, complete dry-matter denominators for every joint co-product, reconciliation of allocated remainders to the verified total, and disclosure of allocation factors. | `eda-dairy-pefcr-2025`; `eu-pef-method-2021` |\n| `validate_energy_water_and_emissions` | utilities_wastewater_and_drying_air | Require separate energy carriers, gross and reused water, final wastewater discharge, and measured drying dust where applicable. Compare installation BAT indicators only on their original raw-material basis. | `eu-fdm-bat-2019` |\n| `validate_composition` | released_product | Require lot evidence for the applicable Codex or declared stricter composition and acidity specification; off-specification material must not be counted as saleable reference output. | `codex-cxs-207-1999`; `codex-cxs-289-1995` |\n\n"
       headings:
@@ -1025,12 +1025,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42552
-              line: 633
+              offset: 42533
+              line: 631
               column: 1
             end:
-              offset: 42574
-              line: 633
+              offset: 42555
+              line: 631
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1101,145 +1101,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_direct_assignment"
       identity_kind: "explicit"
-      unit_id: "normative_31039"
+      unit_id: "normative_31020"
       source_span:
         start:
-          offset: 31152
-          line: 594
+          offset: 31133
+          line: 592
           column: 1
         end:
-          offset: 31479
-          line: 594
+          offset: 31460
+          line: 592
           column: 328
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_dry_matter"
       identity_kind: "explicit"
-      unit_id: "normative_31039"
+      unit_id: "normative_31020"
       source_span:
         start:
-          offset: 31480
-          line: 595
+          offset: 31461
+          line: 593
           column: 1
         end:
-          offset: 31801
-          line: 595
+          offset: 31782
+          line: 593
           column: 322
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_factory_remainder"
       identity_kind: "explicit"
-      unit_id: "normative_31039"
+      unit_id: "normative_31020"
       source_span:
         start:
-          offset: 31802
-          line: 596
+          offset: 31783
+          line: 594
           column: 1
         end:
-          offset: 32183
-          line: 596
+          offset: 32164
+          line: 594
           column: 382
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_and_rework"
       identity_kind: "explicit"
-      unit_id: "normative_31039"
+      unit_id: "normative_31020"
       source_span:
         start:
-          offset: 32184
-          line: 597
+          offset: 32165
+          line: 595
           column: 1
         end:
-          offset: 32566
-          line: 597
+          offset: 32547
+          line: 595
           column: 383
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_42552"
+      unit_id: "normative_42533"
       source_span:
         start:
-          offset: 42647
-          line: 637
+          offset: 42628
+          line: 635
           column: 1
         end:
-          offset: 42915
-          line: 637
+          offset: 42896
+          line: 635
           column: 269
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_scope"
       identity_kind: "explicit"
-      unit_id: "normative_42552"
+      unit_id: "normative_42533"
       source_span:
         start:
-          offset: 42916
-          line: 638
+          offset: 42897
+          line: 636
           column: 1
         end:
-          offset: 43281
-          line: 638
+          offset: 43262
+          line: 636
           column: 366
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_processes"
       identity_kind: "explicit"
-      unit_id: "normative_42552"
+      unit_id: "normative_42533"
       source_span:
         start:
-          offset: 43282
-          line: 639
+          offset: 43263
+          line: 637
           column: 1
         end:
-          offset: 43573
-          line: 639
+          offset: 43554
+          line: 637
           column: 292
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_and_solids_balance"
       identity_kind: "explicit"
-      unit_id: "normative_42552"
+      unit_id: "normative_42533"
       source_span:
         start:
-          offset: 43574
-          line: 640
+          offset: 43555
+          line: 638
           column: 1
         end:
-          offset: 43852
-          line: 640
+          offset: 43833
+          line: 638
           column: 279
     - pointer: "/validation_rules/4"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_42552"
+      unit_id: "normative_42533"
       source_span:
         start:
-          offset: 43853
-          line: 641
+          offset: 43834
+          line: 639
           column: 1
         end:
-          offset: 44163
-          line: 641
+          offset: 44144
+          line: 639
           column: 311
     - pointer: "/validation_rules/5"
       rule_id: "validate_energy_water_and_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_42552"
+      unit_id: "normative_42533"
       source_span:
         start:
-          offset: 44164
-          line: 642
+          offset: 44145
+          line: 640
           column: 1
         end:
-          offset: 44473
-          line: 642
+          offset: 44454
+          line: 640
           column: 310
     - pointer: "/validation_rules/6"
       rule_id: "validate_composition"
       identity_kind: "explicit"
-      unit_id: "normative_42552"
+      unit_id: "normative_42533"
       source_span:
         start:
-          offset: 44474
-          line: 643
+          offset: 44455
+          line: 641
           column: 1
         end:
-          offset: 44749
-          line: 643
+          offset: 44730
+          line: 641
           column: 276
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1268,27 +1268,27 @@ normative_context:
           column: 251
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31039"
+      unit_id: "normative_31020"
       source_span:
         start:
-          offset: 31039
-          line: 590
+          offset: 31020
+          line: 588
           column: 1
         end:
-          offset: 31079
-          line: 590
+          offset: 31060
+          line: 588
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42552"
+      unit_id: "normative_42533"
       source_span:
         start:
-          offset: 42552
-          line: 633
+          offset: 42533
+          line: 631
           column: 1
         end:
-          offset: 42574
-          line: 633
+          offset: 42555
+          line: 631
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1297,5 +1297,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7da787af10416289a98243502212e408cdfb960104dcc92760957d918cde14d6"
-  generated_content_sha256: "sha256:0eb3d0fa60decd34dd1075f229429377ebd614bdb935fa6c3a669e823c148a72"
+    sha256: "sha256:7f4b8f4295f7eca16e623fff1de6e17458791b4e9e12afbd5c9304ab1683c856"
+  generated_content_sha256: "sha256:8c49defcc4a95de360fee6b58c79717241bc5fac8817e3c020798878376ac821"

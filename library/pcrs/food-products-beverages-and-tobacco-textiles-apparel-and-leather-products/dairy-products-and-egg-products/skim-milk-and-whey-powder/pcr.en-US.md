@@ -132,25 +132,6 @@ Source basis — per declared production lot and per 1 kg net saleable powder.
 - Collection protocol: `cp_processing_utilities`
 - Sources: `eda-dairy-pefcr-2025`
 
-##### Waste flows
-
-###### Rejected feed and conditioning residues (`conditioning_rejects`)
-
-Record rejected liquid feed, filter residue, and other conditioning losses by destination without subtracting them from utility records.
-
-Source basis — per declared production lot and per 1 kg net saleable powder.
-
-- Selected flow: Dairy processing residue or rejected feed waste
-- Flow property / unit: Mass / kg
-- Amount rule: measured or mass-balance-calculated residue sent to the declared destination
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_feed_and_composition`
-- Sources:
-
 #### Outputs
 
 ##### Product flows
@@ -190,6 +171,23 @@ Source basis — per declared production lot.
 - Sources: `eda-dairy-pefcr-2025`
 
 ##### Waste flows
+
+###### Rejected feed and conditioning residues (`conditioning_rejects`)
+
+Record rejected liquid feed, filter residue, and other conditioning losses by destination without subtracting them from utility records.
+
+Source basis — per declared production lot and per 1 kg net saleable powder.
+
+- Selected flow: Dairy processing residue or rejected feed waste
+- Flow property / unit: Mass / kg
+- Amount rule: measured or mass-balance-calculated residue sent to the declared destination
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_feed_and_composition`
+- Sources:
 
 ##### Elementary flows
 

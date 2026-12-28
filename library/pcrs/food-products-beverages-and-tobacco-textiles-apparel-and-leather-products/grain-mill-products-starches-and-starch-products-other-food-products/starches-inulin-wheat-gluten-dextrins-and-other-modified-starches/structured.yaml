@@ -185,25 +185,7 @@ process_inventory:
                 - us-epa-ap42-9-9-7
             ranges: []
       waste:
-        - row_id: preparation_reject_output
-          role: "Removed foreign material and preparation rejects"
-          name: "Site-specific waste flow to be resolved"
-          flow_type: "waste"
-          property_unit: "Mass / kg"
-          description: "Measure screenings, soil, stones, damaged roots or grain, and other rejects removed before processing."
-          amount:
-            expression: "measured reject mass by destination"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_coproducts_and_wastes
-              source_ids:
-                - us-epa-ap42-9-9-7
-            ranges: []
+        []
       elementary:
         []
     outputs:
@@ -228,7 +210,25 @@ process_inventory:
                 - eu-fdm-bref-2019
             ranges: []
       waste:
-        []
+        - row_id: preparation_reject_output
+          role: "Removed foreign material and preparation rejects"
+          name: "Site-specific waste flow to be resolved"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure screenings, soil, stones, damaged roots or grain, and other rejects removed before processing."
+          amount:
+            expression: "measured reject mass by destination"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_coproducts_and_wastes
+              source_ids:
+                - us-epa-ap42-9-9-7
+            ranges: []
       elementary:
         []
   - id: starch_component_separation
@@ -1199,7 +1199,7 @@ data_sources:
     used_for: "Inulin production co-product identities including pressed or dried chicory pulp, chicory molasses, and chicory vinasses"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:758ece453f99581762605b55fa5eeb07b50547a3aba3b26948e3175f61fbbf95"
+  source_sha256: "sha256:c0eba225d22eade9127c1407c1af8a2545eba41422df67ee7ba886892f4ff5f6"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6575"
@@ -1250,16 +1250,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39138"
+    - unit_id: "normative_39071"
       family: "allocation"
       span:
         start:
-          offset: 39138
-          line: 755
+          offset: 39071
+          line: 749
           column: 1
         end:
-          offset: 40765
-          line: 765
+          offset: 40698
+          line: 759
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_rule_1` | Multi-output separation, extraction, and refining | First subdivide processes and meters so inputs and outputs directly attributable to starch, gluten, germ, fibre, protein, pulp, solubles, inulin, or other outputs remain with those operations. | `ec-pef-recommendation-2021-2279`; `eu-fdm-bref-2019` |\n| `allocation_rule_2` | Remaining multifunctionality | If subdivision is not possible, investigate system expansion and document the added functions and datasets before applying allocation. | `ec-pef-recommendation-2021-2279` |\n| `allocation_rule_3` | Physical allocation | When subdivision and system expansion are not feasible, use a documented physical relationship that reflects the process causality, such as separately measured dry mass, solids, or another justified physical driver; do not select a driver only to favour the reference product. | `ec-pef-recommendation-2021-2279` |\n| `allocation_rule_4` | Economic fallback | Use economic allocation only when no relevant physical relationship can be justified; use a representative price period, perform sensitivity analysis, and disclose the result and rationale. | `ec-pef-recommendation-2021-2279` |\n| `allocation_rule_5` | Co-product and residual classification | Do not assign zero burden to a marketable co-product and do not classify a material as waste merely to avoid allocation; record destination, commercial status, dry matter, and allocation treatment. | `eu-fdm-bref-2019`; `eu-feed-materials-catalogue-68-2013` |\n\n"
       headings:
@@ -1278,12 +1278,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39138
-              line: 755
+              offset: 39071
+              line: 749
               column: 1
             end:
-              offset: 39178
-              line: 755
+              offset: 39111
+              line: 749
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1298,16 +1298,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50190"
+    - unit_id: "normative_50123"
       family: "validation"
       span:
         start:
-          offset: 50190
-          line: 804
+          offset: 50123
+          line: 798
           column: 1
         end:
-          offset: 52133
-          line: 816
+          offset: 52066
+          line: 810
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_rule_1` | Product identity | Fail if the concrete product form and required qualifiers are missing, or if the representative Starch UUID is used for inulin, wheat gluten, dextrin, modified starch, or a product with a more specific real flow. | `un-cpc-3-0-23220` |\n| `validation_rule_2` | Reference amount | Fail if the reference output is not 1 kg as-sold product on the declared moisture or dry-matter basis, or if dry and as-sold masses are mixed without conversion. | `ec-pef-recommendation-2021-2279` |\n| `validation_rule_3` | Process coverage | Fail if a required process lacks inventory, or if a conditional route process is neither included nor explicitly marked not applicable with justification. | `eu-fdm-bref-2019`; `us-epa-ap42-9-9-7` |\n| `validation_rule_4` | Co-products and allocation | Fail if a marketable co-product is hidden as waste, given zero burden without justification, or handled without the allocation hierarchy and supporting data. | `ec-pef-recommendation-2021-2279`; `eu-feed-materials-catalogue-68-2013` |\n| `validation_rule_5` | Water, waste, and direct emissions | Fail if fresh and recycled water are conflated, wastewater destination is missing, captured dust is reported as an elementary emission, or relevant measured direct emissions are omitted. | `eu-fdm-bref-2019`; `us-epa-ap42-9-9-7` |\n| `validation_rule_6` | Data provenance | Fail if a collected or calculated amount cannot be traced to its collection protocol and reporting period, or if an external process description is presented as a site-specific amount. | `ec-pef-recommendation-2021-2279` |\n| `validation_rule_7` | Mass reconciliation | Require a documented dry-matter reconciliation across product, co-products, waste, emissions, and inventory change; unresolved residuals must be disclosed and reviewed. | `eu-fdm-bref-2019` |\n\n"
       headings:
@@ -1326,12 +1326,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 50190
-              line: 804
+              offset: 50123
+              line: 798
               column: 1
             end:
-              offset: 50212
-              line: 804
+              offset: 50145
+              line: 798
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1415,158 +1415,158 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_39138"
+      unit_id: "normative_39071"
       source_span:
         start:
-          offset: 39251
-          line: 759
+          offset: 39184
+          line: 753
           column: 1
         end:
-          offset: 39577
-          line: 759
+          offset: 39510
+          line: 753
           column: 327
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_39138"
+      unit_id: "normative_39071"
       source_span:
         start:
-          offset: 39578
-          line: 760
+          offset: 39511
+          line: 754
           column: 1
         end:
-          offset: 39805
-          line: 760
+          offset: 39738
+          line: 754
           column: 228
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_39138"
+      unit_id: "normative_39071"
       source_span:
         start:
-          offset: 39806
-          line: 761
+          offset: 39739
+          line: 755
           column: 1
         end:
-          offset: 40166
-          line: 761
+          offset: 40099
+          line: 755
           column: 361
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_39138"
+      unit_id: "normative_39071"
       source_span:
         start:
-          offset: 40167
-          line: 762
+          offset: 40100
+          line: 756
           column: 1
         end:
-          offset: 40438
-          line: 762
+          offset: 40371
+          line: 756
           column: 272
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_39138"
+      unit_id: "normative_39071"
       source_span:
         start:
-          offset: 40439
-          line: 763
+          offset: 40372
+          line: 757
           column: 1
         end:
-          offset: 40763
-          line: 763
+          offset: 40696
+          line: 757
           column: 325
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_50190"
+      unit_id: "normative_50123"
       source_span:
         start:
-          offset: 50285
-          line: 808
+          offset: 50218
+          line: 802
           column: 1
         end:
-          offset: 50563
-          line: 808
+          offset: 50496
+          line: 802
           column: 279
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_50190"
+      unit_id: "normative_50123"
       source_span:
         start:
-          offset: 50564
-          line: 809
+          offset: 50497
+          line: 803
           column: 1
         end:
-          offset: 50806
-          line: 809
+          offset: 50739
+          line: 803
           column: 243
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_50190"
+      unit_id: "normative_50123"
       source_span:
         start:
-          offset: 50807
-          line: 810
+          offset: 50740
+          line: 804
           column: 1
         end:
-          offset: 51048
-          line: 810
+          offset: 50981
+          line: 804
           column: 242
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_50190"
+      unit_id: "normative_50123"
       source_span:
         start:
-          offset: 51049
-          line: 811
+          offset: 50982
+          line: 805
           column: 1
         end:
-          offset: 51336
-          line: 811
+          offset: 51269
+          line: 805
           column: 288
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_50190"
+      unit_id: "normative_50123"
       source_span:
         start:
-          offset: 51337
-          line: 812
+          offset: 51270
+          line: 806
           column: 1
         end:
-          offset: 51628
-          line: 812
+          offset: 51561
+          line: 806
           column: 292
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_50190"
+      unit_id: "normative_50123"
       source_span:
         start:
-          offset: 51629
-          line: 813
+          offset: 51562
+          line: 807
           column: 1
         end:
-          offset: 51893
-          line: 813
+          offset: 51826
+          line: 807
           column: 265
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "explicit"
-      unit_id: "normative_50190"
+      unit_id: "normative_50123"
       source_span:
         start:
-          offset: 51894
-          line: 814
+          offset: 51827
+          line: 808
           column: 1
         end:
-          offset: 52131
-          line: 814
+          offset: 52064
+          line: 808
           column: 238
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1595,27 +1595,27 @@ normative_context:
           column: 200
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39138"
+      unit_id: "normative_39071"
       source_span:
         start:
-          offset: 39138
-          line: 755
+          offset: 39071
+          line: 749
           column: 1
         end:
-          offset: 39178
-          line: 755
+          offset: 39111
+          line: 749
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50190"
+      unit_id: "normative_50123"
       source_span:
         start:
-          offset: 50190
-          line: 804
+          offset: 50123
+          line: 798
           column: 1
         end:
-          offset: 50212
-          line: 804
+          offset: 50145
+          line: 798
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1624,5 +1624,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:758ece453f99581762605b55fa5eeb07b50547a3aba3b26948e3175f61fbbf95"
-  generated_content_sha256: "sha256:e23cfb053abe898398e5d0ae75531dfae54604852259175c9d93b8691a29bd77"
+    sha256: "sha256:c0eba225d22eade9127c1407c1af8a2545eba41422df67ee7ba886892f4ff5f6"
+  generated_content_sha256: "sha256:e7c182444386877913698f472c220890db4be8bf912a93c498140be05194827e"

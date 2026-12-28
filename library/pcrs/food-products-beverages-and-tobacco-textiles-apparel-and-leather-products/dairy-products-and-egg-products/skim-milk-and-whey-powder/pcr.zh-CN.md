@@ -132,25 +132,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_processing_utilities`
 - 来源：`eda-dairy-pefcr-2025`
 
-##### 废物流
-
-###### 拒收原料与调理残余物（`conditioning_rejects`）
-
-按去向记录拒收液态原料、过滤残渣和其他调理损失，不得从公用工程记录中扣除。
-
-原始记录基准　每个已声明生产批次及每 1 kg 净可销售粉体。
-
-- 选定流：乳品加工残余物或拒收原料废物流
-- 流属性/单位：Mass / kg
-- 数量规则：送往已声明去向的实测或按质量平衡计算的残余物
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：由采集数据计算（`calculated_from_collection`）
-- 采集协议：`cp_feed_and_composition`
-- 来源：
-
 #### 输出
 
 ##### 产品流
@@ -190,6 +171,23 @@ sync_with: pcr.en-US.md
 - 来源：`eda-dairy-pefcr-2025`
 
 ##### 废物流
+
+###### 拒收原料与调理残余物（`conditioning_rejects`）
+
+按去向记录拒收液态原料、过滤残渣和其他调理损失，不得从公用工程记录中扣除。
+
+原始记录基准　每个已声明生产批次及每 1 kg 净可销售粉体。
+
+- 选定流：乳品加工残余物或拒收原料废物流
+- 流属性/单位：Mass / kg
+- 数量规则：送往已声明去向的实测或按质量平衡计算的残余物
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集数据计算（`calculated_from_collection`）
+- 采集协议：`cp_feed_and_composition`
+- 来源：
 
 ##### 基本流
 

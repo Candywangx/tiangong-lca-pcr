@@ -145,25 +145,6 @@ Record potable water incorporated into the recipe or directly contacting product
   - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Waste flows
-
-###### Rejected ingredients and preparation residues (`preparation_loss`)
-
-Record expired, damaged, spilled, trimmed, screened, or otherwise rejected ingredient material by destination.
-
-- Selected flow: Product-specific food preparation waste; Tiangong UUID unresolved
-- Flow property / unit: Mass / kg
-- Amount rule: measured waste-container mass or calculated closing batch mass balance
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_batch_material_balance`
-- Sources: mass-balance-identity
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -187,7 +168,20 @@ Source basis — per batch and per 1 kg net saleable prepared dish.
 
 ##### Waste flows
 
-##### Elementary flows
+###### Rejected ingredients and preparation residues (`preparation_loss`)
+
+Record expired, damaged, spilled, trimmed, screened, or otherwise rejected ingredient material by destination.
+
+- Selected flow: Product-specific food preparation waste; Tiangong UUID unresolved
+- Flow property / unit: Mass / kg
+- Amount rule: measured waste-container mass or calculated closing batch mass balance
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_batch_material_balance`
+- Sources: mass-balance-identity
 
 ### Process: Dough/couscous preparation, filling, forming, portioning, and dish assembly (`dish_assembly`)
 
@@ -235,25 +229,6 @@ Record electricity for mixing, kneading, forming, portioning, pumping, and line 
   - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Waste flows
-
-###### Forming and assembly rejects (`assembly_rejects`)
-
-Record off-spec portions, line start-up material, spills, and changeover residues by recovery or disposal route.
-
-- Selected flow: Product-specific food manufacturing waste; Tiangong UUID unresolved
-- Flow property / unit: Mass / kg
-- Amount rule: measured reject mass by batch and destination
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_and_wastewater`
-- Sources: mass-balance-identity
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -277,7 +252,20 @@ Source basis — per batch and per 1 kg net saleable prepared dish.
 
 ##### Waste flows
 
-##### Elementary flows
+###### Forming and assembly rejects (`assembly_rejects`)
+
+Record off-spec portions, line start-up material, spills, and changeover residues by recovery or disposal route.
+
+- Selected flow: Product-specific food manufacturing waste; Tiangong UUID unresolved
+- Flow property / unit: Mass / kg
+- Amount rule: measured reject mass by batch and destination
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_and_wastewater`
+- Sources: mass-balance-identity
 
 ### Process: Cooking, cooling, chilling, freezing, or drying (`thermal_conditioning`)
 

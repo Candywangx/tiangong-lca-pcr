@@ -135,25 +135,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_factory_energy`
 - 来源：`eu-recommendation-2021-2279`
 
-##### 废物流
-
-###### 电子废料和不合格组件（`electronics_scrap_output`）
-
-记录不合格电路板、元器件废料、焊料残余物、清洗残余物及其处置去向，不得从采购投入中净扣除。
-
-原始记录基准　每件交付总装的合格电子组件。
-
-- 选定流：按材料和危险类别选择处理特定废物流
-- 流属性/单位：Mass / kg
-- 数量规则：归属于电子装配的称重或废物转移记录数量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_scrap_and_emissions`
-- 来源：`eu-recommendation-2021-2279`
-
 #### 输出
 
 ##### 产品流
@@ -176,6 +157,23 @@ sync_with: pcr.en-US.md
 - 来源：`iec-82474-1-2025`
 
 ##### 废物流
+
+###### 电子废料和不合格组件（`electronics_scrap_output`）
+
+记录不合格电路板、元器件废料、焊料残余物、清洗残余物及其处置去向，不得从采购投入中净扣除。
+
+原始记录基准　每件交付总装的合格电子组件。
+
+- 选定流：按材料和危险类别选择处理特定废物流
+- 流属性/单位：Mass / kg
+- 数量规则：归属于电子装配的称重或废物转移记录数量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_scrap_and_emissions`
+- 来源：`eu-recommendation-2021-2279`
 
 ##### 基本流
 
@@ -236,25 +234,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_factory_energy`
 - 来源：`eu-recommendation-2021-2279`
 
-##### 废物流
-
-###### 装配废料和不合格接收机（`assembly_scrap_output`）
-
-按去向记录外壳、线缆、紧固件、胶黏剂、电池及混合产品废料和不合格接收机。
-
-原始记录基准　每 1 kg 合格制成品接收机净产出。
-
-- 选定流：按材料和危险类别选择处理特定废物流
-- 流属性/单位：Mass / kg
-- 数量规则：归属于总装的称重或废物转移记录数量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_scrap_and_emissions`
-- 来源：`eu-recommendation-2021-2279`
-
 #### 输出
 
 ##### 产品流
@@ -277,6 +256,23 @@ sync_with: pcr.en-US.md
 - 来源：
 
 ##### 废物流
+
+###### 装配废料和不合格接收机（`assembly_scrap_output`）
+
+按去向记录外壳、线缆、紧固件、胶黏剂、电池及混合产品废料和不合格接收机。
+
+原始记录基准　每 1 kg 合格制成品接收机净产出。
+
+- 选定流：按材料和危险类别选择处理特定废物流
+- 流属性/单位：Mass / kg
+- 数量规则：归属于总装的称重或废物转移记录数量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_scrap_and_emissions`
+- 来源：`eu-recommendation-2021-2279`
 
 ##### 基本流
 
@@ -320,27 +316,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_power_mode_test`
 - 来源：`iec-62087-6-2015`; `iec-62301-2026`
 
-##### 废物流
-
-###### 测试不合格品和更换零件（`test_failure_output`）
-
-记录测试中不合格的接收机或零件，并区分返回生产的返工与送处置的废物。
-
-原始记录基准　每 1 kg 合格制成品接收机净产出。
-
-- 选定流：选择产品或处理特定废物流
-- 流属性/单位：Mass / kg
-- 数量规则：称重不合格质量减去有文件记录的返工返回量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_scrap_and_emissions`
-- 来源：`eu-recommendation-2021-2279`
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -362,7 +337,22 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 测试不合格品和更换零件（`test_failure_output`）
+
+记录测试中不合格的接收机或零件，并区分返回生产的返工与送处置的废物。
+
+原始记录基准　每 1 kg 合格制成品接收机净产出。
+
+- 选定流：选择产品或处理特定废物流
+- 流属性/单位：Mass / kg
+- 数量规则：称重不合格质量减去有文件记录的返工返回量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_scrap_and_emissions`
+- 来源：`eu-recommendation-2021-2279`
 
 ### 过程：产品包装（`packaging`）
 
@@ -404,27 +394,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_factory_energy`
 - 来源：`eu-recommendation-2021-2279`
 
-##### 废物流
-
-###### 包装线废物（`packaging_waste_output`）
-
-按处理去向记录边角料、破损包装和不合格印刷材料。
-
-原始记录基准　每 1 kg 发运制成品接收机净质量。
-
-- 选定流：选择处理特定包装废物流
-- 流属性/单位：Mass / kg
-- 数量规则：按发运接收机分配的称重包装线废物
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_scrap_and_emissions`
-- 来源：`eu-recommendation-2021-2279`
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -448,7 +417,22 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 包装线废物（`packaging_waste_output`）
+
+按处理去向记录边角料、破损包装和不合格印刷材料。
+
+原始记录基准　每 1 kg 发运制成品接收机净质量。
+
+- 选定流：选择处理特定包装废物流
+- 流属性/单位：Mass / kg
+- 数量规则：按发运接收机分配的称重包装线废物
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_scrap_and_emissions`
+- 来源：`eu-recommendation-2021-2279`
 
 ### 过程：接收机使用阶段运行（`use_phase_operation`）
 
@@ -471,25 +455,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_use_scenario`
 - 来源：`iec-62087-6-2015`; `iec-62301-2026`; `eu-regulation-2023-826`; `eu-recommendation-2021-2279`
 
-##### 废物流
-
-###### 废弃替换电池（`spent_battery_output`）
-
-按化学体系和区域收集或处理路径记录使用中移除的废电池。
-
-- 选定流：选择化学体系和处理特定的废电池流
-- 流属性/单位：Mass / kg
-- 数量规则：声明电池质量乘以有文件依据的更换次数，不含在接收机生命末期计入的原装电池
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：由采集数据计算（`calculated_from_collection`）
-- 采集协议：`cp_use_scenario`
-- 来源：`eu-regulation-2023-1542-batteries`; `eu-recommendation-2021-2279`
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -511,7 +476,20 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 废弃替换电池（`spent_battery_output`）
+
+按化学体系和区域收集或处理路径记录使用中移除的废电池。
+
+- 选定流：选择化学体系和处理特定的废电池流
+- 流属性/单位：Mass / kg
+- 数量规则：声明电池质量乘以有文件依据的更换次数，不含在接收机生命末期计入的原装电池
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：情景特定（`scenario_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集数据计算（`calculated_from_collection`）
+- 采集协议：`cp_use_scenario`
+- 来源：`eu-regulation-2023-1542-batteries`; `eu-recommendation-2021-2279`
 
 ### 过程：接收机生命末期处理（`end_of_life`）
 

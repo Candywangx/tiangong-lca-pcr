@@ -138,6 +138,26 @@ Record sugars, carriers, anti-caking agents, or other declared ingredients and p
 - Collection protocol: `cp_material_lot_records`
 - Sources: `eu-coffee-extracts-directive-1999`
 
+#### Outputs
+
+##### Product flows
+
+###### Prepared ingredient feed (`prepared_feed`)
+
+Prepared material transferred to extraction or formulation is calculated from opening stock, receipts, closing stock, returns, and measured losses.
+
+Source basis — per kg prepared feed.
+
+- Selected flow: Prepared coffee or substitute feed
+- Flow property / unit: Mass / kg
+- Amount rule: Calculated prepared feed transferred to the next foreground process
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Product-specific (`product_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_material_lot_records`
+
 ##### Waste flows
 
 ###### Rejected or spilled ingredients (`ingredient_rejects`)
@@ -163,32 +183,6 @@ Source basis — per kg prepared feed.
   - Basis: broad first-pass screen; replace with site mass-balance history
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
-##### Elementary flows
-
-#### Outputs
-
-##### Product flows
-
-###### Prepared ingredient feed (`prepared_feed`)
-
-Prepared material transferred to extraction or formulation is calculated from opening stock, receipts, closing stock, returns, and measured losses.
-
-Source basis — per kg prepared feed.
-
-- Selected flow: Prepared coffee or substitute feed
-- Flow property / unit: Mass / kg
-- Amount rule: Calculated prepared feed transferred to the next foreground process
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_material_lot_records`
-
-##### Waste flows
-
-##### Elementary flows
 
 ### Process: Aqueous extraction and clarification (`aqueous_extraction`)
 
@@ -610,24 +604,6 @@ Record each material and component separately, including multilayer packs, closu
   - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Waste flows
-
-###### Packaging scrap (`packaging_scrap`)
-
-Record packaging scrap by material and treatment destination.
-
-- Selected flow: Packaging waste by material
-- Flow property / unit: Mass / kg
-- Amount rule: Measured packaging scrap leaving the process
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_records`
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -649,7 +625,19 @@ Output measurement — Fixed quantitative reference of 1 kg net saleable product
 
 ##### Waste flows
 
-##### Elementary flows
+###### Packaging scrap (`packaging_scrap`)
+
+Record packaging scrap by material and treatment destination.
+
+- Selected flow: Packaging waste by material
+- Flow property / unit: Mass / kg
+- Amount rule: Measured packaging scrap leaving the process
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_records`
 
 ## 7. Allocation and Co-product Handling
 

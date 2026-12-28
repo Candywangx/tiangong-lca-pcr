@@ -121,25 +121,6 @@ Record the actual feedstock entering the site, such as maize, wheat, potatoes, c
 - Collection protocol: `cp_materials_and_aids`
 - Sources: `eu-fdm-bref-2019`; `us-epa-ap42-9-9-7`
 
-##### Waste flows
-
-###### Removed foreign material and preparation rejects (`preparation_reject_output`)
-
-Measure screenings, soil, stones, damaged roots or grain, and other rejects removed before processing.
-
-- Selected flow: Site-specific waste flow to be resolved
-- Flow property / unit: Mass / kg
-- Amount rule: measured reject mass by destination
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_coproducts_and_wastes`
-- Sources: `us-epa-ap42-9-9-7`
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -161,7 +142,20 @@ Calculate prepared feed as received feed less measured rejects and documented st
 
 ##### Waste flows
 
-##### Elementary flows
+###### Removed foreign material and preparation rejects (`preparation_reject_output`)
+
+Measure screenings, soil, stones, damaged roots or grain, and other rejects removed before processing.
+
+- Selected flow: Site-specific waste flow to be resolved
+- Flow property / unit: Mass / kg
+- Amount rule: measured reject mass by destination
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_coproducts_and_wastes`
+- Sources: `us-epa-ap42-9-9-7`
 
 ### Process: Starch or wheat-component separation and refining (`starch_component_separation`)
 

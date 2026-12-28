@@ -173,31 +173,6 @@ Source basis — per measured prepared-part output, then normalized to 1 kg net 
   - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Collected record (`collected_record`)
 
-##### Waste flows
-
-###### Segregated preparation scrap and treatment outputs (`preparation_scrap`)
-
-Record metal offcuts, contact-material residues, spent plating or coating materials, used process liquids, sludges, and
-other treatment-bound outputs separately by composition and destination.
-
-- Selected flow: Composition- and treatment-specific waste flow selected from the current Tiangong flow library
-- Flow property / unit: Mass / kg
-- Amount rule: Measured waste shipment or container mass reconciled with stock change and documented internal recycling
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_outputs`
-- Range: Foreground-observed waste range
-  - Range role: Uncertainty range (`uncertainty_range`)
-  - Lower: minimum observed normalized waste mass
-  - Upper: maximum observed normalized waste mass
-  - Unit: kg/kg net finished apparatus
-  - Basis: composition-specific shipment and stock records
-  - Basis kind: Reference flow (`reference_flow`)
-  - Evidence kind: Collected record (`collected_record`)
-
 ##### Elementary flows
 
 Record measured process emissions from included preparation operations when they cross directly to air, water, or
@@ -227,6 +202,29 @@ Source basis — per measured prepared-part output.
 ##### Waste flows
 
 No additional required waste row beyond the segregated preparation outputs recorded above.
+
+###### Segregated preparation scrap and treatment outputs (`preparation_scrap`)
+
+Record metal offcuts, contact-material residues, spent plating or coating materials, used process liquids, sludges, and
+other treatment-bound outputs separately by composition and destination.
+
+- Selected flow: Composition- and treatment-specific waste flow selected from the current Tiangong flow library
+- Flow property / unit: Mass / kg
+- Amount rule: Measured waste shipment or container mass reconciled with stock change and documented internal recycling
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_outputs`
+- Range: Foreground-observed waste range
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: minimum observed normalized waste mass
+  - Upper: maximum observed normalized waste mass
+  - Unit: kg/kg net finished apparatus
+  - Basis: composition-specific shipment and stock records
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Collected record (`collected_record`)
 
 ##### Elementary flows
 
@@ -313,34 +311,6 @@ Source basis — per measured test-ready apparatus output, then normalized to 1 
   - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Collected record (`collected_record`)
 
-##### Waste flows
-
-###### Assembly rejects and spent auxiliaries (`assembly_waste`)
-
-Record rejected parts, spent sealants, absorbents, filters, used containers, and other treatment-bound assembly
-outputs by composition and destination. Recovered medium remains a product transfer to recovery or recycling when it
-retains product status under the declared system, not an unqualified waste flow.
-
-- Selected flow: Composition- and treatment-specific waste flow
-- Flow property / unit: Mass / kg
-- Amount rule: Measured waste shipment or container mass reconciled with stock change
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_outputs`
-- Range: Foreground-observed waste range
-  - Range role: Uncertainty range (`uncertainty_range`)
-  - Lower: minimum observed normalized waste mass
-  - Upper: maximum observed normalized waste mass
-  - Unit: kg/kg net finished apparatus
-  - Basis: composition-specific shipment and stock records
-  - Basis kind: Reference flow (`reference_flow`)
-  - Evidence kind: Collected record (`collected_record`)
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -365,6 +335,30 @@ Source basis — per measured test-ready apparatus output.
 ##### Waste flows
 
 No additional required waste row beyond assembly rejects and spent auxiliaries.
+
+###### Assembly rejects and spent auxiliaries (`assembly_waste`)
+
+Record rejected parts, spent sealants, absorbents, filters, used containers, and other treatment-bound assembly
+outputs by composition and destination. Recovered medium remains a product transfer to recovery or recycling when it
+retains product status under the declared system, not an unqualified waste flow.
+
+- Selected flow: Composition- and treatment-specific waste flow
+- Flow property / unit: Mass / kg
+- Amount rule: Measured waste shipment or container mass reconciled with stock change
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_outputs`
+- Range: Foreground-observed waste range
+  - Range role: Uncertainty range (`uncertainty_range`)
+  - Lower: minimum observed normalized waste mass
+  - Upper: maximum observed normalized waste mass
+  - Unit: kg/kg net finished apparatus
+  - Basis: composition-specific shipment and stock records
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Collected record (`collected_record`)
 
 ##### Elementary flows
 

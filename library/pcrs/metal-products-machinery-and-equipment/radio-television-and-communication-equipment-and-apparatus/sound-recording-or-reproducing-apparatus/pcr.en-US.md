@@ -228,25 +228,6 @@ Record included cables, antennas, internal transducers, integrated speakers or a
 - Collection protocol: `cp_bom_component_mass`
 - Sources: `iec-62474-2018`
 
-##### Waste flows
-
-###### Incoming packaging waste (`incoming_packaging_waste`)
-
-Record packaging removed from purchased components and its measured treatment destination.
-
-- Selected flow: Site-specific segregated packaging waste flow by material and treatment route
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Measured incoming packaging waste leaving BOM-control and kitting operations.
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_records`
-- Sources: `eu-pef-2021`
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -268,7 +249,20 @@ This intermediate output transfers the reconciled component set to assembly with
 
 ##### Waste flows
 
-##### Elementary flows
+###### Incoming packaging waste (`incoming_packaging_waste`)
+
+Record packaging removed from purchased components and its measured treatment destination.
+
+- Selected flow: Site-specific segregated packaging waste flow by material and treatment route
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Measured incoming packaging waste leaving BOM-control and kitting operations.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_records`
+- Sources: `eu-pef-2021`
 
 ### Process: Electronics and mechanical assembly (`apparatus_assembly`)
 

@@ -128,25 +128,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_process_energy`
 - 来源：
 
-##### 废物流
-
-###### 子组件制造废料和不合格品（`subassembly_scrap`）
-
-按实测质量和去向记录不合格电路板、面板或光学零件、金属、塑料、焊接残余物、过滤器和受污染材料。
-
-- 选定流：按处理路线划分的路线特定制造废料
-- 流属性/单位：Mass / kg
-- 数量规则：按废物代码和处理去向计量的外运质量。保留工序强度（每 kg 转入最终装配的预制子组件），按第 8 节折算至成品参考流。
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_dispatch`
-- 来源：
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -168,7 +149,20 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 子组件制造废料和不合格品（`subassembly_scrap`）
+
+按实测质量和去向记录不合格电路板、面板或光学零件、金属、塑料、焊接残余物、过滤器和受污染材料。
+
+- 选定流：按处理路线划分的路线特定制造废料
+- 流属性/单位：Mass / kg
+- 数量规则：按废物代码和处理去向计量的外运质量。保留工序强度（每 kg 转入最终装配的预制子组件），按第 8 节折算至成品参考流。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_dispatch`
+- 来源：
 
 ### 过程：最终设备装配（`final_assembly`）
 
@@ -281,25 +275,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_process_energy`
 - 来源：
 
-##### 废物流
-
-###### 装配废料和不合格部件（`assembly_scrap`）
-
-按实测质量和去向记录损坏部件、切割下来的电缆、紧固件、胶粘剂、保护膜和其他装配废物；可重复使用的退回部件仍作为产品流。
-
-- 选定流：按材料和处理路线划分的装配废物
-- 流属性/单位：Mass / kg
-- 数量规则：按废物代码和处理去向计量的外运质量。保留工序强度（每 kg 已装配设备），按第 8 节折算至成品参考流。
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_dispatch`
-- 来源：
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -321,7 +296,20 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 装配废料和不合格部件（`assembly_scrap`）
+
+按实测质量和去向记录损坏部件、切割下来的电缆、紧固件、胶粘剂、保护膜和其他装配废物；可重复使用的退回部件仍作为产品流。
+
+- 选定流：按材料和处理路线划分的装配废物
+- 流属性/单位：Mass / kg
+- 数量规则：按废物代码和处理去向计量的外运质量。保留工序强度（每 kg 已装配设备），按第 8 节折算至成品参考流。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_dispatch`
+- 来源：
 
 ### 过程：配置、功能和功率状态测试（`functional_testing`）
 
@@ -359,25 +347,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_process_energy`
 - 来源：`energy-star-displays-v8-2020`; `barco-ecoscore-objective-criteria`
 
-##### 废物流
-
-###### 测试不合格部件和不可修复设备（`test_reject_waste`）
-
-仅记录测试和返工后最终声明为废物的部件或设备。退回装配或已修复的设备仍作为可见产品流，不得作为废物。
-
-- 选定流：按部件和处理路线划分的测试不合格废物
-- 流属性/单位：Mass / kg
-- 数量规则：最终处置决定后的实测质量。保留工序强度（每 kg 合格已测试设备），按第 8 节折算至成品参考流。
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_dispatch`
-- 来源：
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -414,7 +383,20 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 测试不合格部件和不可修复设备（`test_reject_waste`）
+
+仅记录测试和返工后最终声明为废物的部件或设备。退回装配或已修复的设备仍作为可见产品流，不得作为废物。
+
+- 选定流：按部件和处理路线划分的测试不合格废物
+- 流属性/单位：Mass / kg
+- 数量规则：最终处置决定后的实测质量。保留工序强度（每 kg 合格已测试设备），按第 8 节折算至成品参考流。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_dispatch`
+- 来源：
 
 ### 过程：最终包装和工厂大门放行（`packaging`）
 
@@ -452,25 +434,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_packaging_bom`
 - 来源：`ecma-370-2026`; `barco-ecoscore-objective-criteria`
 
-##### 废物流
-
-###### 包装线废物（`packaging_waste`）
-
-按实测质量和处理去向记录损坏纸箱、薄膜、缓冲材料、标签和其他包装损耗。
-
-- 选定流：按材料和处理路线划分的包装废物
-- 流属性/单位：Mass / kg
-- 数量规则：按材料和去向计量的外运质量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_dispatch`
-- 来源：
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -491,7 +454,20 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 包装线废物（`packaging_waste`）
+
+按实测质量和处理去向记录损坏纸箱、薄膜、缓冲材料、标签和其他包装损耗。
+
+- 选定流：按材料和处理路线划分的包装废物
+- 流属性/单位：Mass / kg
+- 数量规则：按材料和去向计量的外运质量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_dispatch`
+- 来源：
 
 ## 7. 分配与共产品处理
 

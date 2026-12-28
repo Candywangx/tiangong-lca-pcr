@@ -155,25 +155,6 @@ status: candidate
 - 采集协议：`cp_process_energy`
 - 来源：
 
-##### 废物流
-
-###### 电子不合格品、焊渣和废耗材（`electronic_waste`）
-
-组成或去向不同时，分别记录各个与处理相关的废物分流。
-
-原始记录基准　每 kg 合格电子组件产出。
-
-- 选定流：电子制造废物，已声明分流
-- 流属性/单位：Mass / kg
-- 数量规则：离开过程的实测废物，扣除有记录并返回同一过程的返工
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_and_emissions`
-- 来源：
-
 #### 输出
 
 ##### 产品流
@@ -196,6 +177,23 @@ status: candidate
 - 来源：
 
 ##### 废物流
+
+###### 电子不合格品、焊渣和废耗材（`electronic_waste`）
+
+组成或去向不同时，分别记录各个与处理相关的废物分流。
+
+原始记录基准　每 kg 合格电子组件产出。
+
+- 选定流：电子制造废物，已声明分流
+- 流属性/单位：Mass / kg
+- 数量规则：离开过程的实测废物，扣除有记录并返回同一过程的返工
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_and_emissions`
+- 来源：
 
 ##### 基本流
 
@@ -256,25 +254,6 @@ status: candidate
 - 采集协议：`cp_process_energy`
 - 来源：
 
-##### 废物流
-
-###### 导体、磁芯与绝缘废物（`magnetic_waste`）
-
-按去向分别记录金属、磁芯、树脂和绝缘废物。
-
-原始记录基准　每 kg 合格磁性组件产出。
-
-- 选定流：磁性元件制造废物，已声明分流
-- 流属性/单位：Mass / kg
-- 数量规则：离开过程的实测废物，扣除有记录的同过程再利用
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_and_emissions`
-- 来源：
-
 #### 输出
 
 ##### 产品流
@@ -297,6 +276,23 @@ status: candidate
 - 来源：
 
 ##### 废物流
+
+###### 导体、磁芯与绝缘废物（`magnetic_waste`）
+
+按去向分别记录金属、磁芯、树脂和绝缘废物。
+
+原始记录基准　每 kg 合格磁性组件产出。
+
+- 选定流：磁性元件制造废物，已声明分流
+- 流属性/单位：Mass / kg
+- 数量规则：离开过程的实测废物，扣除有记录的同过程再利用
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_and_emissions`
+- 来源：
 
 ##### 基本流
 
@@ -374,25 +370,6 @@ status: candidate
 - 采集协议：`cp_process_energy`
 - 来源：
 
-##### 废物流
-
-###### 集成废料和废冷却液（`integration_waste`）
-
-按处理路线分别记录金属/塑料边角料、绝缘或灌封废物、废冷却液或清洗液。
-
-原始记录基准　每 kg 集成单元产出。
-
-- 选定流：集成废物，已声明分流
-- 流属性/单位：Mass / kg
-- 数量规则：离开过程的实测废物，扣除有记录的返工/再利用
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_and_emissions`
-- 来源：
-
 #### 输出
 
 ##### 产品流
@@ -415,6 +392,23 @@ status: candidate
 - 来源：
 
 ##### 废物流
+
+###### 集成废料和废冷却液（`integration_waste`）
+
+按处理路线分别记录金属/塑料边角料、绝缘或灌封废物、废冷却液或清洗液。
+
+原始记录基准　每 kg 集成单元产出。
+
+- 选定流：集成废物，已声明分流
+- 流属性/单位：Mass / kg
+- 数量规则：离开过程的实测废物，扣除有记录的返工/再利用
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_and_emissions`
+- 来源：
 
 ##### 基本流
 
@@ -486,23 +480,6 @@ status: candidate
 - 采集协议：`cp_packaging`
 - 来源：`pep-ecopassport-pcr-ed4-2021`
 
-##### 废物流
-
-###### 测试不合格品与包装废物（`final_stage_waste`）
-
-按返工或处理去向记录不合格单元、更换零件和包装废物。
-
-- 选定流：末级废物，已声明分流
-- 流属性/单位：Mass / kg
-- 数量规则：离开过程的实测废物，不含有记录并返回具名过程的返工
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_output_and_rework`
-- 来源：
-
 #### 输出
 
 ##### 产品流
@@ -540,6 +517,21 @@ status: candidate
 - 来源：
 
 ##### 废物流
+
+###### 测试不合格品与包装废物（`final_stage_waste`）
+
+按返工或处理去向记录不合格单元、更换零件和包装废物。
+
+- 选定流：末级废物，已声明分流
+- 流属性/单位：Mass / kg
+- 数量规则：离开过程的实测废物，不含有记录并返回具名过程的返工
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_output_and_rework`
+- 来源：
 
 ##### 基本流
 

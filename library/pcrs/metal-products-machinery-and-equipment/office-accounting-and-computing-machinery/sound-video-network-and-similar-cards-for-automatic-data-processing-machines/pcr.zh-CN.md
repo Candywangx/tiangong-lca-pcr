@@ -195,25 +195,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_product_specific_bom`
 - 来源：`itu-t-l1410-2024`; `ipc-1752a-2018`
 
-##### 废物流
-
-###### 来料包装与不合格部件（`incoming_rejects_and_packaging`）
-
-按材料或部件系列及处理去向记录收货包装和组装前拒收部件。
-
-- 选定流：按材料和去向选择的场址特定废物流
-- 流属性/单位：Mass / `kg`
-- 数量规则：报告期内称量或有凭证的不合格质量和包装质量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_yield_waste_rework`
-- 来源：`eu-pef-2021-2279`
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -237,7 +218,20 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 来料包装与不合格部件（`incoming_rejects_and_packaging`）
+
+按材料或部件系列及处理去向记录收货包装和组装前拒收部件。
+
+- 选定流：按材料和去向选择的场址特定废物流
+- 流属性/单位：Mass / `kg`
+- 数量规则：报告期内称量或有凭证的不合格质量和包装质量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_yield_waste_rework`
+- 来源：`eu-pef-2021-2279`
 
 ### 过程：裸印制电路板制造（`bare_pcb_fabrication`）
 
@@ -262,25 +256,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_process_materials_water`
 - 来源：`eu-pef-2021-2279`; `iec-62474-2018`
 
-##### 废物流
-
-###### PCB 废料、废槽液和废水（`pcb_fabrication_waste`）
-
-按处理路线区分固体板废料、废工艺材料、处理残渣和废水。
-
-原始记录基准　发往卡组装的验收合格裸 PCB 质量。
-
-- 选定流：按组成和去向选择的场址特定废物与废水流
-- 流属性/单位：Mass 或 volume / `kg` 或 `m3`
-- 数量规则：与受控制造线核对一致的称量、计量或处理记录数量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_yield_waste_rework`
-- 来源：`mass-balance-identity`
-
 #### 输出
 
 ##### 产品流
@@ -303,6 +278,23 @@ sync_with: pcr.en-US.md
 - 来源：`mass-balance-identity`
 
 ##### 废物流
+
+###### PCB 废料、废槽液和废水（`pcb_fabrication_waste`）
+
+按处理路线区分固体板废料、废工艺材料、处理残渣和废水。
+
+原始记录基准　发往卡组装的验收合格裸 PCB 质量。
+
+- 选定流：按组成和去向选择的场址特定废物与废水流
+- 流属性/单位：Mass 或 volume / `kg` 或 `m3`
+- 数量规则：与受控制造线核对一致的称量、计量或处理记录数量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_yield_waste_rework`
+- 来源：`mass-balance-identity`
 
 ##### 基本流
 
@@ -346,25 +338,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_process_materials_water`
 - 来源：`itu-t-l1410-2024`; `eu-pef-2021-2279`
 
-##### 废物流
-
-###### 半导体废料和废耗材（`semiconductor_fabrication_waste`）
-
-按处理路线分别记录报废晶圆、芯片与封装、废化学品、减排处理残渣和废水。
-
-原始记录基准　发往卡组装的验收合格封装质量或件数，并与质量核对。
-
-- 选定流：按组成和去向选择的场址特定废物流
-- 流属性/单位：Mass 或 volume / 兼容记录单位
-- 数量规则：与受控制造良率核对的生产和处理记录
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_yield_waste_rework`
-- 来源：`mass-balance-identity`
-
 #### 输出
 
 ##### 产品流
@@ -387,6 +360,23 @@ sync_with: pcr.en-US.md
 - 来源：`mass-balance-identity`
 
 ##### 废物流
+
+###### 半导体废料和废耗材（`semiconductor_fabrication_waste`）
+
+按处理路线分别记录报废晶圆、芯片与封装、废化学品、减排处理残渣和废水。
+
+原始记录基准　发往卡组装的验收合格封装质量或件数，并与质量核对。
+
+- 选定流：按组成和去向选择的场址特定废物流
+- 流属性/单位：Mass 或 volume / 兼容记录单位
+- 数量规则：与受控制造良率核对的生产和处理记录
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_yield_waste_rework`
+- 来源：`mass-balance-identity`
 
 ##### 基本流
 
@@ -447,25 +437,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_process_materials_water`
 - 来源：`ipc-jstd001j-a610j-2024`; `eu-pef-2021-2279`
 
-##### 废物流
-
-###### 组装废料和废耗材（`pcba_assembly_waste`）
-
-将不合格板和部件、焊渣、废擦拭物、掩膜、清洗剂和涂层废物与系统内返工分开记录。
-
-原始记录基准　验收合格 PCBA 质量。
-
-- 选定流：按材料和去向选择的场址特定组装废物流
-- 流属性/单位：Mass / `kg`
-- 数量规则：扣除成功内部返工后报告期内称量或有凭证的废物产生量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_yield_waste_rework`
-- 来源：`ipc-jstd001j-a610j-2024`; `mass-balance-identity`
-
 #### 输出
 
 ##### 产品流
@@ -488,6 +459,23 @@ sync_with: pcr.en-US.md
 - 来源：`ipc-jstd001j-a610j-2024`
 
 ##### 废物流
+
+###### 组装废料和废耗材（`pcba_assembly_waste`）
+
+将不合格板和部件、焊渣、废擦拭物、掩膜、清洗剂和涂层废物与系统内返工分开记录。
+
+原始记录基准　验收合格 PCBA 质量。
+
+- 选定流：按材料和去向选择的场址特定组装废物流
+- 流属性/单位：Mass / `kg`
+- 数量规则：扣除成功内部返工后报告期内称量或有凭证的废物产生量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_yield_waste_rework`
+- 来源：`ipc-jstd001j-a610j-2024`; `mass-balance-identity`
 
 ##### 基本流
 
@@ -548,27 +536,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_process_materials_water`
 - 来源：`eu-pef-2021-2279`
 
-##### 废物流
-
-###### 机械组装废物（`final_assembly_waste`）
-
-按去向记录不合格散热部件、支架、连接器、模块、紧固件、衬垫和其他组装残余物。
-
-原始记录基准　机械完整卡质量。
-
-- 选定流：按材料和去向选择的场址特定废物流
-- 流属性/单位：Mass / `kg`
-- 数量规则：扣除可回收部件和返工后的称量或有凭证废物量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_yield_waste_rework`
-- 来源：`mass-balance-identity`
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -592,7 +559,22 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 机械组装废物（`final_assembly_waste`）
+
+按去向记录不合格散热部件、支架、连接器、模块、紧固件、衬垫和其他组装残余物。
+
+原始记录基准　机械完整卡质量。
+
+- 选定流：按材料和去向选择的场址特定废物流
+- 流属性/单位：Mass / `kg`
+- 数量规则：扣除可回收部件和返工后的称量或有凭证废物量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_yield_waste_rework`
+- 来源：`mass-balance-identity`
 
 ### 过程：固件加载、功能测试与验收（`firmware_test_and_acceptance`）
 
@@ -617,27 +599,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_test_acceptance`
 - 来源：`ipc-jstd001j-a610j-2024`; `eu-pef-2021-2279`
 
-##### 废物流
-
-###### 不可恢复测试不合格品（`test_reject_waste`）
-
-仅记录离开内部返工而成为废物的单元和部件；返工卡留在系统内，其额外能源和材料保留在过程清单中。
-
-原始记录基准　验收合格成品卡质量。
-
-- 选定流：按材料和去向选择的场址特定不合格卡或部件废物流
-- 流属性/单位：Mass / `kg`
-- 数量规则：返工处置后不可恢复不合格品的称量质量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_yield_waste_rework`
-- 来源：`ipc-jstd001j-a610j-2024`
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -661,7 +622,22 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 不可恢复测试不合格品（`test_reject_waste`）
+
+仅记录离开内部返工而成为废物的单元和部件；返工卡留在系统内，其额外能源和材料保留在过程清单中。
+
+原始记录基准　验收合格成品卡质量。
+
+- 选定流：按材料和去向选择的场址特定不合格卡或部件废物流
+- 流属性/单位：Mass / `kg`
+- 数量规则：返工处置后不可恢复不合格品的称量质量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_yield_waste_rework`
+- 来源：`ipc-jstd001j-a610j-2024`
 
 ### 过程：包装与工厂门发运（`packaging_and_dispatch`）
 
@@ -683,25 +659,6 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
 - 来源：`eu-pef-2021-2279`
-
-##### 废物流
-
-###### 包装边角料与损坏包装（`packaging_waste`）
-
-按材料和去向记录包装废物。
-
-- 选定流：按材料和去向选择的场址特定包装废物流
-- 流属性/单位：Mass / `kg`
-- 数量规则：包装损失的称量值或库存平衡值
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_packaging`
-- 来源：`mass-balance-identity`
-
-##### 基本流
 
 #### 输出
 
@@ -736,7 +693,20 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 包装边角料与损坏包装（`packaging_waste`）
+
+按材料和去向记录包装废物。
+
+- 选定流：按材料和去向选择的场址特定包装废物流
+- 流属性/单位：Mass / `kg`
+- 数量规则：包装损失的称量值或库存平衡值
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_packaging`
+- 来源：`mass-balance-identity`
 
 ## 7. 分配与共产品处理
 

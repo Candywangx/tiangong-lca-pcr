@@ -165,27 +165,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_material_component_records`
 - 来源：
 
-##### 废物流
-
-###### 制造边角料与危险残余物（`component_fabrication_waste`）
-
-按处理路线分别记录金属、玻璃、聚合物、电子、涂层、化学品及含汞废物。含汞废物不得与普通边角料合并。
-
-原始记录基准　每 kg 转入装配的合格零部件。
-
-- 选定流：为各材料及处理路线选择匹配的天工废物流
-- 流属性/单位：Mass / kg
-- 数量规则：实测转移废物加文件化库存变化，按废物种类和去向拆分
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_emission_records`
-- 来源：含汞废物分类为 `minamata-mercury-2024`
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -208,6 +187,23 @@ sync_with: pcr.en-US.md
 - 来源：
 
 ##### 废物流
+
+###### 制造边角料与危险残余物（`component_fabrication_waste`）
+
+按处理路线分别记录金属、玻璃、聚合物、电子、涂层、化学品及含汞废物。含汞废物不得与普通边角料合并。
+
+原始记录基准　每 kg 转入装配的合格零部件。
+
+- 选定流：为各材料及处理路线选择匹配的天工废物流
+- 流属性/单位：Mass / kg
+- 数量规则：实测转移废物加文件化库存变化，按废物种类和去向拆分
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_emission_records`
+- 来源：含汞废物分类为 `minamata-mercury-2024`
 
 ##### 基本流
 

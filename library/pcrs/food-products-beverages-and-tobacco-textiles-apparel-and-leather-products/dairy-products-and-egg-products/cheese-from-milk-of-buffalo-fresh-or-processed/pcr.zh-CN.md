@@ -151,25 +151,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_energy_utility_records`
 - 来源：`eu-fdm-bat-2019`
 
-##### 废物流
-
-###### 拒收乳或接收残留物（`rejected_milk`）
-
-按去向记录拒收、溢出或废弃的乳源性物料；不得与验收投入相抵。
-
-- 选定流：与实际去向匹配的 Rejected milk 或适用有机废物流
-- 流属性/单位：Mass / kg
-- 数量规则：按批次及去向实测拒收或损失质量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_records`
-- 来源：`eu-fdm-bat-2019`
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -193,7 +174,20 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 拒收乳或接收残留物（`rejected_milk`）
+
+按去向记录拒收、溢出或废弃的乳源性物料；不得与验收投入相抵。
+
+- 选定流：与实际去向匹配的 Rejected milk 或适用有机废物流
+- 流属性/单位：Mass / kg
+- 数量规则：按批次及去向实测拒收或损失质量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_records`
+- 来源：`eu-fdm-bat-2019`
 
 ### 过程：奶酪制造和乳清分离（`cheesemaking_separation`）
 
@@ -247,25 +241,6 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_energy_records`
 - 来源：`eu-fdm-bat-2019`
-
-##### 废物流
-
-###### 奶酪制造损失和不合格物料（`cheesemaking_waste`）
-
-按处理或回收路线分别记录凝乳细粒、溢出物料、过滤物和不合格奶酪。
-
-- 选定流：与物料及实际管理路线匹配的废物流
-- 流属性/单位：Mass / kg
-- 数量规则：按批次或报告期实测或经质量平衡核对的废物量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_records`
-- 来源：`eu-fdm-bat-2019`
-
-##### 基本流
 
 #### 输出
 
@@ -324,7 +299,20 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_coproduct_records`
 - 来源：
 
-##### 基本流
+###### 奶酪制造损失和不合格物料（`cheesemaking_waste`）
+
+按处理或回收路线分别记录凝乳细粒、溢出物料、过滤物和不合格奶酪。
+
+- 选定流：与物料及实际管理路线匹配的废物流
+- 流属性/单位：Mass / kg
+- 数量规则：按批次或报告期实测或经质量平衡核对的废物量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_records`
+- 来源：`eu-fdm-bat-2019`
 
 ### 过程：成熟和盐水浸渍（`ripening_brining`）
 
@@ -530,23 +518,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_energy_utility_records`
 - 来源：`eu-fdm-bat-2019`
 
-##### 废物流
-
-###### 包装废物和破损产品（`packaging_waste`）
-
-按材料和去向分别记录未使用或破损的包装和产品损失。
-
-- 选定流：与材料及处理路线匹配的废物流
-- 流属性/单位：Mass / kg
-- 数量规则：实测报告期输出
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_records`
-- 来源：
-
 #### 输出
 
 ##### 产品流
@@ -571,6 +542,21 @@ sync_with: pcr.en-US.md
 - 来源：
 
 ##### 废物流
+
+###### 包装废物和破损产品（`packaging_waste`）
+
+按材料和去向分别记录未使用或破损的包装和产品损失。
+
+- 选定流：与材料及处理路线匹配的废物流
+- 流属性/单位：Mass / kg
+- 数量规则：实测报告期输出
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_records`
+- 来源：
 
 ##### 基本流
 

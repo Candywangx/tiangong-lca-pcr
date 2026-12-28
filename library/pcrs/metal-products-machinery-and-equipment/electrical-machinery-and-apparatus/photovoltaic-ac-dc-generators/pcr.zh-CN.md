@@ -150,22 +150,6 @@ status: candidate
 - 采集协议：`cp_component_bom`
 - 来源：`iec-62109-2-2011`; `iec-62109-3-2020`
 
-##### 废物流
-
-###### 来料不合格品（`incoming_rejects`）
-
-按处理路线记录拒收部件与来料包装，退回供应商财产与废物分开披露。
-
-- 选定流：对应路线的不合格部件及包装废物流
-- 流属性/单位：质量 / kg
-- 数量规则：按处理路线记录外运废物实测质量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_records`
-
 #### 输出
 
 ##### 产品流
@@ -183,6 +167,22 @@ status: candidate
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_component_bom`
+
+##### 废物流
+
+###### 来料不合格品（`incoming_rejects`）
+
+按处理路线记录拒收部件与来料包装，退回供应商财产与废物分开披露。
+
+- 选定流：对应路线的不合格部件及包装废物流
+- 流属性/单位：质量 / kg
+- 数量规则：按处理路线记录外运废物实测质量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_records`
 
 ### 过程：光伏发电机装配（`generator_assembly`）
 

@@ -196,6 +196,30 @@ process_inventory:
                 - eu-coffee-extracts-directive-1999
             ranges: []
       waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: prepared_feed
+          role: "Prepared ingredient feed"
+          name: "Prepared coffee or substitute feed"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Prepared material transferred to extraction or formulation is calculated from opening stock, receipts, closing stock, returns, and measured losses. Source basis — per kg prepared feed."
+          amount:
+            expression: "Calculated prepared feed transferred to the next foreground process"
+            value_mode: "calculated_value"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material_lot_records
+              source_ids: []
+            ranges: []
+      waste:
         - row_id: ingredient_rejects
           role: "Rejected or spilled ingredients"
           name: "Organic food-processing waste"
@@ -222,30 +246,6 @@ process_inventory:
                 basis_kind: "process_output"
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
-      elementary:
-        []
-    outputs:
-      product:
-        - row_id: prepared_feed
-          role: "Prepared ingredient feed"
-          name: "Prepared coffee or substitute feed"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Prepared material transferred to extraction or formulation is calculated from opening stock, receipts, closing stock, returns, and measured losses. Source basis — per kg prepared feed."
-          amount:
-            expression: "Calculated prepared feed transferred to the next foreground process"
-            value_mode: "calculated_value"
-            specificity: "product_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "calculated_from_collection"
-              collection_protocol_id: cp_material_lot_records
-              source_ids: []
-            ranges: []
-      waste:
-        []
       elementary:
         []
   - id: aqueous_extraction
@@ -700,24 +700,7 @@ process_inventory:
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
       waste:
-        - row_id: packaging_scrap
-          role: "Packaging scrap"
-          name: "Packaging waste by material"
-          flow_type: "waste"
-          property_unit: "Mass / kg"
-          description: "Record packaging scrap by material and treatment destination."
-          amount:
-            expression: "Measured packaging scrap leaving the process"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_waste_records
-              source_ids: []
-            ranges: []
+        []
       elementary:
         []
     outputs:
@@ -742,7 +725,24 @@ process_inventory:
               source_ids: []
             ranges: []
       waste:
-        []
+        - row_id: packaging_scrap
+          role: "Packaging scrap"
+          name: "Packaging waste by material"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record packaging scrap by material and treatment destination."
+          amount:
+            expression: "Measured packaging scrap leaving the process"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste_records
+              source_ids: []
+            ranges: []
       elementary:
         []
 allocation_rules:
@@ -995,7 +995,7 @@ data_sources:
     used_for: "LCA inventory consistency, allocation hierarchy, completeness, interpretation, reporting, and critical-review basis"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c229b4cbb2c8e2e36ff7d7312d1750eef766eadea07b11c1b1556a9b55a3e3d3"
+  source_sha256: "sha256:8d43d3d2f062f43d697587aee0a132ee3333831c1ae5cefd5657f4785720951d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6976"
@@ -1046,16 +1046,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33598"
+    - unit_id: "normative_33464"
       family: "allocation"
       span:
         start:
-          offset: 33598
-          line: 654
+          offset: 33464
+          line: 642
           column: 1
         end:
-          offset: 35066
-          line: 663
+          offset: 34932
+          line: 651
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | Multi-output foreground processes | First avoid allocation through process subdivision, separate metering, and mass balance, including separate accounting for recovered aroma, coffee oil, reusable condensate, internally recycled fines, and saleable co-products. | `iso-14044-2006`; `eu-pef-method-2021` |\n| `allocation_physical_then_other` | Unavoidable shared burdens | When subdivision is not feasible, use a documented physical causal relationship. If no defensible physical relationship exists, use an explicitly justified alternative such as economic allocation, report prices and reference period, and test sensitivity. | `iso-14044-2006`; `eu-pef-method-2021` |\n| `allocation_internal_recycling` | Internal loops | Do not assign a second product output or avoided burden to recovered aroma, condensate, extract, or fines returned to the same foreground route; record the loop and count only makeup inputs and losses crossing the system boundary. | `eu-pef-method-2021` |\n| `allocation_waste_treatment` | Spent grounds, wastewater, and packaging scrap | Assign treatment burdens to the foreground product up to the declared system boundary. Do not credit substitution or recycling benefits unless the downstream method and dataset scope explicitly require them and the modelling choice is disclosed. | `eu-pef-method-2021` |\n\n"
       headings:
@@ -1074,12 +1074,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33598
-              line: 654
+              offset: 33464
+              line: 642
               column: 1
             end:
-              offset: 33638
-              line: 654
+              offset: 33504
+              line: 642
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1094,16 +1094,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44838"
+    - unit_id: "normative_44704"
       family: "validation"
       span:
         start:
-          offset: 44838
-          line: 699
+          offset: 44704
+          line: 687
           column: 1
         end:
-          offset: 47147
-          line: 712
+          offset: 47013
+          line: 700
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Confirm UUID `16ecdc48-3ef5-40b0-8a5d-56b3794a2ba4`, flow name Instant Coffee / 速溶咖啡, flow type Product flow, state code 100, Mass property UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, mass unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg reference unit. |  |\n| `validate_non_instant_flow` | Non-instant products | Reject publication if liquid or paste extract, coffee-based preparation, roasted chicory, or another substitute product relabels or reuses the Instant Coffee UUID; require a verified product-specific flow. |  |\n| `validate_qualifiers` | Reference product metadata | Require product form, coffee/chicory/substitute and recipe basis, dry matter, decaffeination status, extraction medium, applicable drying technology, packaging state, geography, and reference year. | `eu-coffee-extracts-directive-1999` |\n| `validate_route` | Process coverage | Require both mandatory processes and a documented included/not-applicable decision for aqueous extraction, concentration, drying, and formulation; the detailed inventories shall match the declared production route. | `eu-pef-method-2021` |\n| `validate_mass_balance` | Foreground processes | Require batch or period mass-balance calculations for extraction, concentration, drying, formulation, and packaging; investigate and disclose material imbalances instead of forcing closure. | `iso-14044-2006`; `eu-pef-method-2021` |\n| `validate_foreground_evidence` | Collected and calculated rows | Require every `collected_record` or `calculated_from_collection` row to reference an implemented collection protocol and retain the stated quality evidence. | `eu-pef-method-2021` |\n| `validate_allocation` | Multi-output and shared processes | Require documented subdivision attempts, allocation method, allocation factors totaling one, source period, and sensitivity when a non-physical basis is used. | `iso-14044-2006`; `eu-pef-method-2021` |\n| `validate_estimate_status` | Reasoned-estimate ranges | Flag every `reasoned_estimate` as a non-authoritative QA guardrail and require replacement by measured or reviewed evidence, or explicit limitation disclosure, before normal published use. |  |\n\n"
       headings:
@@ -1122,12 +1122,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44838
-              line: 699
+              offset: 44704
+              line: 687
               column: 1
             end:
-              offset: 44860
-              line: 699
+              offset: 44726
+              line: 687
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1198,158 +1198,158 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_33598"
+      unit_id: "normative_33464"
       source_span:
         start:
-          offset: 33711
-          line: 658
+          offset: 33577
+          line: 646
           column: 1
         end:
-          offset: 34038
-          line: 658
+          offset: 33904
+          line: 646
           column: 328
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_then_other"
       identity_kind: "explicit"
-      unit_id: "normative_33598"
+      unit_id: "normative_33464"
       source_span:
         start:
-          offset: 34039
-          line: 659
+          offset: 33905
+          line: 647
           column: 1
         end:
-          offset: 34402
-          line: 659
+          offset: 34268
+          line: 647
           column: 364
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_internal_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_33598"
+      unit_id: "normative_33464"
       source_span:
         start:
-          offset: 34403
-          line: 660
+          offset: 34269
+          line: 648
           column: 1
         end:
-          offset: 34711
-          line: 660
+          offset: 34577
+          line: 648
           column: 309
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_33598"
+      unit_id: "normative_33464"
       source_span:
         start:
-          offset: 34712
-          line: 661
+          offset: 34578
+          line: 649
           column: 1
         end:
-          offset: 35064
-          line: 661
+          offset: 34930
+          line: 649
           column: 353
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_44838"
+      unit_id: "normative_44704"
       source_span:
         start:
-          offset: 44933
-          line: 703
+          offset: 44799
+          line: 691
           column: 1
         end:
-          offset: 45257
-          line: 703
+          offset: 45123
+          line: 691
           column: 325
     - pointer: "/validation_rules/1"
       rule_id: "validate_non_instant_flow"
       identity_kind: "explicit"
-      unit_id: "normative_44838"
+      unit_id: "normative_44704"
       source_span:
         start:
-          offset: 45258
-          line: 704
+          offset: 45124
+          line: 692
           column: 1
         end:
-          offset: 45523
-          line: 704
+          offset: 45389
+          line: 692
           column: 266
     - pointer: "/validation_rules/2"
       rule_id: "validate_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_44838"
+      unit_id: "normative_44704"
       source_span:
         start:
-          offset: 45524
-          line: 705
+          offset: 45390
+          line: 693
           column: 1
         end:
-          offset: 45816
-          line: 705
+          offset: 45682
+          line: 693
           column: 293
     - pointer: "/validation_rules/3"
       rule_id: "validate_route"
       identity_kind: "explicit"
-      unit_id: "normative_44838"
+      unit_id: "normative_44704"
       source_span:
         start:
-          offset: 45817
-          line: 706
+          offset: 45683
+          line: 694
           column: 1
         end:
-          offset: 46096
-          line: 706
+          offset: 45962
+          line: 694
           column: 280
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_44838"
+      unit_id: "normative_44704"
       source_span:
         start:
-          offset: 46097
-          line: 707
+          offset: 45963
+          line: 695
           column: 1
         end:
-          offset: 46380
-          line: 707
+          offset: 46246
+          line: 695
           column: 284
     - pointer: "/validation_rules/5"
       rule_id: "validate_foreground_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_44838"
+      unit_id: "normative_44704"
       source_span:
         start:
-          offset: 46381
-          line: 708
+          offset: 46247
+          line: 696
           column: 1
         end:
-          offset: 46629
-          line: 708
+          offset: 46495
+          line: 696
           column: 249
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_44838"
+      unit_id: "normative_44704"
       source_span:
         start:
-          offset: 46630
-          line: 709
+          offset: 46496
+          line: 697
           column: 1
         end:
-          offset: 46893
-          line: 709
+          offset: 46759
+          line: 697
           column: 264
     - pointer: "/validation_rules/7"
       rule_id: "validate_estimate_status"
       identity_kind: "explicit"
-      unit_id: "normative_44838"
+      unit_id: "normative_44704"
       source_span:
         start:
-          offset: 46894
-          line: 710
+          offset: 46760
+          line: 698
           column: 1
         end:
-          offset: 47145
-          line: 710
+          offset: 47011
+          line: 698
           column: 252
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1378,27 +1378,27 @@ normative_context:
           column: 287
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33598"
+      unit_id: "normative_33464"
       source_span:
         start:
-          offset: 33598
-          line: 654
+          offset: 33464
+          line: 642
           column: 1
         end:
-          offset: 33638
-          line: 654
+          offset: 33504
+          line: 642
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44838"
+      unit_id: "normative_44704"
       source_span:
         start:
-          offset: 44838
-          line: 699
+          offset: 44704
+          line: 687
           column: 1
         end:
-          offset: 44860
-          line: 699
+          offset: 44726
+          line: 687
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1407,5 +1407,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c229b4cbb2c8e2e36ff7d7312d1750eef766eadea07b11c1b1556a9b55a3e3d3"
-  generated_content_sha256: "sha256:779f5802817667dab8a1c3350ddf583fbe6eab1b5fbf396b8f763792241c6605"
+    sha256: "sha256:8d43d3d2f062f43d697587aee0a132ee3333831c1ae5cefd5657f4785720951d"
+  generated_content_sha256: "sha256:3506d372238cb2b3c2a0d3912e81f09305440b3d7fff960c4da8919b231ae952"

@@ -156,23 +156,6 @@ Record enclosures, frames, covers, fasteners, seals, thermal parts, labels, and 
 - Collection protocol: `cp_bom_purchased_parts`
 - Sources: `etsi-es-203-199-v1-4-1-2025`; `eu-regulation-2023-1670-consolidated`
 
-##### Waste flows
-
-###### Incoming rejected parts and receiving waste (`incoming_rejects`)
-
-Record rejected parts, damaged inbound items, and receiving or kitting waste by material and documented destination. Supplier returns remain product returns and are not counted as site waste unless ownership and treatment cross the reporting boundary.
-
-- Selected flow: Waste-specific Tiangong flow resolved for each actual reject or waste stream
-- Flow property / unit: Mass / kg
-- Amount rule: Measured rejected or discarded mass by lot and destination
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_material_waste_records`
-- Sources: `etsi-es-203-199-v1-4-1-2025`
-
 ##### Elementary flows
 
 No generic elementary-flow amount is assigned. Add each measured direct release as an individual elementary flow when receiving or kitting creates one.
@@ -199,6 +182,21 @@ This internal intermediate output transfers accepted BOM items to controlled ass
 ##### Waste flows
 
 No additional waste output beyond individually recorded incoming rejects.
+
+###### Incoming rejected parts and receiving waste (`incoming_rejects`)
+
+Record rejected parts, damaged inbound items, and receiving or kitting waste by material and documented destination. Supplier returns remain product returns and are not counted as site waste unless ownership and treatment cross the reporting boundary.
+
+- Selected flow: Waste-specific Tiangong flow resolved for each actual reject or waste stream
+- Flow property / unit: Mass / kg
+- Amount rule: Measured rejected or discarded mass by lot and destination
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_material_waste_records`
+- Sources: `etsi-es-203-199-v1-4-1-2025`
 
 ##### Elementary flows
 
@@ -261,25 +259,6 @@ Source basis — per kg conforming assembled module output.
 - Collection protocol: `cp_material_waste_records`
 - Sources: `etsi-es-203-199-v1-4-1-2025`
 
-##### Waste flows
-
-###### PCBA and module assembly scrap (`module_assembly_scrap`)
-
-Record failed boards, component losses, solder residues, spent chemicals, wastewater, and other wastes as separate waste flows with measured quantities and destinations.
-
-Source basis — per kg conforming assembled module output.
-
-- Selected flow: Waste-specific Tiangong flow resolved for each actual waste stream
-- Flow property / unit: Flow-appropriate property and unit, normally Mass / kg
-- Amount rule: Measured waste output reconciled to work orders, manifests, returns, and recovery records
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_material_waste_records`
-- Sources: `etsi-es-203-199-v1-4-1-2025`
-
 ##### Elementary flows
 
 Add each monitored direct air or water release as an individual selected elementary flow; no category-wide default emission factor is permitted.
@@ -308,6 +287,23 @@ Source basis — per kg conforming assembled module output.
 ##### Waste flows
 
 No additional generic waste output is prescribed beyond the individually reported assembly waste streams.
+
+###### PCBA and module assembly scrap (`module_assembly_scrap`)
+
+Record failed boards, component losses, solder residues, spent chemicals, wastewater, and other wastes as separate waste flows with measured quantities and destinations.
+
+Source basis — per kg conforming assembled module output.
+
+- Selected flow: Waste-specific Tiangong flow resolved for each actual waste stream
+- Flow property / unit: Flow-appropriate property and unit, normally Mass / kg
+- Amount rule: Measured waste output reconciled to work orders, manifests, returns, and recovery records
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_material_waste_records`
+- Sources: `etsi-es-203-199-v1-4-1-2025`
 
 ##### Elementary flows
 
@@ -370,25 +366,6 @@ Source basis — per kg conforming tested telephone output.
 - Collection protocol: `cp_material_waste_records`
 - Sources: `etsi-es-203-199-v1-4-1-2025`
 
-##### Waste flows
-
-###### Final-test rejects, rework losses, and assembly waste (`final_assembly_rejects`)
-
-Record failed devices routed to rework, scrapped devices, removed parts, consumable waste, and other losses separately so that rework is counted once and final scrap has a documented destination.
-
-Source basis — per kg conforming tested telephone output.
-
-- Selected flow: Internal rework product flow or waste-specific Tiangong flow resolved for each actual stream
-- Flow property / unit: Mass / kg and device count where applicable
-- Amount rule: Test, repair, rejection, scrap, and waste-manifest records reconciled to production orders
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_output_yield_rework`
-- Sources: `etsi-es-203-199-v1-4-1-2025`
-
 ##### Elementary flows
 
 Add each monitored direct release as an individual selected elementary flow; no generic device-level emissions are assumed.
@@ -417,6 +394,23 @@ Source basis — per kg conforming tested telephone output.
 ##### Waste flows
 
 No additional generic waste output is prescribed beyond the separately reported reject and waste streams.
+
+###### Final-test rejects, rework losses, and assembly waste (`final_assembly_rejects`)
+
+Record failed devices routed to rework, scrapped devices, removed parts, consumable waste, and other losses separately so that rework is counted once and final scrap has a documented destination.
+
+Source basis — per kg conforming tested telephone output.
+
+- Selected flow: Internal rework product flow or waste-specific Tiangong flow resolved for each actual stream
+- Flow property / unit: Mass / kg and device count where applicable
+- Amount rule: Measure waste transferred for treatment or recovery by destination and reconcile it with batch records. Exclude internal rework, reusable product returns and separately marketed co-products.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_output_yield_rework`
+- Sources: `etsi-es-203-199-v1-4-1-2025`
 
 ##### Elementary flows
 
@@ -475,23 +469,6 @@ Record packaging-line, finished-goods storage, and dispatch-release electricity 
 - Collection protocol: `cp_process_energy_utilities`
 - Sources: `etsi-es-203-199-v1-4-1-2025`
 
-##### Waste flows
-
-###### Packaging losses and warehouse waste (`packaging_waste`)
-
-Record damaged packaging, trim, rejected packed units, pallets, films, cartons, and other packaging-stage waste by actual material and destination.
-
-- Selected flow: Waste-specific Tiangong flow resolved for each actual packaging waste stream
-- Flow property / unit: Mass / kg
-- Amount rule: Measured waste mass from packaging records and waste manifests
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_material_waste_records`
-- Sources: `etsi-es-203-199-v1-4-1-2025`
-
 ##### Elementary flows
 
 Add each monitored direct release as an individual selected elementary flow; no default is assigned.
@@ -519,6 +496,21 @@ Output measurement — Fixed normalization to 1 kg net conforming finished telep
 ##### Waste flows
 
 No additional generic waste output is prescribed beyond separately reported packaging and rejected-product streams.
+
+###### Packaging losses and warehouse waste (`packaging_waste`)
+
+Record damaged packaging, trim, rejected packed units, pallets, films, cartons, and other packaging-stage waste by actual material and destination.
+
+- Selected flow: Waste-specific Tiangong flow resolved for each actual packaging waste stream
+- Flow property / unit: Mass / kg
+- Amount rule: Measured waste mass from packaging records and waste manifests
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_material_waste_records`
+- Sources: `etsi-es-203-199-v1-4-1-2025`
 
 ##### Elementary flows
 

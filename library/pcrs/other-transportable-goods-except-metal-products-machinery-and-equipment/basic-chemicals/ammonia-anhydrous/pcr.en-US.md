@@ -129,23 +129,6 @@ Record electricity, fuels, imported steam, and exported energy separately from n
 - Collection protocol: `cp_energy_records`
 - Sources: `us-epa-ghgrp-ammonia-tsd-2009`; `eu-cbam-2023-1773`
 
-##### Waste flows
-
-###### Spent catalysts, sorbents, and treatment residues (`route_treatment_waste`)
-
-Record route-specific solid and liquid residues when they leave the foreground system for treatment or recovery.
-
-- Selected flow: Declared spent catalyst, sorbent, slag, ash, or treatment residue
-- Flow property / unit: Mass / kg
-- Amount rule: weighed shipment or inventory-change records by waste type and destination
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_records`
-- Sources: `us-epa-ap42-ammonia`
-
 #### Outputs
 
 ##### Product flows
@@ -168,6 +151,21 @@ Source basis — per process output transferred to gas conditioning.
 - Sources: `us-epa-ap42-ammonia`
 
 ##### Waste flows
+
+###### Spent catalysts, sorbents, and treatment residues (`route_treatment_waste`)
+
+Record route-specific solid and liquid residues when they leave the foreground system for treatment or recovery.
+
+- Selected flow: Declared spent catalyst, sorbent, slag, ash, or treatment residue
+- Flow property / unit: Mass / kg
+- Amount rule: weighed shipment or inventory-change records by waste type and destination
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_records`
+- Sources: `us-epa-ap42-ammonia`
 
 ##### Elementary flows
 
@@ -239,25 +237,6 @@ Record the nitrogen source, air-separation route where applicable, and associate
 - Collection protocol: `cp_syngas_transfer`
 - Sources: `us-epa-ap42-ammonia`
 
-##### Waste flows
-
-###### Conditioning residues and process condensate (`conditioning_waste`)
-
-Record spent sorbents, treatment residues, and process condensate by destination, including recovery or wastewater treatment.
-
-- Selected flow: Declared conditioning waste or wastewater
-- Flow property / unit: Mass or volume / kg or m3
-- Amount rule: measured discharge, shipment, or inventory-change record
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_records`
-- Sources: `us-epa-ap42-ammonia`
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -295,6 +274,21 @@ Keep physical CO2 separation distinct from subsequent capture, utilization, tran
 - Sources: `us-epa-ghgrp-ammonia-tsd-2009`; `eu-cbam-2023-1773`
 
 ##### Waste flows
+
+###### Conditioning residues and process condensate (`conditioning_waste`)
+
+Record spent sorbents, treatment residues, and process condensate by destination, including recovery or wastewater treatment.
+
+- Selected flow: Declared conditioning waste or wastewater
+- Flow property / unit: Mass or volume / kg or m3
+- Amount rule: measured discharge, shipment, or inventory-change record
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_records`
+- Sources: `us-epa-ap42-ammonia`
 
 ##### Elementary flows
 
@@ -353,27 +347,6 @@ Source basis — per 1 kg NH3-equivalent synthesis output.
 - Collection protocol: `cp_energy_records`
 - Sources: `iea-ammonia-roadmap-2021`
 
-##### Waste flows
-
-###### Synthesis-loop spent catalyst (`synthesis_catalyst_waste`)
-
-Record catalyst replacement and destination over a representative operating period.
-
-Source basis — per 1 kg NH3-equivalent synthesis output.
-
-- Selected flow: Spent ammonia-synthesis catalyst
-- Flow property / unit: Mass / kg
-- Amount rule: replacement mass normalized over production during the catalyst service interval
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_waste_records`
-- Sources: `us-epa-ap42-ammonia`
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -411,6 +384,23 @@ Source basis — per 1 kg NH3-equivalent synthesis output.
 - Sources: `us-epa-ap42-ammonia`
 
 ##### Waste flows
+
+###### Synthesis-loop spent catalyst (`synthesis_catalyst_waste`)
+
+Record catalyst replacement and destination over a representative operating period.
+
+Source basis — per 1 kg NH3-equivalent synthesis output.
+
+- Selected flow: Spent ammonia-synthesis catalyst
+- Flow property / unit: Mass / kg
+- Amount rule: replacement mass normalized over production during the catalyst service interval
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Technology-specific (`technology_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_waste_records`
+- Sources: `us-epa-ap42-ammonia`
 
 ##### Elementary flows
 
@@ -467,25 +457,6 @@ Record energy used to maintain declared storage pressure and temperature and to 
 - Collection protocol: `cp_energy_records`
 - Sources: `cdc-niosh-ammonia`
 
-##### Waste flows
-
-###### Storage and loading wastewater or treatment waste (`storage_waste`)
-
-Record contaminated water, maintenance waste, and recovered material sent to treatment or recovery.
-
-- Selected flow: Declared storage or loading waste
-- Flow property / unit: Mass or volume / kg or m3
-- Amount rule: measured discharge or shipment by destination
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_records`
-- Sources: `cdc-niosh-ammonia`
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -508,6 +479,21 @@ Output measurement — 1 kg NH3 equivalent calculated from net saleable mass and
 - Sources: `unsd-cpc-v3-2025`; `iso-7103-1982`; `iso-7105-1985`
 
 ##### Waste flows
+
+###### Storage and loading wastewater or treatment waste (`storage_waste`)
+
+Record contaminated water, maintenance waste, and recovered material sent to treatment or recovery.
+
+- Selected flow: Declared storage or loading waste
+- Flow property / unit: Mass or volume / kg or m3
+- Amount rule: measured discharge or shipment by destination
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_records`
+- Sources: `cdc-niosh-ammonia`
 
 ##### Elementary flows
 

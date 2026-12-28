@@ -133,23 +133,6 @@ Record metered electricity and fuels for conveying, aspiration, separation, stor
 - Collection protocol: `cp_process_energy`
 - Sources: `us-epa-ap42-wheat-milling-2003`
 
-##### Waste flows
-
-###### Rejected screenings and cleaning residues (`cleaning_residues`)
-
-Record stones, foreign material, rejected grain, and other cleaning residues by measured destination and classification; saleable animal-feed outputs are product co-products, not waste.
-
-- Selected flow: Cleaning residues by actual treatment route
-- Flow property / unit: Mass / kg
-- Amount rule: Weighed or reconciled residue mass by destination
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_output_mass_balance`
-- Sources: `us-epa-ap42-wheat-milling-2003`
-
 ##### Elementary flows
 
 Record no particulate elementary flow here unless an air-compartment flow and a measured or permitted release basis are available. Captured material sent to treatment is a waste or product flow, not an elementary emission.
@@ -178,6 +161,21 @@ Source basis — per kg clean grain output.
 ##### Waste flows
 
 No additional waste output is required beyond `cleaning_residues`; identify any separately managed waste as its own stable row.
+
+###### Rejected screenings and cleaning residues (`cleaning_residues`)
+
+Record stones, foreign material, rejected grain, and other cleaning residues by measured destination and classification; saleable animal-feed outputs are product co-products, not waste.
+
+- Selected flow: Cleaning residues by actual treatment route
+- Flow property / unit: Mass / kg
+- Amount rule: Weighed or reconciled residue mass by destination
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_output_mass_balance`
+- Sources: `us-epa-ap42-wheat-milling-2003`
 
 ##### Elementary flows
 
@@ -320,23 +318,6 @@ Record electricity and other mill energy for break and reduction rolls, sifters,
   - Evidence kind: External source (`external_source`)
   - Sources: `odunfa-joel-flour-milling-energy-2022`
 
-##### Waste flows
-
-###### Captured milling dust and non-saleable residue (`captured_milling_dust`)
-
-Record captured dust and non-saleable residue by measured mass and treatment. Do not use a feed-grade or otherwise qualified database flow unless it matches the actual material.
-
-- Selected flow: Captured milling dust or residue by actual treatment route
-- Flow property / unit: Mass / kg
-- Amount rule: Weighed collection or reconciled dust-control record
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_dust_and_air_records`
-- Sources: `us-epa-ap42-wheat-milling-2003`
-
 #### Outputs
 
 ##### Product flows
@@ -383,6 +364,21 @@ Record each saleable fraction as a product co-product with its actual name, mois
 ##### Waste flows
 
 Captured dust is recorded under `captured_milling_dust`; add any other non-saleable fraction as a separate row.
+
+###### Captured milling dust and non-saleable residue (`captured_milling_dust`)
+
+Record captured dust and non-saleable residue by measured mass and treatment. Do not use a feed-grade or otherwise qualified database flow unless it matches the actual material.
+
+- Selected flow: Captured milling dust or residue by actual treatment route
+- Flow property / unit: Mass / kg
+- Amount rule: Weighed collection or reconciled dust-control record
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_dust_and_air_records`
+- Sources: `us-epa-ap42-wheat-milling-2003`
 
 ##### Elementary flows
 

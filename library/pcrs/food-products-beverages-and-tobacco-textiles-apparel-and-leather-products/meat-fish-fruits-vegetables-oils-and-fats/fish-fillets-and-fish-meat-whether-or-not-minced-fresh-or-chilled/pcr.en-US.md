@@ -133,23 +133,6 @@ Record purchased or internally supplied ice or chilled water that crosses the re
 - Collection protocol: `cp_utilities_materials`
 - Sources: `codex-cxc-52-2003`
 
-##### Waste flows
-
-###### Rejected fish and receiving residues (`receiving_rejects`)
-
-Record fish rejected at receipt and residues removed before accepted-input weighing, with destination and cause.
-
-- Selected flow: Rejected fish and receiving residues
-- Flow property / unit: Mass / kg
-- Amount rule: measured wet mass by destination
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_output_destination_mass`
-- Sources: `codex-cxc-52-2003`
-
 ##### Elementary flows
 
 None expected as direct elementary flows unless site-specific refrigerant leakage or another direct release is assigned to this process.
@@ -177,7 +160,20 @@ Source basis — per kg accepted fish output.
 
 ##### Waste flows
 
-None beyond the receiving rejects recorded above.
+###### Rejected fish and receiving residues (`receiving_rejects`)
+
+Record fish rejected at receipt and residues removed before accepted-input weighing, with destination and cause.
+
+- Selected flow: Rejected fish and receiving residues
+- Flow property / unit: Mass / kg
+- Amount rule: measured wet mass by destination
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_output_destination_mass`
+- Sources: `codex-cxc-52-2003`
 
 ##### Elementary flows
 
