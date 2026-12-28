@@ -37,6 +37,13 @@ classification_refs:
     title: "Other farmed crustaceans, live, fresh or chilled"
     mapping_type: exact
 review_metadata:
+  inventory_direction_review:
+    source_commit: "fd5a79bcbd1b66c61553e274c0bea075e5c99ba7"
+    range_basis: "Retain combined screening estimates at their original scope only. Measure separate exchanges from the linked protocol. Never sum different units or duplicate the combined estimate."
+    row_mapping:
+      hatchery_mortalities_molts_sludge_and_residue: [nursery_discarded_biomass, nursery_removed_sludge]
+      mortalities_molts_shells_sludge_discharge_and_escapes: [growout_discarded_biomass, growout_wastewater_transfer, growout_removed_sludge]
+      handling_rejects_mortalities_shell_wastewater_and_packaging_waste: [packout_discarded_biomass, packout_wastewater_transfer, packout_discarded_packaging]
   reference_flow_identity:
     status: "unresolved"
     unresolved_support_fields: ["reference_product_flow_uuid"]
@@ -51,6 +58,24 @@ review_metadata:
       delivery_fuel_and_live_or_chilled_delivery_support: [delivery_electricity, delivery_diesel, delivery_ice, delivery_oxygen, delivery_seawater, delivery_freight, delivery_cold, delivery_reuse]
   unresolved:
     inventory_flow_uuids:
+      - row_id: nursery_discarded_biomass
+        reason_code: specific_identity_pending
+        explanation: "Record mortality counts, rejected stock and collected residues such as moults separately. Use measured wet mass by fraction or documented batch-specific count-to-mass factors."
+      - row_id: growout_discarded_biomass
+        reason_code: specific_identity_pending
+        explanation: "Weigh collected mortalities, feed residues and other removed biomass separately. Retain applicable shell, moult, biofouling, mortality count and fate records. Document escapes and uncollected losses separately from transferred waste."
+      - row_id: growout_wastewater_transfer
+        reason_code: specific_identity_pending
+        explanation: "Use metered volume or a documented water balance excluding recirculation, retention and separately managed streams. Track bleed water, spent ice and drainage only where collected. Keep direct releases by substance and receiving compartment separate. A mass link requires measured stream density at handover."
+      - row_id: packout_discarded_biomass
+        reason_code: specific_identity_pending
+        explanation: "Weigh discarded biomass by fraction. Keep rejects, mortalities, trimmings and shell residues separate where applicable. Retain counts and reconcile handling losses without counting marketed by-products."
+      - row_id: packout_wastewater_transfer
+        reason_code: specific_identity_pending
+        explanation: "Use metered volume or a documented water balance excluding recirculation, retention and separately managed streams. Track bleed water, spent ice and drainage only where collected. Keep direct releases by substance and receiving compartment separate. A mass link requires measured stream density at handover."
+      - row_id: packout_discarded_packaging
+        reason_code: specific_identity_pending
+        explanation: "Weigh discarded packaging by material and treatment at the point of discard. Deduct contents, returnable items and packaging already counted at an earlier stage."
       - row_id: "harvest_size_farmed_crustacean_biomass"
         reason_code: "specific_identity_pending"
         explanation: "Verify farmed species, product condition and the specific harvest, packout or delivery gate before assigning a UUID."

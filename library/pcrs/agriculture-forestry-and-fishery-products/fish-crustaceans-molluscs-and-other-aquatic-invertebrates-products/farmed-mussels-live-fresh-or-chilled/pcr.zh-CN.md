@@ -194,24 +194,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_energy_and_fuel_records`
 - 来源：`fao-hatchery-culture-bivalves-2004`, `asc-farm-standard-2025`
 
-##### 废物流
-
-###### 育苗死亡、附着残留和剔除稚贝（`hatchery_mortalities_settlement_residue_and_rejected_spat`）
-
-本行记录场内育苗或中间培育产生的卵、幼体、稚贝、附着基残留、有机残留、壳碎片以及剔除或死亡苗种。
-
-原始记录基准　每个苗种或稚贝批次，并在归一化后折算到每 1,000 kg 市场化参考产品。
-
-- 选定流：Route-specific bivalve mortality or organic aquaculture residue
-- 流属性/单位：Mass or count / kg or item
-- 数量规则：实测或估算死亡数量、残留质量、剔除苗种以及处置或回收路径
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mortality_residue_and_gear_records`
-
 ##### 基本流
 
 稚贝供应不设置默认基本输入。只有在已选择 Tiangong 身份并明确场址范围时，才加入场址特定海水取用、水体排放或土地/海域占用流。
@@ -248,6 +230,30 @@ sync_with: pcr.en-US.md
 ##### 废物流
 
 除已记录的育苗死亡、残留和剔除稚贝外，不设置其他默认废物输出。
+
+###### 育苗死亡、附着残留和剔除稚贝（`hatchery_mortalities_settlement_residue_and_rejected_spat`）
+
+本行记录场内育苗或中间培育产生的卵、幼体、稚贝、附着基残留、有机残留、壳碎片以及剔除或死亡苗种。
+
+原始记录基准　每个苗种或稚贝批次，并在归一化后折算到每 1,000 kg 市场化参考产品。
+
+- 选定流：Route-specific bivalve mortality or organic aquaculture residue
+- 流属性/单位：Mass or count / kg or item
+- 数量规则：实测或估算死亡数量、残留质量、剔除苗种以及处置或回收路径
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_mortality_residue_and_gear_records`
+- 数量范围：育苗死亡和残留量相对验收苗种质量的初筛估计
+  - 范围角色：默认估计 (`default_estimate`)
+  - 下限：0
+  - 上限：1
+  - 单位：kg residue/kg accepted spat or seed
+  - 基准：育苗死亡和残留量相对验收苗种质量的初筛估计
+  - 基准类型：过程输出 (`process_output`)
+  - 证据类型：推理估算 (`reasoned_estimate`)
 
 ##### 基本流
 
@@ -345,42 +351,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_feed_fertilizer_and_chemical_records`
 - 来源：`asc-farm-standard-2025`
 
-##### 废物流
-
-###### 养成死亡、壳残留、生物污损和捕食损伤贻贝（`growout_mortalities_shell_residue_biofouling_and_predator_damaged_mussels`）
-
-本行记录养成期间去除的死亡、脱落贻贝、破壳、捕食损伤个体、生物污损残留、分选损失和有机残留。
-
-原始记录基准　按养成批次，并在归一化后折算到每 1,000 kg 市场化输出。
-
-- 选定流：Bivalve shell and organic aquaculture residue
-- 流属性/单位：Mass or count / kg or item
-- 数量规则：实测死亡数量、死亡质量、壳残留、生物污损残留以及处置、堆肥、回收或回投路径
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mortality_residue_and_gear_records`
-- 来源：`asc-farm-standard-2025`
-
-###### 回收或遗失的养成器具废物（`recovered_or_lost_growout_gear_waste`）
-
-本行记录废弃绳索、网套、网具、浮子、浮标、锚、木桩、夹具、扎带、破损器具和有记录的器具遗失。
-
-原始记录基准　每 1,000 kg 采收规格产品输出。
-
-- 选定流：Plastic, rope, netting, or mixed aquaculture gear waste selected from site records
-- 流属性/单位：Mass or item count / kg or item
-- 数量规则：实测废弃、回收、循环利用、复用、处置或遗失器具材料及其去向
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mortality_residue_and_gear_records`
-- 来源：`asc-farm-standard-2025`
-
 ##### 基本流
 
 ###### 海域占用（`marine_area_occupation`）
@@ -432,6 +402,56 @@ sync_with: pcr.en-US.md
 ##### 废物流
 
 除已记录的养成死亡、残留和器具废物外，不设置其他默认废物输出。
+
+###### 养成死亡、壳残留、生物污损和捕食损伤贻贝（`growout_mortalities_shell_residue_biofouling_and_predator_damaged_mussels`）
+
+本行记录养成期间去除的死亡、脱落贻贝、破壳、捕食损伤个体、生物污损残留、分选损失和有机残留。
+
+原始记录基准　按养成批次，并在归一化后折算到每 1,000 kg 市场化输出。
+
+- 选定流：Bivalve shell and organic aquaculture residue
+- 流属性/单位：Mass or count / kg or item
+- 数量规则：实测死亡数量、死亡质量、壳残留、生物污损残留以及处置、堆肥、回收或回投路径
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_mortality_residue_and_gear_records`
+- 来源：`asc-farm-standard-2025`
+- 数量范围：养成死亡物及残留质量相对收获规格产品质量的初筛估计
+  - 范围角色：默认估计 (`default_estimate`)
+  - 下限：0
+  - 上限：2
+  - 单位：kg mortality or residue/kg marketable product
+  - 基准：养成死亡物及残留质量相对收获规格产品质量的初筛估计
+  - 基准类型：过程输出 (`process_output`)
+  - 证据类型：推理估算 (`reasoned_estimate`)
+
+###### 回收或遗失的养成器具废物（`recovered_or_lost_growout_gear_waste`）
+
+本行记录废弃绳索、网套、网具、浮子、浮标、锚、木桩、夹具、扎带、破损器具和有记录的器具遗失。
+
+原始记录基准　每 1,000 kg 采收规格产品输出。
+
+- 选定流：Plastic, rope, netting, or mixed aquaculture gear waste selected from site records
+- 流属性/单位：Mass or item count / kg or item
+- 数量规则：分材料称量已收回并送处理的废弃器具。另行核对回用、回收利用及遗失量。海上遗失只记录损失，不得计作送处理量。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_mortality_residue_and_gear_records`
+- 来源：`asc-farm-standard-2025`
+- 数量范围：废弃和遗失器具的初筛估计，遗失量单独核对
+  - 范围角色：默认估计 (`default_estimate`)
+  - 下限：0
+  - 上限：500
+  - 单位：kg gear waste/1,000 kg marketable product
+  - 基准：废弃和遗失器具的初筛估计，遗失量单独核对
+  - 基准类型：过程输出 (`process_output`)
+  - 证据类型：推理估算 (`reasoned_estimate`)
 
 ##### 基本流
 
@@ -507,38 +527,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_packaging_and_ice_records`
 - 来源：`codex-cxs-292-2008`
 
-##### 废物流
-
-###### 包装出货中的降级、损伤、死亡或破损贻贝（`offgrade_damaged_dead_or_broken_mussels_packout`）
-
-本行记录清洗、净化、分级或包装期间移除的非市场化贻贝、包装死亡、破壳、分选剔除、异物、沉积物和残留。
-
-- 选定流：Bivalve shell and organic aquaculture residue
-- 流属性/单位：Mass or count / kg or item
-- 数量规则：按去向和原因实测剔除质量或数量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mortality_residue_and_gear_records`
-- 来源：`codex-cxs-292-2008`, `fao-bivalve-depuration-2008`
-
-###### 包装出货废水和污泥（`packout_wastewater_and_sludge`）
-
-本行记录采后操作排出的清洁、清洗、净化、暂养支持、冷藏或活体暂养用水和污泥。
-
-- 选定流：Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`
-- 流属性/单位：Volume or mass / m3 or kg
-- 数量规则：实测或计算排放体积、污泥质量和处理路径
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：由采集记录计算（`calculated_from_collection`）
-- 采集协议：`cp_water_quality_and_discharge_records`
-- 来源：`fao-bivalve-depuration-2008`, `who-fao-growing-area-guidance-2018`
-
 ##### 基本流
 
 包装出货不设置默认基本输出。只有在实测或选定建模规则要求时，才加入直接制冷剂损失、燃烧排放、消毒剂排放或水体排放。
@@ -593,6 +581,62 @@ sync_with: pcr.en-US.md
 
 除包装出货剔除、废水和污泥外，不设置其他废物输出。
 
+###### 包装出货中的降级、损伤、死亡或破损贻贝（`offgrade_damaged_dead_or_broken_mussels_packout`）
+
+本行记录清洗、净化、分级或包装期间移除的非市场化贻贝、包装死亡、破壳、分选剔除、异物、沉积物和残留。
+
+- 选定流：Bivalve shell and organic aquaculture residue
+- 流属性/单位：Mass or count / kg or item
+- 数量规则：按去向和原因实测剔除质量或数量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_mortality_residue_and_gear_records`
+- 来源：`codex-cxs-292-2008`, `fao-bivalve-depuration-2008`
+- 数量范围：包装剔除物和残留物占收获投入质量的比例
+  - 范围角色：QA 校验 (`qa_guardrail`)
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg harvested product input
+  - 基准：包装剔除物和残留物占收获投入质量的比例
+  - 基准类型：过程输出 (`process_output`)
+  - 证据类型：方法公式 (`method_formula`)
+  - 来源：`mass-balance-identity`
+
+###### 转交处理的废水（`packout_wastewater_transfer`）
+
+逐批按物料记录数量、原因及去向。仅计离开本工序的废物，排除内部回用及单独销售的产品。
+
+清洗、净化、暂养和冷却废水或污泥的初筛估计（默认估计 (`default_estimate`)）仅用于整组核对，范围为 0 至 5000 m3 wastewater or kg sludge/1,000 kg reference product。适用基准为清洗、净化、暂养和冷却废水或污泥的初筛估计（参考流 (`reference_flow`)），依据为推理估算 (`reasoned_estimate`)。不同量纲分开核对，不得将整组范围重复套用于单项。
+
+- 选定流：转交处理的废水
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：按计量体积或有凭证的水平衡计量，扣除回流、留存和已分流部分。放血水、融冰水及沥水仅在收集时计入。直接排放按物质和受纳区室另列。衔接质量流须有交接时的实测密度。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_water_quality_and_discharge_records`
+- 来源：`fao-bivalve-depuration-2008`, `who-fao-growing-area-guidance-2018`
+
+###### 分离的处理污泥（`packout_removed_sludge`）
+
+仅用于本工序中有独立记录的交换。
+
+- 选定流：污泥 `725c8f6e-7975-4155-a250-1f95ef70c508`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：仅称量实际分离并交接的半固态水处理污泥，注明含固率，扣除已计入废水或生物质的残余。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_water_quality_and_discharge_records`
+- 来源：`fao-bivalve-depuration-2008`, `who-fao-growing-area-guidance-2018`
+
 ##### 基本流
 
 参考包装出货过程不设置默认基本输出。
@@ -633,24 +677,6 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_delivery_and_route_records`
 
-##### 废物流
-
-###### 交付剔除或死亡（`delivery_rejects_or_mortalities`）
-
-本行记录受控交付期间的产品死亡、包装损坏、容器泄漏或被拒收产品。
-
-原始记录基准　每 1,000 kg 送达参考产品。
-
-- 选定流：Bivalve shell and organic aquaculture residue
-- 流属性/单位：Mass or count / kg or item
-- 数量规则：按原因和去向实测交付剔除质量或数量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：路径特定（`route_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_delivery_and_route_records`
-
 ##### 基本流
 
 仅当前景交付过程未使用已包含燃烧排放的燃料数据集时，才加入直接交付燃烧排放。
@@ -676,6 +702,31 @@ sync_with: pcr.en-US.md
 ##### 废物流
 
 除交付剔除或死亡外，不设置其他废物输出。
+
+###### 交付剔除或死亡（`delivery_rejects_or_mortalities`）
+
+本行记录受控交付期间的产品死亡、包装损坏、容器泄漏或被拒收产品。
+
+原始记录基准　每 1,000 kg 送达参考产品。
+
+- 选定流：Bivalve shell and organic aquaculture residue
+- 流属性/单位：Mass or count / kg or item
+- 数量规则：按原因和去向实测交付剔除质量或数量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：路径特定（`route_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_delivery_and_route_records`
+- 数量范围：交付拒收或死亡产品占装载产品质量的比例
+  - 范围角色：QA 校验 (`qa_guardrail`)
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg loaded product
+  - 基准：交付拒收或死亡产品占装载产品质量的比例
+  - 基准类型：参考流 (`reference_flow`)
+  - 证据类型：方法公式 (`method_formula`)
+  - 来源：`mass-balance-identity`
 
 ##### 基本流
 

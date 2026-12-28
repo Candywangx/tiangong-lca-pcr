@@ -37,6 +37,15 @@ classification_refs:
     title: "Farmed tunas, skipjack or stripe-bellied bonito, live, fresh or chilled"
     mapping_type: exact
 review_metadata:
+  inventory_direction_review:
+    source_commit: "fd5a79bcbd1b66c61553e274c0bea075e5c99ba7"
+    range_basis: "Retain combined screening estimates at their original scope only. Measure separate exchanges from the linked protocol. Never sum different units or duplicate the combined estimate."
+    row_mapping:
+      transfer_water_oxygen_fuel_and_handling_inputs: [transfer_water, transfer_oxygen, transfer_diesel, transfer_service, transfer_anesthetic]
+      transfer_mortalities_and_rejected_stock: [transfer_discarded_biomass]
+      feed_fresh_bait_and_feed_additives: [growout_feed, growout_bait, growout_supplement]
+      mortalities_uneaten_feed_residues_and_escaped_fish: [growout_discarded_biomass, growout_removed_sludge]
+      handling_rejects_bleed_water_packaging_waste_and_residues: [packout_discarded_biomass, packout_discarded_packaging]
   split_inventory_review:
     source_commit: "13428264582c5a496bf04d919004929fac013c53"
     range_basis: "Original mixed estimates apply to combined activities only. Collect each separate input from the linked protocol. No individual quantity is inferred from a combined range."
@@ -46,6 +55,33 @@ review_metadata:
       delivery_fuel_electricity_refrigerant_and_packaging_support: [delivery_electricity, delivery_diesel, delivery_ice, delivery_oxygen, delivery_freight, delivery_cold, delivery_reuse]
   unresolved:
     inventory_flow_uuids:
+      - row_id: transfer_service
+        reason_code: specific_identity_pending
+        explanation: "Count documented towing or vessel trips allocated to the stock. Retain distance, load and provider coverage."
+      - row_id: transfer_anesthetic
+        reason_code: specific_identity_pending
+        explanation: "Weigh the supplied formulation by active ingredient and concentration. Record other handling materials and equipment service separately when used."
+      - row_id: transfer_discarded_biomass
+        reason_code: specific_identity_pending
+        explanation: "Weigh mortalities and discarded stock separately for each transfer. Retain counts, condition, handling residues and destination records."
+      - row_id: growout_feed
+        reason_code: specific_identity_pending
+        explanation: "Weigh each purchased ration by formulation, moisture and stock batch. Exclude starter feed. Separate medicated feed and do not repeat ingredients in complete feed."
+      - row_id: growout_bait
+        reason_code: specific_identity_pending
+        explanation: "Weigh fresh bait by species and supply state. Keep frozen and live bait separate. The hatchery bait record alone does not establish a grow-out match."
+      - row_id: growout_supplement
+        reason_code: specific_identity_pending
+        explanation: "Weigh net supplements or additives by formulation and batch. Exclude components included by the feed supplier."
+      - row_id: growout_discarded_biomass
+        reason_code: specific_identity_pending
+        explanation: "Weigh collected mortalities, feed residues and other removed biomass separately. Retain applicable shell, moult, biofouling, mortality count and fate records. Document escapes and uncollected losses separately from transferred waste."
+      - row_id: packout_discarded_biomass
+        reason_code: specific_identity_pending
+        explanation: "Weigh discarded biomass by fraction. Keep rejects, mortalities, trimmings and shell residues separate where applicable. Retain counts and reconcile handling losses without counting marketed by-products."
+      - row_id: packout_discarded_packaging
+        reason_code: specific_identity_pending
+        explanation: "Weigh discarded packaging by material and treatment at the point of discard. Deduct contents, returnable items and packaging already counted at an earlier stage."
       - row_id: "growout_diving"
         reason_code: "specific_identity_pending"
         explanation: "Require a service in diver-hours. The hand-collection labour flow has a mass reference property and cannot be used for hourly records."

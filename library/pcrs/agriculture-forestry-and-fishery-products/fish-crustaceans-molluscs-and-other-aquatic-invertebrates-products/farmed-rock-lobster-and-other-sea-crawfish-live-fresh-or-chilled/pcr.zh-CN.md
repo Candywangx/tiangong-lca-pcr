@@ -143,15 +143,17 @@ sync_with: pcr.en-US.md
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-###### 孵化和育苗饲料（`hatchery_nursery_feed`）
+###### 配合开口饲料（`nursery_fry_feed`）
 
-本行覆盖活饵、丰年虫、鱼类、贻贝、配合开口料、亲体饲料以及类似孵化或育苗饲料。
+保留批次、物种、生命阶段及领用记录。扣除退回量，每项饲料只计一次。
+
+暂定孵化饲料筛查估算（Default estimate (`default_estimate`)）仅用于整组核对，范围为 0 至 5000 kg or feed-unit/1,000 kg marketable product。适用基准为孵化和育苗饲料投入相对于可销售输出的宽泛首轮估算（Process output (`process_output`)），依据为Reasoned estimate (`reasoned_estimate`)。不同量纲分开核对，不得将整组范围重复套用于单项。
 
 原始记录基准　per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization。
 
-- Selected flow: Fry feed `3b09065d-9675-4dad-8d0e-1035b5cca324`; Fresh bait `40685ba7-0e7f-41bc-92b0-cec9e6696f19`; other hatchery or nursery feed selected from site records
-- Flow property / unit: Mass, volume, or count / kg, g, L, cyst count, or item
-- Amount rule: 按批次、生命阶段和基准计量饲料或活饵用量
+- Selected flow: 鱼苗饲料 `3b09065d-9675-4dad-8d0e-1035b5cca324`
+- Flow property / unit: 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: 仅在物种和生长阶段适配时称量鱼苗饲料。亲体饲料与其他配方分列。
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: 每 1 kg 参考流
@@ -159,14 +161,40 @@ sync_with: pcr.en-US.md
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_records`
 - Sources: `qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
-- Range: 暂定孵化饲料筛查估算
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 5000
-  - Unit: kg or feed-unit/1,000 kg marketable product
-  - Basis: 孵化和育苗饲料投入相对于可销售输出的宽泛首轮估算
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
+###### 育苗鲜饵（`nursery_bait`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization。
+
+- Selected flow: 新鲜饵料 `40685ba7-0e7f-41bc-92b0-cec9e6696f19`
+- Flow property / unit: 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: 按物种和含水基准称量育苗鲜饵，排除冷冻饵料和活饵。
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_feed_records`
+- Sources: `qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
+
+###### 育苗活饵（`nursery_live_feed`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization。
+
+- Selected flow: 育苗活饵
+- Flow property / unit: 质量、体积或数量 / kg、L 或个
+- Amount rule: 按物种和交付状态记录丰年虫等活饵。未取得同批实测换算依据时，卵囊数量、体积与质量分开记录。
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_feed_records`
+- Sources: `qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
 
 ###### 孵化育苗 · 交流用电（`nursery_electricity`）
 
@@ -228,32 +256,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_water_energy_and_fuel_records`
 - 来源：`qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
 
-##### Waste flows
-
-###### 孵化死亡、蜕壳、污泥和拒收存量（`hatchery_mortalities_molts_sludge_and_rejected_stock`）
-
-此行记录在声明的过程和系统边界内选定的交换。
-
-原始记录基准　per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization。
-
-- Selected flow: Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`; mortality, molt, shell, and other organic aquaculture residue selected from site records
-- Flow property / unit: Mass or count / kg or item
-- Amount rule: 实测死亡只数、残渣质量、污泥、拒收存量以及处置或回收路线
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: 每 1 kg 参考流
-- Basis kind: 参考流（`reference_flow`）
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mortality_molt_residue_and_sludge_records`
-- Range: 暂定孵化残渣筛查估算
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 2
-  - Unit: kg residue/kg accepted juveniles or postlarvae
-  - Basis: 残渣或死亡质量相对于验收稚体或后期幼体的宽泛首轮估算
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
 ##### Elementary flows
 
 孵化和育苗默认不指定元素投入。只有当选定 Tiangong 身份和场址范围后，才加入场址特定海水取用、水体排放、制冷剂直接损失或海域占用流。
@@ -287,21 +289,59 @@ sync_with: pcr.en-US.md
   - Evidence kind: Method formula (`method_formula`)
   - Sources: `qld-spiny-lobster-aquaculture-2009`
 
+##### Waste flows
+
+###### 育苗废弃生物质（`nursery_discarded_biomass`）
+
+逐批按物料记录数量、原因及去向。仅计离开本工序的废物，排除内部回用及单独销售的产品。
+
+暂定孵化残渣筛查估算（Default estimate (`default_estimate`)）仅用于整组核对，范围为 0 至 2 kg residue/kg accepted juveniles or postlarvae。适用基准为残渣或死亡质量相对于验收稚体或后期幼体的宽泛首轮估算（Process output (`process_output`)），依据为Reasoned estimate (`reasoned_estimate`)。不同量纲分开核对，不得将整组范围重复套用于单项。
+
+原始记录基准　per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization。
+
+- Selected flow: 育苗废弃生物质
+- Flow property / unit: 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: 分别记录死亡数量、剔除苗种及收集的蜕壳等残留物。按组分采用实测湿质量或有凭证的批次数量折算系数。
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_mortality_molt_residue_and_sludge_records`
+
+###### 分离的处理污泥（`nursery_removed_sludge`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization。
+
+- Selected flow: 污泥 `725c8f6e-7975-4155-a250-1f95ef70c508`
+- Flow property / unit: 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: 仅称量实际分离并交接的半固态水处理污泥，注明含固率，扣除已计入废水或生物质的残余。
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_mortality_molt_residue_and_sludge_records`
+
 ### Process: 养成和养殖管理 (`growout_and_husbandry`)
 
 #### Inputs
 
 ##### Product flows
 
-###### 养成饲料、饵料、天然饵料支持和补充物（`growout_feed_bait_natural_feed_and_supplements`）
+###### 养成配合饲料（`growout_feed`）
 
-此行记录在声明的过程和系统边界内选定的交换。
+保留批次、物种、生命阶段及领用记录。扣除退回量，每项饲料只计一次。记录自然摄食、存栏、养殖单元和期间，零投喂须有证据。饲料损失另记。
+
+暂定养成饲料筛查估算（Default estimate (`default_estimate`)）仅用于整组核对，范围为 0 至 10000 kg feed/1,000 kg marketable product。适用基准为添加饲料投入的宽泛首轮估算；只有保留天然饵料系统证据时才可为零（Process output (`process_output`)），依据为Reasoned estimate (`reasoned_estimate`)。不同量纲分开核对，不得将整组范围重复套用于单项。
 
 原始记录基准　per grow-out batch and per 1,000 kg marketable reference product after normalization。
 
-- Selected flow: Fry feed `3b09065d-9675-4dad-8d0e-1035b5cca324`; Fresh bait `40685ba7-0e7f-41bc-92b0-cec9e6696f19`; other grow-out feed selected from site records
-- Flow property / unit: Mass or service basis / kg, g, item, cage-day, pond-day, or tank-day
-- Amount rule: 按批次计量饲料或饵料用量；若声明零添加饲料，必须记录笼、池、池槽、投放和暴露条件
+- Selected flow: 养成配合饲料
+- Flow property / unit: 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: 按配方、水分及养殖批次称量各外购日粮，扣除开口料。药饵分列，全价料已含组分不得重复计入。
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: 每 1 kg 参考流
@@ -309,14 +349,40 @@ sync_with: pcr.en-US.md
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_records`
 - Sources: `fao-panulirus-homarus-factsheet`, `qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
-- Range: 暂定养成饲料筛查估算
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 10000
-  - Unit: kg feed/1,000 kg marketable product
-  - Basis: 添加饲料投入的宽泛首轮估算；只有保留天然饵料系统证据时才可为零
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
+###### 养成鲜饵（`growout_bait`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　per grow-out batch and per 1,000 kg marketable reference product after normalization。
+
+- Selected flow: 养成鲜饵
+- Flow property / unit: 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: 按物种和供应状态称量鲜饵，冷冻饵和活饵分列。仅凭育苗饵料记录无法确认养成阶段适配。
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_feed_records`
+- Sources: `fao-panulirus-homarus-factsheet`, `qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
+
+###### 单独供应的饲料补充剂（`growout_supplement`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　per grow-out batch and per 1,000 kg marketable reference product after normalization。
+
+- Selected flow: 单独供应的饲料补充剂
+- Flow property / unit: 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: 按制剂及批次称量补充剂或添加剂净投入，扣除饲料供应商已含组分。
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_feed_records`
+- Sources: `fao-panulirus-homarus-factsheet`, `qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
 
 ###### 养成 · 交流用电（`growout_electricity`）
 
@@ -418,33 +484,6 @@ sync_with: pcr.en-US.md
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Waste flows
-
-###### 养成死亡、蜕壳、壳、污泥和残渣（`growout_mortalities_molts_shells_sludge_and_residues`）
-
-此行记录在声明的过程和系统边界内选定的交换。
-
-原始记录基准　per grow-out batch and per 1,000 kg marketable reference product after normalization。
-
-- Selected flow: Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`; mortality, molt, shell, and organic aquaculture residue selected from site records
-- Flow property / unit: Mass or count / kg or item
-- Amount rule: 实测死亡只数、残渣质量、移除的生物污损、污泥、剔除物以及处置或回收路线
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: 每 1 kg 参考流
-- Basis kind: 参考流（`reference_flow`）
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mortality_molt_residue_and_sludge_records`
-- Sources: `asc-farm-standard-2025`
-- Range: 暂定养成残渣筛查估算
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 5
-  - Unit: kg residue/kg marketable product
-  - Basis: 死亡、蜕壳、污泥和残渣质量相对于可销售输出的宽泛首轮估算
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
 #### Outputs
 
 ##### Product flows
@@ -473,6 +512,44 @@ sync_with: pcr.en-US.md
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Method formula (`method_formula`)
   - Sources: `qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
+
+##### Waste flows
+
+###### 养成清除残余物（`growout_discarded_biomass`）
+
+逐批按物料记录数量、原因及去向。仅计离开本工序的废物，排除内部回用及单独销售的产品。
+
+暂定养成残渣筛查估算（Default estimate (`default_estimate`)）仅用于整组核对，范围为 0 至 5 kg residue/kg marketable product。适用基准为死亡、蜕壳、污泥和残渣质量相对于可销售输出的宽泛首轮估算（Process output (`process_output`)），依据为Reasoned estimate (`reasoned_estimate`)。不同量纲分开核对，不得将整组范围重复套用于单项。
+
+原始记录基准　per grow-out batch and per 1,000 kg marketable reference product after normalization。
+
+- Selected flow: 养成清除残余物
+- Flow property / unit: 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: 分别称量收集的死亡物、残饵及其他清除的生物质。按适用情况保留贝壳、蜕壳、生物附着物、死亡数量及去向记录。逃逸及未收集损失与外送废物分开记录。
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_mortality_molt_residue_and_sludge_records`
+- Sources: `asc-farm-standard-2025`
+
+###### 分离的处理污泥（`growout_removed_sludge`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　per grow-out batch and per 1,000 kg marketable reference product after normalization。
+
+- Selected flow: 污泥 `725c8f6e-7975-4155-a250-1f95ef70c508`
+- Flow property / unit: 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: 仅称量实际分离并交接的半固态水处理污泥，注明含固率，扣除已计入废水或生物质的残余。
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_mortality_molt_residue_and_sludge_records`
+- Sources: `asc-farm-standard-2025`
 
 ##### Elementary flows
 
@@ -507,15 +584,17 @@ sync_with: pcr.en-US.md
 
 ##### Product flows
 
-###### 活养水、冰、氧气和包装（`holding_water_ice_oxygen_and_packaging`）
+###### 供应的处理工艺用水（`packout_water`）
 
-此行记录在声明的过程和系统边界内选定的交换。
+按本次作业核对实测或分配的领用量。服务方已包含的物资不得重复计入直接采购。
+
+暂定包装材料筛查估算（Default estimate (`default_estimate`)）仅用于整组核对，范围为 0 至 1000 kg material or water/1,000 kg marketable product。适用基准为活养水、冰、氧气和包装投入的宽泛首轮估算（Reference flow (`reference_flow`)），依据为Reasoned estimate (`reasoned_estimate`)。不同量纲分开核对，不得将整组范围重复套用于单项。
 
 原始记录基准　per 1,000 kg marketable reference product。
 
-- Selected flow: Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`; Packaging materials, unspecified `7336a8ee-9e4d-49a6-9fe5-ce285f613245`; ice, oxygen, bands, and live-pack materials selected from site records
-- Flow property / unit: Mass, volume, gas volume, or item count / kg, m3, L, m3 gas, or item
-- Amount rule: 实测材料、水、冰、氧气和包装用量，并保留重复使用率、皮重和产品基准
+- Selected flow: 工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
+- Flow property / unit: 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: 计量新增处理工艺水，按记录温度下的密度折算质量。扣除循环水，海水与直接取水分列。
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: 每 1 kg 参考流
@@ -523,14 +602,57 @@ sync_with: pcr.en-US.md
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_live_holding_and_chilling_records`
 - Sources: `codex-cxc-52-2003`, `asc-farm-standard-2025`
-- Range: 暂定包装材料筛查估算
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 1000
-  - Unit: kg material or water/1,000 kg marketable product
-  - Basis: 活养水、冰、氧气和包装投入的宽泛首轮估算
-  - Basis kind: Reference flow (`reference_flow`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
+###### 外购气态氧（`packout_oxygen`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　per 1,000 kg marketable reference product。
+
+- Selected flow: 氧气 `f804eb52-65c3-4db0-9d2d-e463b29e6e4b`
+- Flow property / unit: 体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- Amount rule: 按记录的温压计量气体体积。由 kg 换算须使用同温压下有凭证的密度。扣除曝气电耗和服务已含氧气。
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_packaging_live_holding_and_chilling_records`
+- Sources: `codex-cxc-52-2003`, `asc-farm-standard-2025`
+
+###### 外购冷却冰（`packout_ice`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　per 1,000 kg marketable reference product。
+
+- Selected flow: 冰 `24f9f87d-3f3e-49cb-9413-c7471f5d290b`
+- Flow property / unit: 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: 称量本工序新增常规工业制冷水冰，扣除来料带冰和冷却或运输服务已含冰。
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_packaging_live_holding_and_chilling_records`
+- Sources: `codex-cxc-52-2003`, `asc-farm-standard-2025`
+
+###### 耗用包装材料（`packout_packaging`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　per 1,000 kg marketable reference product。
+
+- Selected flow: 包装材料，未指定 `7336a8ee-9e4d-49a6-9fe5-ce285f613245`
+- Flow property / unit: 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: 按材料记录净领用质量。仅在无法辨明初级或次级包装材质时使用未指定流。已知的绑带、箱、衬袋分列。周转箱按有凭证的周转次数和皮重另计。
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_packaging_live_holding_and_chilling_records`
+- Sources: `codex-cxc-52-2003`, `asc-farm-standard-2025`
 
 ###### 出货处理 · 交流用电（`packout_electricity`）
 
@@ -561,32 +683,6 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_energy_and_fuel_records`
 - 来源：`asc-farm-standard-2025`
-
-##### Waste flows
-
-###### 包装剔除、死亡、废水和使用后包装（`packout_rejects_mortalities_wastewater_and_used_packaging`）
-
-此行记录在声明的过程和系统边界内选定的交换。
-
-原始记录基准　per 1,000 kg marketable reference product。
-
-- Selected flow: Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`; packaging materials, wastewater, rejects, and organic residue selected from site records
-- Flow property / unit: Mass, volume, or count / kg, m3, or item
-- Amount rule: 实测剔除质量或只数、废水量、使用后包装质量以及处置或回收路线
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: 每 1 kg 参考流
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mortality_molt_residue_and_sludge_records`
-- Range: 暂定包装废物筛查估算
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 2
-  - Unit: kg waste/kg marketable product
-  - Basis: 剔除物、废水固体和使用后包装质量的宽泛首轮估算
-  - Basis kind: Reference flow (`reference_flow`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ##### Elementary flows
 
@@ -621,6 +717,58 @@ sync_with: pcr.en-US.md
   - Evidence kind: Method formula (`method_formula`)
   - Sources: `asc-farm-standard-2025`
 
+##### Waste flows
+
+###### 处理工序废弃剔除物（`packout_discarded_biomass`）
+
+逐批按物料记录数量、原因及去向。仅计离开本工序的废物，排除内部回用及单独销售的产品。
+
+暂定包装废物筛查估算（Default estimate (`default_estimate`)）仅用于整组核对，范围为 0 至 2 kg waste/kg marketable product。适用基准为剔除物、废水固体和使用后包装质量的宽泛首轮估算（Reference flow (`reference_flow`)），依据为Reasoned estimate (`reasoned_estimate`)。不同量纲分开核对，不得将整组范围重复套用于单项。
+
+原始记录基准　per 1,000 kg marketable reference product。
+
+- Selected flow: 处理工序废弃剔除物
+- Flow property / unit: 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: 按组分称量废弃生物质。按适用情况分列剔除物、死亡物、修整残余和壳料，保留数量，核对操作损失，扣除已销售副产品。
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_mortality_molt_residue_and_sludge_records`
+
+###### 转交处理的废水（`packout_wastewater_transfer`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　per 1,000 kg marketable reference product。
+
+- Selected flow: 转交处理的废水
+- Flow property / unit: 体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- Amount rule: 按计量体积或有凭证的水平衡计量，扣除回流、留存和已分流部分。放血水、融冰水及沥水仅在收集时计入。直接排放按物质和受纳区室另列。衔接质量流须有交接时的实测密度。
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_mortality_molt_residue_and_sludge_records`
+
+###### 废弃包装材料（`packout_discarded_packaging`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　per 1,000 kg marketable reference product。
+
+- Selected flow: 废弃包装材料
+- Flow property / unit: 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: 在废弃点按材料和处理去向称量废包装，扣除内容物、周转物及前一阶段已计入的包装。
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_mortality_molt_residue_and_sludge_records`
+
 ### Process: 交付至声明门点（`delivery_to_declared_gate`）
 
 #### Inputs
@@ -648,32 +796,6 @@ sync_with: pcr.en-US.md
   - Upper: 5000
   - Unit: tonne-km/1,000 kg delivered product
   - Basis: 交付运输服务的宽泛首轮估算
-  - Basis kind: Transport service (`transport_service`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
-##### Waste flows
-
-###### 交付死亡、拒收产品和运输残渣（`delivery_mortalities_rejected_product_and_transport_residue`）
-
-此行记录在声明的过程和系统边界内选定的交换。
-
-原始记录基准　per delivered 1,000 kg reference product。
-
-- Selected flow: Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`; mortality, rejected product, and transport residue selected from site records
-- Flow property / unit: Mass, volume, or count / kg, m3, or item
-- Amount rule: 实测交付损失、死亡只数、拒收质量、残渣数量和处置或回收路线
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Route-specific (`route_specific`)
-- Normalization basis: 每 1 kg 参考流
-- Basis kind: Transport service (`transport_service`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_delivery_and_route_records`
-- Range: 暂定交付损失筛查估算
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 0.5
-  - Unit: kg loss/kg delivered product
-  - Basis: 路线损失相对于交付产品的宽泛首轮估算
   - Basis kind: Transport service (`transport_service`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
@@ -707,6 +829,32 @@ sync_with: pcr.en-US.md
   - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Method formula (`method_formula`)
   - Sources: `asc-farm-standard-2025`
+
+##### Waste flows
+
+###### 交付废弃拒收品（`delivery_discarded_biomass`）
+
+逐批按物料记录数量、原因及去向。仅计离开本工序的废物，排除内部回用及单独销售的产品。
+
+原始记录基准　per delivered 1,000 kg reference product。
+
+- Selected flow: 交付废弃拒收品
+- Flow property / unit: 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: 按批次和去向计量交付废弃损失。保留死亡数量、拒收原因及运输残留记录。扣除退回再售的产品。
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Route-specific (`route_specific`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: Transport service (`transport_service`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_delivery_and_route_records`
+- Range: 暂定交付损失筛查估算
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0
+  - Upper: 0.5
+  - Unit: kg loss/kg delivered product
+  - Basis: 路线损失相对于交付产品的宽泛首轮估算
+  - Basis kind: Transport service (`transport_service`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ## 7. 分配和共产品处理
 

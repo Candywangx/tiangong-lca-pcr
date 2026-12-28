@@ -217,16 +217,16 @@ process_inventory:
                 basis_kind: "process_output"
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
-        - row_id: hatchery_nursery_or_stocking_feed
-          role: "Hatchery, nursery, or stocking feed"
-          name: "Fry feed ; Fresh bait ; other hatchery, nursery, or stocking feed selected from site records"
+        - row_id: nursery_fry_feed
+          role: "Formulated starter feed"
+          name: "Fry feed"
           flow_type: "product"
           flow_ref:
             uuid: "3b09065d-9675-4dad-8d0e-1035b5cca324"
-          property_unit: "Mass, volume, or count / kg, g, L, cyst count, or item"
-          description: "This row covers live feed, Artemia, mollusc meat, trash fish, formulated starter diets, broodstock diets, and comparable hatchery or nursery feeds. Source basis — per hatchery, nursery, or stocking batch and per 1,000 kg marketable reference product after normalization."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Keep lot, species, life stage and issue records. Deduct returns and count each feed once. Provisional hatchery and nursery feed screening estimate (Default estimate (default_estimate)) applies to the group only. Check 0 to 5000 kg or feed-unit/1,000 kg marketable product on the following basis — broad first-pass hatchery, nursery, and stocking feed input relative to marketable output (Process output (process_output)). Evidence comes from Reasoned estimate (reasoned_estimate). Keep unlike units separate and do not assign the group range to each exchange. Source basis — per hatchery, nursery, or stocking batch and per 1,000 kg marketable reference product after normalization."
           amount:
-            expression: "measured feed or live-feed quantity by batch, life stage, and basis"
+            expression: "Weigh fry feed only for a verified species and life-stage match. Record broodstock and other formulations separately."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -238,15 +238,49 @@ process_inventory:
               source_ids:
                 - fao-mud-crab-aquaculture-2011
                 - asc-feed-standard-2025
-            ranges:
-              - role: default_estimate
-                lower: "0"
-                upper: "5000"
-                unit: "kg or feed-unit/1,000 kg marketable product"
-                basis: "broad first-pass hatchery, nursery, and stocking feed input relative to marketable output"
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+            ranges: []
+        - row_id: nursery_bait
+          role: "Fresh hatchery bait"
+          name: "Fresh bait"
+          flow_type: "product"
+          flow_ref:
+            uuid: "40685ba7-0e7f-41bc-92b0-cec9e6696f19"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per hatchery, nursery, or stocking batch and per 1,000 kg marketable reference product after normalization."
+          amount:
+            expression: "Weigh fresh hatchery bait by species and moisture basis. Exclude frozen and live feed."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_feed_records
+              source_ids:
+                - fao-mud-crab-aquaculture-2011
+                - asc-feed-standard-2025
+            ranges: []
+        - row_id: nursery_live_feed
+          role: "Live hatchery feed"
+          name: "Live hatchery feed"
+          flow_type: "product"
+          property_unit: "Mass, volume or count / kg, L or item"
+          description: "Use only for a separately documented exchange in this process. Source basis — per hatchery, nursery, or stocking batch and per 1,000 kg marketable reference product after normalization."
+          amount:
+            expression: "Record live feed such as Artemia by species and delivery state. Keep cyst counts, volumes and masses distinct unless matched batch measurements establish a conversion."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_feed_records
+              source_ids:
+                - fao-mud-crab-aquaculture-2011
+                - asc-feed-standard-2025
+            ranges: []
         - row_id: hatchery_nursery_water
           role: "Hatchery and nursery water"
           name: "Process water"
@@ -307,34 +341,7 @@ process_inventory:
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
       waste:
-        - row_id: hatchery_mortalities_molts_sludge_and_culture_residue
-          role: "Hatchery mortalities, molts, sludge, and culture residue"
-          name: "Sludge ; crab mortality, shell, molt, and other organic aquaculture residue remain site-specific waste-flow selections"
-          flow_type: "waste"
-          flow_ref:
-            uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
-          property_unit: "Mass or count / kg or item"
-          description: "This row records broodstock mortalities, larvae, megalopae, seed rejects, molts, shells, feed residue, sludge, biofilter solids, and rejected stock from on-site hatchery or nursery operations. Source basis — per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization."
-          amount:
-            expression: "measured mortality count, residue mass, sludge, rejected stock, and disposal or recovery route"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_mortality_molt_residue_and_sludge_records
-              source_ids: []
-            ranges:
-              - role: default_estimate
-                lower: "0"
-                upper: "2"
-                unit: "kg residue/kg accepted seed or juveniles"
-                basis: "broad first-pass residue or mortality mass relative to accepted seed or juveniles"
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+        []
       elementary:
         []
     outputs:
@@ -369,7 +376,44 @@ process_inventory:
                 source_ids:
                   - mass-balance-identity
       waste:
-        []
+        - row_id: nursery_discarded_biomass
+          role: "Discarded hatchery biomass"
+          name: "Discarded hatchery biomass"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products. Provisional hatchery residue screening estimate (Default estimate (default_estimate)) applies to the group only. Check 0 to 2 kg residue/kg accepted seed or juveniles on the following basis — broad first-pass residue or mortality mass relative to accepted seed or juveniles (Process output (process_output)). Evidence comes from Reasoned estimate (reasoned_estimate). Keep unlike units separate and do not assign the group range to each exchange. Source basis — per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization."
+          amount:
+            expression: "Record mortality counts, rejected stock and collected residues such as moults separately. Use measured wet mass by fraction or documented batch-specific count-to-mass factors."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_molt_residue_and_sludge_records
+              source_ids: []
+            ranges: []
+        - row_id: nursery_removed_sludge
+          role: "Separated treatment sludge"
+          name: "Sludge"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization."
+          amount:
+            expression: "Weigh only removed semi-solid water treatment sludge as handed over. Document solids content and exclude residues already in wastewater or biomass."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_molt_residue_and_sludge_records
+              source_ids: []
+            ranges: []
       elementary:
         []
   - id: growout_and_fattening_husbandry
@@ -406,16 +450,14 @@ process_inventory:
                 basis_kind: "process_output"
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
-        - row_id: growout_and_fattening_feed
-          role: "Grow-out and fattening feed"
-          name: "Fry feed ; Fresh bait ; other crab grow-out or fattening feed selected from site records"
+        - row_id: growout_feed
+          role: "Formulated grow-out ration"
+          name: "Formulated grow-out ration"
           flow_type: "product"
-          flow_ref:
-            uuid: "3b09065d-9675-4dad-8d0e-1035b5cca324"
-          property_unit: "Mass / kg"
-          description: "This row records formulated feed, trash fish, mollusc meat, mixed farm feed, and supplementary feed supplied to grow-out or fattening units. Source basis — per 1,000 kg harvest-size crab output."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Keep lot, species, life stage and issue records. Deduct returns and count each feed once. Document natural foraging, stock, culture unit, period and evidence for any zero-added-feed claim. Track feed losses separately. Provisional feed screening estimate (Default estimate (default_estimate)) applies to the group only. Check 0 to 10 kg feed/kg harvest-size crab on the following basis — broad first-pass feed input relative to harvest-size crab output (Process output (process_output)). Evidence comes from Reasoned estimate (reasoned_estimate). Keep unlike units separate and do not assign the group range to each exchange. Source basis — per 1,000 kg harvest-size crab output."
           amount:
-            expression: "measured net feed supplied, retaining wet, dry, as-fed, trash-fish, mollusc-meat, or formulated basis"
+            expression: "Weigh each purchased ration by formulation, moisture and stock batch. Exclude starter feed. Separate medicated feed and do not repeat ingredients in complete feed."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -427,15 +469,47 @@ process_inventory:
               source_ids:
                 - fao-mud-crab-aquaculture-2011
                 - asc-feed-standard-2025
-            ranges:
-              - role: default_estimate
-                lower: "0"
-                upper: "10"
-                unit: "kg feed/kg harvest-size crab"
-                basis: "broad first-pass feed input relative to harvest-size crab output"
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+            ranges: []
+        - row_id: growout_bait
+          role: "Fresh grow-out bait"
+          name: "Fresh grow-out bait"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per 1,000 kg harvest-size crab output."
+          amount:
+            expression: "Weigh fresh bait by species and supply state. Keep frozen and live bait separate. The hatchery bait record alone does not establish a grow-out match."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_feed_records
+              source_ids:
+                - fao-mud-crab-aquaculture-2011
+                - asc-feed-standard-2025
+            ranges: []
+        - row_id: growout_supplement
+          role: "Separately supplied feed supplement"
+          name: "Separately supplied feed supplement"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per 1,000 kg harvest-size crab output."
+          amount:
+            expression: "Weigh net supplements or additives by formulation and batch. Exclude components included by the feed supplier."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_feed_records
+              source_ids:
+                - fao-mud-crab-aquaculture-2011
+                - asc-feed-standard-2025
+            ranges: []
         - row_id: growout_water_exchange_and_makeup_water
           role: "Grow-out water exchange and make-up water"
           name: "Process water"
@@ -508,16 +582,16 @@ process_inventory:
               source_ids:
                 - asc-farm-standard-2025
             ranges: []
-        - row_id: health_treatments_chemicals_salt_lime_and_oxygen
-          role: "Health treatments, water-treatment chemicals, salt, lime, and oxygen"
-          name: "Water quality improvers ; oxygen ; other crab aquaculture treatment inputs selected from site records"
+        - row_id: growout_water_improver
+          role: "Aquaculture water conditioner"
+          name: "Water quality improvers"
           flow_type: "product"
           flow_ref:
             uuid: "1dff627b-0317-4ff1-b733-5746b82b3e92"
-          property_unit: "Mass, volume, active ingredient, or gas volume / kg, L, g active ingredient, or m3 gas"
-          description: "This row records medicines, disinfectants, probiotics, water-treatment chemicals, salt, lime, oxygen, and comparable treatment inputs. Source basis — per culture unit and per 1,000 kg harvest-size crab output."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Match each treatment to the culture unit and date. Count probiotics and other agents once under their actual function. Provisional treatment input screening estimate (Default estimate (default_estimate)) applies to the group only. Check 0 to 100 kg or active-ingredient equivalent/1,000 kg harvest-size crab on the following basis — broad first-pass health treatment, water-treatment chemical, salt, lime, and oxygen input relative to harvest-size output (Process output (process_output)). Evidence comes from Reasoned estimate (reasoned_estimate). Keep unlike units separate and do not assign the group range to each exchange. Source basis — per culture unit and per 1,000 kg harvest-size crab output."
           amount:
-            expression: "measured quantity applied by treatment event, purpose, active ingredient where relevant, and culture unit"
+            expression: "Weigh formulated water or sediment conditioners by lot. Exclude standalone chemicals and medicines."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -529,26 +603,17 @@ process_inventory:
               source_ids:
                 - asc-farm-standard-2025
                 - fao-mud-crab-aquaculture-2011
-            ranges:
-              - role: default_estimate
-                lower: "0"
-                upper: "100"
-                unit: "kg or active-ingredient equivalent/1,000 kg harvest-size crab"
-                basis: "broad first-pass health treatment, water-treatment chemical, salt, lime, and oxygen input relative to harvest-size output"
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
-      waste:
-        - row_id: growout_mortalities_molts_shells_sludge_and_feed_residue
-          role: "Grow-out mortalities, molts, shells, sludge, and feed residue"
-          name: "Sludge ; crab mortality, molt, shell, and other organic aquaculture residue remain site-specific waste-flow selections"
-          flow_type: "waste"
+            ranges: []
+        - row_id: growout_oxygen
+          role: "Supplied gaseous oxygen"
+          name: "oxygen"
+          flow_type: "product"
           flow_ref:
-            uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
-          property_unit: "Mass or count / kg or item"
-          description: "This row records dead crabs, cannibalism losses when measurable, molts, shells, uneaten feed, pond sludge, biofilter solids, and organic residues. Source basis — per 1,000 kg harvest-size crab output."
+            uuid: "f804eb52-65c3-4db0-9d2d-e463b29e6e4b"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          description: "Use only for a separately documented exchange in this process. Source basis — per culture unit and per 1,000 kg harvest-size crab output."
           amount:
-            expression: "measured count, mass, reason, fate, and culture unit for mortalities and residues"
+            expression: "Meter gas at recorded temperature and pressure. Convert kg with documented density at those conditions. Exclude aeration electricity and oxygen included in services."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -556,19 +621,93 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
-              collection_protocol_id: cp_mortality_molt_residue_and_sludge_records
+              collection_protocol_id: cp_health_treatment_and_chemical_records
               source_ids:
+                - asc-farm-standard-2025
                 - fao-mud-crab-aquaculture-2011
-                - seafdec-mud-crab-growout-2017
-            ranges:
-              - role: default_estimate
-                lower: "0"
-                upper: "5"
-                unit: "kg residue/kg harvest-size crab"
-                basis: "broad first-pass mortality, molt, shell, sludge, and residue mass relative to harvest-size output"
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+            ranges: []
+        - row_id: growout_salt
+          role: "Salt"
+          name: "Salt"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per culture unit and per 1,000 kg harvest-size crab output."
+          amount:
+            expression: "Weigh each supplied formulation separately. Verify grade, active content and delivery concentration from treatment records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_health_treatment_and_chemical_records
+              source_ids:
+                - asc-farm-standard-2025
+                - fao-mud-crab-aquaculture-2011
+            ranges: []
+        - row_id: growout_lime
+          role: "Lime"
+          name: "Lime"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per culture unit and per 1,000 kg harvest-size crab output."
+          amount:
+            expression: "Weigh each supplied formulation separately. Verify grade, active content and delivery concentration from treatment records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_health_treatment_and_chemical_records
+              source_ids:
+                - asc-farm-standard-2025
+                - fao-mud-crab-aquaculture-2011
+            ranges: []
+        - row_id: growout_medicine
+          role: "Veterinary medicine"
+          name: "Veterinary medicine"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per culture unit and per 1,000 kg harvest-size crab output."
+          amount:
+            expression: "Weigh each supplied formulation separately. Verify grade, active content and delivery concentration from treatment records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_health_treatment_and_chemical_records
+              source_ids:
+                - asc-farm-standard-2025
+                - fao-mud-crab-aquaculture-2011
+            ranges: []
+        - row_id: growout_disinfectant
+          role: "Disinfectant"
+          name: "Disinfectant"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per culture unit and per 1,000 kg harvest-size crab output."
+          amount:
+            expression: "Weigh each supplied formulation separately. Verify grade, active content and delivery concentration from treatment records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_health_treatment_and_chemical_records
+              source_ids:
+                - asc-farm-standard-2025
+                - fao-mud-crab-aquaculture-2011
+            ranges: []
+      waste:
+        []
       elementary:
         []
     outputs:
@@ -596,7 +735,48 @@ process_inventory:
                 - mass-balance-identity
             ranges: []
       waste:
-        []
+        - row_id: growout_discarded_biomass
+          role: "Removed culture residues"
+          name: "Removed culture residues"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products. Provisional grow-out residue screening estimate (Default estimate (default_estimate)) applies to the group only. Check 0 to 5 kg residue/kg harvest-size crab on the following basis — broad first-pass mortality, molt, shell, sludge, and residue mass relative to harvest-size output (Process output (process_output)). Evidence comes from Reasoned estimate (reasoned_estimate). Keep unlike units separate and do not assign the group range to each exchange. Source basis — per 1,000 kg harvest-size crab output."
+          amount:
+            expression: "Weigh collected mortalities, feed residues and other removed biomass separately. Retain applicable shell, moult, biofouling, mortality count and fate records. Document escapes and uncollected losses separately from transferred waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_molt_residue_and_sludge_records
+              source_ids:
+                - fao-mud-crab-aquaculture-2011
+                - seafdec-mud-crab-growout-2017
+            ranges: []
+        - row_id: growout_removed_sludge
+          role: "Separated treatment sludge"
+          name: "Sludge"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per 1,000 kg harvest-size crab output."
+          amount:
+            expression: "Weigh only removed semi-solid water treatment sludge as handed over. Document solids content and exclude residues already in wastewater or biomass."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_molt_residue_and_sludge_records
+              source_ids:
+                - fao-mud-crab-aquaculture-2011
+                - seafdec-mud-crab-growout-2017
+            ranges: []
       elementary:
         - row_id: controlled_growout_water_discharge
           role: "Controlled water discharge from grow-out"
@@ -862,36 +1042,7 @@ process_inventory:
                 - asc-farm-standard-2025
             ranges: []
       waste:
-        - row_id: packout_rejects_dead_crabs_shells_and_wastewater
-          role: "Pack-out rejects, dead crabs, shells, and wastewater"
-          name: "Sludge ; Packaging materials, unspecified ; crab reject, shell, and wastewater selected from site records"
-          flow_type: "waste"
-          flow_ref:
-            uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
-          property_unit: "Mass or volume / kg or m3"
-          description: "This row records dead crabs, broken product, rejected grades, shells, ties, packaging waste, wastewater, and cleaning residues from final handling. Source basis — per 1,000 kg marketable reference product."
-          amount:
-            expression: "measured reject mass, wastewater volume, packaging waste, and disposal or recovery route"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_mortality_molt_residue_and_sludge_records
-              source_ids:
-                - codex-cxc-52-2003
-                - mass-balance-identity
-            ranges:
-              - role: default_estimate
-                lower: "0"
-                upper: "1"
-                unit: "kg/kg harvest-size crab received"
-                basis: "broad first-pass dead crab, reject, shell, packaging waste, and wastewater mass-equivalent relative to final handling input"
-                basis_kind: "reference_flow"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+        []
       elementary:
         []
     outputs:
@@ -954,7 +1105,66 @@ process_inventory:
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
       waste:
-        []
+        - row_id: packout_discarded_biomass
+          role: "Discarded processing rejects"
+          name: "Discarded processing rejects"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products. Provisional pack-out reject screening estimate (Default estimate (default_estimate)) applies to the group only. Check 0 to 1 kg/kg harvest-size crab received on the following basis — broad first-pass dead crab, reject, shell, packaging waste, and wastewater mass-equivalent relative to final handling input (Reference flow (reference_flow)). Evidence comes from Reasoned estimate (reasoned_estimate). Keep unlike units separate and do not assign the group range to each exchange. Source basis — per 1,000 kg marketable reference product."
+          amount:
+            expression: "Weigh discarded biomass by fraction. Keep rejects, mortalities, trimmings and shell residues separate where applicable. Retain counts and reconcile handling losses without counting marketed by-products."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_molt_residue_and_sludge_records
+              source_ids:
+                - codex-cxc-52-2003
+                - mass-balance-identity
+            ranges: []
+        - row_id: packout_wastewater_transfer
+          role: "Wastewater transferred for treatment"
+          name: "Wastewater transferred for treatment"
+          flow_type: "waste"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          description: "Use only for a separately documented exchange in this process. Source basis — per 1,000 kg marketable reference product."
+          amount:
+            expression: "Use metered volume or a documented water balance excluding recirculation, retention and separately managed streams. Track bleed water, spent ice and drainage only where collected. Keep direct releases by substance and receiving compartment separate. A mass link requires measured stream density at handover."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_molt_residue_and_sludge_records
+              source_ids:
+                - codex-cxc-52-2003
+                - mass-balance-identity
+            ranges: []
+        - row_id: packout_discarded_packaging
+          role: "Discarded packaging material"
+          name: "Discarded packaging material"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per 1,000 kg marketable reference product."
+          amount:
+            expression: "Weigh discarded packaging by material and treatment at the point of discard. Deduct contents, returnable items and packaging already counted at an earlier stage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_molt_residue_and_sludge_records
+              source_ids:
+                - codex-cxc-52-2003
+                - mass-balance-identity
+            ranges: []
       elementary:
         []
   - id: delivery_to_declared_gate
@@ -1019,35 +1229,7 @@ process_inventory:
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
       waste:
-        - row_id: delivery_rejects_or_mortalities
-          role: "Delivery rejects or mortalities"
-          name: "Sludge ; Packaging materials, unspecified ; crab mortality, reject, and organic residue selected from site records"
-          flow_type: "waste"
-          flow_ref:
-            uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
-          property_unit: "Mass or count / kg or item"
-          description: "This row records product mortalities, damaged packages, leaking live containers, rejected product, or temperature-abuse losses during controlled delivery. Source basis — per 1,000 kg delivered reference product."
-          amount:
-            expression: "measured delivery reject mass or count by reason and fate"
-            value_mode: "foreground_record"
-            specificity: "route_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_delivery_records
-              source_ids: []
-            ranges:
-              - role: qa_guardrail
-                lower: "0"
-                upper: "1"
-                unit: "kg/kg loaded product"
-                basis: "rejected or dead product fraction of product loaded for delivery"
-                basis_kind: "reference_flow"
-                evidence_kind: "method_formula"
-                source_ids:
-                  - mass-balance-identity
+        []
       elementary:
         []
     outputs:
@@ -1082,7 +1264,42 @@ process_inventory:
                 source_ids:
                   - mass-balance-identity
       waste:
-        []
+        - row_id: delivery_discarded_biomass
+          role: "Discarded delivery rejects"
+          name: "Discarded delivery rejects"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products. Delivery reject QA guardrail (QA guardrail (qa_guardrail)) applies to the group only. Check 0 to 1 kg/kg loaded product on the following basis — rejected or dead product fraction of product loaded for delivery (Reference flow (reference_flow)). Evidence comes from Method formula (method_formula). Keep unlike units separate and do not assign the group range to each exchange. mass-balance-identity Source basis — per 1,000 kg delivered reference product."
+          amount:
+            expression: "Measure discarded delivery losses by lot and fate. Retain mortality counts, reject reasons and transport residue records. Exclude product returned for sale."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery_records
+              source_ids: []
+            ranges: []
+        - row_id: delivery_discarded_packaging
+          role: "Discarded packaging material"
+          name: "Discarded packaging material"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per 1,000 kg delivered reference product."
+          amount:
+            expression: "Weigh discarded packaging by material and treatment at the point of discard. Deduct contents, returnable items and packaging already counted at an earlier stage."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery_records
+              source_ids: []
+            ranges: []
       elementary:
         []
 allocation_rules:
@@ -1405,7 +1622,7 @@ data_sources:
     used_for: "QA guardrails, survival, feed conversion, yield, pack-out reconciliation, packaging conversion, delivery-service calculation, and normalization rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:33a6f343314b0b91d7333dd41c63c767f4eca2a371be95e57e13cd7f18bf572d"
+  source_sha256: "sha256:0bde3253731a32ab88a8e257cb09eef988c2720eedba6e0c42606254225133a7"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8918"
@@ -1456,16 +1673,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_54487"
+    - unit_id: "normative_66096"
       family: "allocation"
       span:
         start:
-          offset: 54487
-          line: 890
+          offset: 66096
+          line: 1075
           column: 1
         end:
-          offset: 55784
-          line: 898
+          offset: 67393
+          line: 1083
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nAvoid allocation where batch records can partition burdens by species, hatchery batch, nursery unit, grow-out unit, fattening unit, harvest lot, size grade, sex or maturity class, product form, live/fresh/chilled state, or destination. Separate live, fresh, chilled, soft-shell, fattened, off-grade, and delivery products by measured mass before applying allocation.\n\nWhen a single foreground batch produces several saleable grades within CPC 04312, allocate shared hatchery, nursery, grow-out, fattening, harvest, holding, chilling, packaging, and delivery burdens by declared product mass unless a reviewed market-value rule is documented. Shells, molts, mortalities, wastewater, sludge, feed residue, packaging rejects, and dead product are waste or treatment outputs unless they are sold with a separate product dataset and reference flow.\n\nIf the same site grows multiple species or products in the same pond, pen, cage, box, RAS, tank, vehicle, vessel, or packhouse route, allocate shared energy, water, feed preparation, oxygenation, filtration, labour service, and maintenance records by measured subprocess use, culture unit, biomass-time, area-time, or product mass in that order of preference. The selected allocation basis must be disclosed.\n\n"
       headings:
@@ -1484,12 +1701,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 54487
-              line: 890
+              offset: 66096
+              line: 1075
               column: 1
             end:
-              offset: 54527
-              line: 890
+              offset: 66136
+              line: 1075
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1504,16 +1721,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_71653"
+    - unit_id: "normative_83262"
       family: "validation"
       span:
         start:
-          offset: 71653
-          line: 940
+          offset: 83262
+          line: 1125
           column: 1
         end:
-          offset: 73343
-          line: 954
+          offset: 84952
+          line: 1139
           column: 1
       markdown: "## 9. Validation Rules\n\nA foreground data package conforms to this PCR only when:\n\n- the reference product is normalized to 1 kg farmed crab in a declared live, fresh, or chilled product form;\n- species, biological starting condition, farmed production evidence, culture system, product state, product form, size grade, geography, declared gate, holding duration, and packaging state are declared;\n- the dataset distinguishes farmed grow-out, nursery, or fattening from wild catch and does not use this PCR for wild capture followed only by storage, live holding, chilling, grading, or dispatch;\n- broodstock, larval, megalopa, juvenile, seed crab, stocked crab, feed, controlled water, energy, fuel, health treatment or chemical use, mortality, molt or residue, harvest, pack-out, packaging, and delivery where relevant are either present or explicitly marked not applicable with a reason;\n- count, basket, box, tank, tub, or size-grade records include actual net mass, count per kg or mean mass, stage, product form, tare where relevant, and sampling method;\n- water rows distinguish controlled water intake, exchange, recirculation, oxygenation, salinity, discharge, and live holding water;\n- feed records distinguish formulated feed, trash fish, mollusc feed, live feed, wet basis, dry basis, and as-fed basis;\n- pack-out mass balance reconciles harvested input, reference product, saleable off-grade product, rejects, and holding, mortality, drainage, or cleaning losses;\n- same-site multi-species, shared-pond, shared-pen, shared-cage, shared-box, shared-RAS, shared-packhouse, or multi-grade allocation is documented before the dataset is used as a background or secondary dataset.\n\n"
       headings:
@@ -1532,12 +1749,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 71653
-              line: 940
+              offset: 83262
+              line: 1125
               column: 1
             end:
-              offset: 71675
-              line: 940
+              offset: 83284
+              line: 1125
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1621,158 +1838,158 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_54487"
+      unit_id: "normative_66096"
       source_span:
         start:
-          offset: 54529
-          line: 892
+          offset: 66138
+          line: 1077
           column: 1
         end:
-          offset: 54895
-          line: 892
+          offset: 66504
+          line: 1077
           column: 367
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_54487"
+      unit_id: "normative_66096"
       source_span:
         start:
-          offset: 54897
-          line: 894
+          offset: 66506
+          line: 1079
           column: 1
         end:
-          offset: 55372
-          line: 894
+          offset: 66981
+          line: 1079
           column: 476
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_54487"
+      unit_id: "normative_66096"
       source_span:
         start:
-          offset: 55374
-          line: 896
+          offset: 66983
+          line: 1081
           column: 1
         end:
-          offset: 55782
-          line: 896
+          offset: 67391
+          line: 1081
           column: 409
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_71653"
+      unit_id: "normative_83262"
       source_span:
         start:
-          offset: 71736
-          line: 944
+          offset: 83345
+          line: 1129
           column: 1
         end:
-          offset: 71845
-          line: 944
+          offset: 83454
+          line: 1129
           column: 110
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_71653"
+      unit_id: "normative_83262"
       source_span:
         start:
-          offset: 71846
-          line: 945
+          offset: 83455
+          line: 1130
           column: 1
         end:
-          offset: 72050
-          line: 945
+          offset: 83659
+          line: 1130
           column: 205
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_71653"
+      unit_id: "normative_83262"
       source_span:
         start:
-          offset: 72051
-          line: 946
+          offset: 83660
+          line: 1131
           column: 1
         end:
-          offset: 72248
-          line: 946
+          offset: 83857
+          line: 1131
           column: 198
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_71653"
+      unit_id: "normative_83262"
       source_span:
         start:
-          offset: 72249
-          line: 947
+          offset: 83858
+          line: 1132
           column: 1
         end:
-          offset: 72543
-          line: 947
+          offset: 84152
+          line: 1132
           column: 295
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_71653"
+      unit_id: "normative_83262"
       source_span:
         start:
-          offset: 72544
-          line: 948
+          offset: 84153
+          line: 1133
           column: 1
         end:
-          offset: 72713
-          line: 948
+          offset: 84322
+          line: 1133
           column: 170
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_71653"
+      unit_id: "normative_83262"
       source_span:
         start:
-          offset: 72714
-          line: 949
+          offset: 84323
+          line: 1134
           column: 1
         end:
-          offset: 72846
-          line: 949
+          offset: 84455
+          line: 1134
           column: 133
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_71653"
+      unit_id: "normative_83262"
       source_span:
         start:
-          offset: 72847
-          line: 950
+          offset: 84456
+          line: 1135
           column: 1
         end:
-          offset: 72967
-          line: 950
+          offset: 84576
+          line: 1135
           column: 121
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "snapshot_local"
-      unit_id: "normative_71653"
+      unit_id: "normative_83262"
       source_span:
         start:
-          offset: 72968
-          line: 951
+          offset: 84577
+          line: 1136
           column: 1
         end:
-          offset: 73129
-          line: 951
+          offset: 84738
+          line: 1136
           column: 162
     - pointer: "/validation_rules/8"
       rule_id: "validation_rule_9"
       identity_kind: "snapshot_local"
-      unit_id: "normative_71653"
+      unit_id: "normative_83262"
       source_span:
         start:
-          offset: 73130
-          line: 952
+          offset: 84739
+          line: 1137
           column: 1
         end:
-          offset: 73341
-          line: 952
+          offset: 84950
+          line: 1137
           column: 212
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1801,27 +2018,27 @@ normative_context:
           column: 380
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_54487"
+      unit_id: "normative_66096"
       source_span:
         start:
-          offset: 54487
-          line: 890
+          offset: 66096
+          line: 1075
           column: 1
         end:
-          offset: 54527
-          line: 890
+          offset: 66136
+          line: 1075
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_71653"
+      unit_id: "normative_83262"
       source_span:
         start:
-          offset: 71653
-          line: 940
+          offset: 83262
+          line: 1125
           column: 1
         end:
-          offset: 71675
-          line: 940
+          offset: 83284
+          line: 1125
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1830,5 +2047,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:33a6f343314b0b91d7333dd41c63c767f4eca2a371be95e57e13cd7f18bf572d"
-  generated_content_sha256: "sha256:805a863fdd338aeec253901e1b91988fb81d53b873ab213b7a2ebf4193b5dc0e"
+    sha256: "sha256:0bde3253731a32ab88a8e257cb09eef988c2720eedba6e0c42606254225133a7"
+  generated_content_sha256: "sha256:825df2f616858606ee8b8a58861c8dd98cdac059782ccd4785f264a8e1e6115b"

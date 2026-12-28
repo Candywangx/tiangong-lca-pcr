@@ -142,15 +142,17 @@ sync_with: pcr.en-US.md
   - 基准类型：过程输出（`process_output`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
-###### 转运水、氧气、燃料和操作投入 (`transfer_water_oxygen_fuel_and_handling_inputs`)
+###### 供应的处理工艺用水（`transfer_water`）
 
-此行记录在声明的过程和系统边界内选定的交换。
+按本次作业核对实测或分配的领用量。服务方已包含的物资不得重复计入直接采购。
+
+暂定转运投入筛选估计（默认估计（`default_estimate`））仅用于整组核对，范围为 0 至 10000 kg, m3, L, MJ, or kWh/1,000 kg marketable product。适用基准为转运和投放支持投入的宽泛首轮检查（过程输出（`process_output`）），依据为推理估算（`reasoned_estimate`）。不同量纲分开核对，不得将整组范围重复套用于单项。
 
 原始记录基准　每次投放事件，并在归一化后每 1,000 kg 可销售参考产品。
 
-- 选定流：Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`; Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`；路线特定氧气、拖带、船舶服务、麻醉剂或转运材料按场址记录选择
-- 流属性/单位：质量、体积、燃料或能量 / kg、m3、L、MJ 或 kWh
-- 数量规则：按投放事件计量或分配水、氧气、船舶燃料、拖带、运输、麻醉剂、转运设备和操作投入
+- 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：计量新增处理工艺水，按记录温度下的密度折算质量。扣除循环水，海水与直接取水分列。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -158,40 +160,74 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stock_origin_capture_transfer_and_stocking_records`
 - 来源：`fao-capture-based-aquaculture-guidelines-2011`, `asc-farm-standard-2025`
-- 数量范围：暂定转运投入筛选估计
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：10000
-  - 单位：kg, m3, L, MJ, or kWh/1,000 kg marketable product
-  - 基准：转运和投放支持投入的宽泛首轮检查
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
 
-##### Waste flows
+###### 外购气态氧（`transfer_oxygen`）
 
-###### 转运死亡和剔除种群 (`transfer_mortalities_and_rejected_stock`)
-
-此行记录在声明的过程和系统边界内选定的交换。
+仅用于本工序中有独立记录的交换。
 
 原始记录基准　每次投放事件，并在归一化后每 1,000 kg 可销售参考产品。
 
-- 选定流：Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`；路线特定死亡鱼、剔除种群和有机残余物按场址记录选择
-- 流属性/单位：质量或尾数 / kg 或 item
-- 数量规则：计量死亡尾数、可获得时的死亡质量、剔除种群、残余物质量、处置路线和回收路线
+- 选定流：氧气 `f804eb52-65c3-4db0-9d2d-e463b29e6e4b`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：按记录的温压计量气体体积。由 kg 换算须使用同温压下有凭证的密度。扣除曝气电耗和服务已含氧气。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mortality_residue_and_escape_records`
-- 数量范围：转运死亡暂定筛选估计
-  - 范围角色：QA 校验（`qa_guardrail`）
-  - 下限：0
-  - 上限：1
-  - 单位：kg mortality/kg stock input
-  - 基准：捕获、转运、驯化和投放期间死亡和剔除的宽泛检查
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
+- 采集协议：`cp_stock_origin_capture_transfer_and_stocking_records`
+- 来源：`fao-capture-based-aquaculture-guidelines-2011`, `asc-farm-standard-2025`
+
+###### 苗种转运柴油（`transfer_diesel`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　每次投放事件，并在归一化后每 1,000 kg 可销售参考产品。
+
+- 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：计入转运实际消耗的石油柴油，按有凭证的批次密度将 L 换算为 kg。剔除拖带或运输服务已含燃料。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_stock_origin_capture_transfer_and_stocking_records`
+- 来源：`fao-capture-based-aquaculture-guidelines-2011`, `asc-farm-standard-2025`
+
+###### 外购苗种转运服务（`transfer_service`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　每次投放事件，并在归一化后每 1,000 kg 可销售参考产品。
+
+- 选定流：外购苗种转运服务
+- 流属性/单位：Service / trip
+- 数量规则：按记录分配实际拖带或船舶转运航次，保留运距、载荷和服务覆盖范围。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_stock_origin_capture_transfer_and_stocking_records`
+- 来源：`fao-capture-based-aquaculture-guidelines-2011`, `asc-farm-standard-2025`
+
+###### 苗种转运麻醉剂（`transfer_anesthetic`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　每次投放事件，并在归一化后每 1,000 kg 可销售参考产品。
+
+- 选定流：苗种转运麻醉剂
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按有效成分和浓度称量供应制剂，其他操作材料及设备服务按实另列。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_stock_origin_capture_transfer_and_stocking_records`
+- 来源：`fao-capture-based-aquaculture-guidelines-2011`, `asc-farm-standard-2025`
 
 #### Outputs
 
@@ -218,6 +254,32 @@ sync_with: pcr.en-US.md
   - 上限：1
   - 单位：kg/kg biological stock input
   - 基准：捕获或接收、运输、驯化、分级和转运后的已接受种群比例
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
+
+##### Waste flows
+
+###### 转运废弃苗种（`transfer_discarded_biomass`）
+
+逐批按物料记录数量、原因及去向。仅计离开本工序的废物，排除内部回用及单独销售的产品。
+
+原始记录基准　每次投放事件，并在归一化后每 1,000 kg 可销售参考产品。
+
+- 选定流：转运废弃苗种
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按转运事件分别称量死亡物和废弃苗种。保留数量、状态、操作残留物和去向记录。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_mortality_residue_and_escape_records`
+- 数量范围：转运死亡暂定筛选估计
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg mortality/kg stock input
+  - 基准：捕获、转运、驯化和投放期间死亡和剔除的宽泛检查
   - 基准类型：过程输出（`process_output`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
@@ -252,15 +314,17 @@ sync_with: pcr.en-US.md
   - 基准类型：过程输出（`process_output`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
-###### 饲料、鲜饵和饲料添加物 (`feed_fresh_bait_and_feed_additives`)
+###### 养成配合饲料（`growout_feed`）
 
-此行记录在声明的过程和系统边界内选定的交换。
+保留批次、物种、生命阶段及领用记录。扣除退回量，每项饲料只计一次。记录自然摄食、存栏、养殖单元和期间，零投喂须有证据。饲料损失另记。
+
+饲料和饵料暂定筛选估计（默认估计（`default_estimate`））仅用于整组核对，范围为 0 至 50 kg feed or bait/kg marketable product。适用基准为金枪鱼孵化、养成、牧场式养殖和育肥路线的饲料或饵料投入宽泛首轮检查（过程输出（`process_output`）），依据为推理估算（`reasoned_estimate`）。不同量纲分开核对，不得将整组范围重复套用于单项。
 
 原始记录基准　每个养成或育肥批次，并在归一化后每 1,000 kg 可销售参考产品。
 
-- 选定流：Fresh bait `40685ba7-0e7f-41bc-92b0-cec9e6696f19`; Fry feed `3b09065d-9675-4dad-8d0e-1035b5cca324`；路线特定养成饲料、饵料鱼、活饵、药物、补充剂或添加物按前景记录选择
-- 流属性/单位：质量、体积、活性成分或剂量 / kg、L、g active ingredient 或 dose
-- 数量规则：计量配合饲料、鲜饵、冻饵、活饵、药饵、添加物、投喂损失以及供应方或饵料物种基准
+- 选定流：养成配合饲料
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按配方、水分及养殖批次称量各外购日粮，扣除开口料。药饵分列，全价料已含组分不得重复计入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -268,14 +332,40 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feed_bait_and_feed_composition_records`
 - 来源：`fao-atlantic-bluefin-tuna-culture`, `fao-capture-based-aquaculture-2008`, `asc-feed-standard-2026`, `asc-farm-standard-2025`
-- 数量范围：饲料和饵料暂定筛选估计
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：50
-  - 单位：kg feed or bait/kg marketable product
-  - 基准：金枪鱼孵化、养成、牧场式养殖和育肥路线的饲料或饵料投入宽泛首轮检查
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
+
+###### 养成鲜饵（`growout_bait`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　每个养成或育肥批次，并在归一化后每 1,000 kg 可销售参考产品。
+
+- 选定流：养成鲜饵
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按物种和供应状态称量鲜饵，冷冻饵和活饵分列。仅凭育苗饵料记录无法确认养成阶段适配。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_feed_bait_and_feed_composition_records`
+- 来源：`fao-atlantic-bluefin-tuna-culture`, `fao-capture-based-aquaculture-2008`, `asc-feed-standard-2026`, `asc-farm-standard-2025`
+
+###### 单独供应的饲料补充剂（`growout_supplement`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　每个养成或育肥批次，并在归一化后每 1,000 kg 可销售参考产品。
+
+- 选定流：单独供应的饲料补充剂
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按制剂及批次称量补充剂或添加剂净投入，扣除饲料供应商已含组分。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_feed_bait_and_feed_composition_records`
+- 来源：`fao-atlantic-bluefin-tuna-culture`, `fao-capture-based-aquaculture-2008`, `asc-feed-standard-2026`, `asc-farm-standard-2025`
 
 ###### 养成 · 交流用电（`growout_electricity`）
 
@@ -397,33 +487,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_water_energy_vessel_cage_and_site_records`
 - 来源：`fao-capture-based-aquaculture-guidelines-2011`, `asc-farm-standard-2025`
 
-##### Waste flows
-
-###### 死亡、未食饵料、残余物和逃逸鱼 (`mortalities_uneaten_feed_residues_and_escaped_fish`)
-
-此行记录在声明的过程和系统边界内选定的交换。
-
-原始记录基准　每个养成或育肥批次，并在归一化后每 1,000 kg 可销售参考产品。
-
-- 选定流：Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`；路线特定死亡鱼、未食饲料、鱼体残余物、网衣清洗残余物、逃逸生物和废物处理流按场址记录选择
-- 流属性/单位：质量或尾数 / kg 或 item
-- 数量规则：计量死亡尾数和质量、饲料残余、污泥或有机残余物、适用时的逃逸尾数、去向、处置路线、回收路线和受纳环境
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mortality_residue_and_escape_records`
-- 来源：`asc-farm-standard-2025`
-- 数量范围：养成残余物暂定筛选估计
-  - 范围角色：QA 校验（`qa_guardrail`）
-  - 下限：0
-  - 上限：5
-  - 单位：kg residue/kg marketable product
-  - 基准：死亡、残余物和未食饲料的宽泛首轮检查
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
-
 #### Outputs
 
 ##### Product flows
@@ -451,6 +514,44 @@ sync_with: pcr.en-US.md
   - 基准：生长、成活和育肥质量平衡的宽泛检查
   - 基准类型：过程输出（`process_output`）
   - 证据类型：推理估算（`reasoned_estimate`）
+
+##### Waste flows
+
+###### 养成清除残余物（`growout_discarded_biomass`）
+
+逐批按物料记录数量、原因及去向。仅计离开本工序的废物，排除内部回用及单独销售的产品。
+
+养成残余物暂定筛选估计（QA 校验（`qa_guardrail`））仅用于整组核对，范围为 0 至 5 kg residue/kg marketable product。适用基准为死亡、残余物和未食饲料的宽泛首轮检查（过程输出（`process_output`）），依据为推理估算（`reasoned_estimate`）。不同量纲分开核对，不得将整组范围重复套用于单项。
+
+原始记录基准　每个养成或育肥批次，并在归一化后每 1,000 kg 可销售参考产品。
+
+- 选定流：养成清除残余物
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：分别称量收集的死亡物、残饵及其他清除的生物质。按适用情况保留贝壳、蜕壳、生物附着物、死亡数量及去向记录。逃逸及未收集损失与外送废物分开记录。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_mortality_residue_and_escape_records`
+- 来源：`asc-farm-standard-2025`
+
+###### 分离的处理污泥（`growout_removed_sludge`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　每个养成或育肥批次，并在归一化后每 1,000 kg 可销售参考产品。
+
+- 选定流：污泥 `725c8f6e-7975-4155-a250-1f95ef70c508`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：仅称量实际分离并交接的半固态水处理污泥，注明含固率，扣除已计入废水或生物质的残余。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_mortality_residue_and_escape_records`
+- 来源：`asc-farm-standard-2025`
 
 ### Process: 收获、活体暂养、冷藏和包装出货 (`harvest_live_holding_chilling_and_packout`)
 
@@ -603,32 +704,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_packaging_ice_chilling_and_dispatch_records`
 - 来源：`codex-cxc-52-2003`, `asc-farm-standard-2025`
 
-##### Waste flows
-
-###### 处理剔除物、放血水、包装废物和残余物 (`handling_rejects_bleed_water_packaging_waste_and_residues`)
-
-此行记录在声明的过程和系统边界内选定的交换。
-
-原始记录基准　每 1,000 kg 可销售参考产品。
-
-- 选定流：Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`；路线特定剔除物、放血水、废水、包装废物、内脏和鱼体残余物按场址记录选择
-- 流属性/单位：质量或体积 / kg 或 m3
-- 数量规则：计量剔除鱼、处理损失、放血水、废水、包装废物、残余物质量、处置路线、回收路线和受纳环境
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mortality_residue_and_escape_records`
-- 数量范围：最终处理残余物 QA 校验
-  - 范围角色：QA 校验（`qa_guardrail`）
-  - 下限：0
-  - 上限：1
-  - 单位：kg residue/kg marketable product
-  - 基准：剔除物、放血水固形物、包装废物和残余物的宽泛检查
-  - 基准类型：参考流（`reference_flow`）
-  - 证据类型：推理估算（`reasoned_estimate`）
-
 #### Outputs
 
 ##### Product flows
@@ -655,6 +730,42 @@ sync_with: pcr.en-US.md
   - 基准：固定参考流输出
   - 基准类型：参考流（`reference_flow`）
   - 证据类型：身份引用（`identity_reference`）
+
+##### Waste flows
+
+###### 处理工序废弃剔除物（`packout_discarded_biomass`）
+
+逐批按物料记录数量、原因及去向。仅计离开本工序的废物，排除内部回用及单独销售的产品。
+
+最终处理残余物 QA 校验（QA 校验（`qa_guardrail`））仅用于整组核对，范围为 0 至 1 kg residue/kg marketable product。适用基准为剔除物、放血水固形物、包装废物和残余物的宽泛检查（参考流（`reference_flow`）），依据为推理估算（`reasoned_estimate`）。不同量纲分开核对，不得将整组范围重复套用于单项。
+
+原始记录基准　每 1,000 kg 可销售参考产品。
+
+- 选定流：处理工序废弃剔除物
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按组分称量废弃生物质。按适用情况分列剔除物、死亡物、修整残余和壳料，保留数量，核对操作损失，扣除已销售副产品。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_mortality_residue_and_escape_records`
+
+###### 废弃包装材料（`packout_discarded_packaging`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　每 1,000 kg 可销售参考产品。
+
+- 选定流：废弃包装材料
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：在废弃点按材料和处理去向称量废包装，扣除内容物、周转物及前一阶段已计入的包装。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_mortality_residue_and_escape_records`
 
 ### Process: 交付到声明边界 (`delivery_to_declared_gate`)
 
