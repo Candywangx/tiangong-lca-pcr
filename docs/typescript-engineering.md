@@ -426,13 +426,22 @@ no executed steps. Capacity notices alone, ordinary cancellations, mixed executi
 failures and unknown evidence do not qualify. The failed `validate` aggregate is
 derivative evidence and cannot itself justify a retry.
 
-The controller rechecks the current open PR/source or default-branch head and
-latest attempt, rejects newer competing runs, then requests a **complete** rerun.
-At most attempts 1 and 2 can request another attempt (three total, including manual
-reruns). Per-run concurrency serializes recovery; API/evidence failures stop it.
-The run summary records the decision, attempt and affected job IDs. Original failed
-attempts remain visible and no receipts are reused. Publication workflows are
-excluded and retain their separate retry contract.
+The controller rechecks the current open PR or default-branch head, the latest
+attempt and competing runs. It can retry runner allocation for `contracts`,
+`offline-distribution`, `provider-importer`, `sealed-distribution`, `sealed-web`
+and `validate`. A single affected job is retried by ID, including a confirmed
+allocation failure reported as cancelled. For multiple jobs the controller
+requests GitHub's failed-jobs rerun. GitHub also reruns dependent jobs.
+
+If any affected job requires a complete attempt or is unknown, recovery stops
+with `complete-attempt-required`. The controller never requests a whole-workflow
+rerun. A fresh full qualification must still collect all required shard and
+coverage evidence together. The original attempts stay visible.
+
+Only attempts 1 and 2 can request a retry (three total, including manual reruns).
+Per-run concurrency serializes recovery. API or evidence errors stop it. The run
+summary records the decision, attempt and affected job IDs. Publication workflows
+retain their separate retry contract.
 
 The privileged observer checks out only its default-branch commit and installs no
 repository dependencies. It never executes PR code or consumes PR artifacts or

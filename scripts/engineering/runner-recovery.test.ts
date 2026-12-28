@@ -25,7 +25,7 @@ function fixture(options: {
   let runReads = 0;
   const api: Api = async (route, method = 'GET') => {
     calls.push({ route, method });
-    if (method === 'POST') { assert.equal(route, `${root}/actions/runs/100/rerun`); return null; }
+    if (method === 'POST') { assert.notEqual(route, `${root}/actions/runs/100/rerun`); return null; }
     if (route === `${root}/actions/runs/100`) return ++runReads > 1 ? run(options.freshRun ?? options.run) : current;
     if (route === `${root}/branches/main`) return { commit: { sha: options.branchSha ?? source } };
     if (route === `${root}/commits/${source}/pulls?per_page=100&page=1`) return options.pulls ?? [];
@@ -54,7 +54,7 @@ test('confirmed acquisition failure is independent of OS, with both historical d
   }
 });
 
-test('push recovery reruns the complete source-bound workflow once, never just failed jobs', async () => {
+test('a cancelled macOS allocation targets its job ID and leaves successful jobs alone', async () => {
   const f = fixture({ jobs: [job(), job({ id: 201, name: 'contracts', conclusion: 'success', runner_id: 2 }),
     job({ id: 202, name: 'sealed-web', conclusion: 'skipped' }),
     job({ id: 203, name: 'validate', conclusion: 'failure', runner_id: 3,
@@ -62,9 +62,41 @@ test('push recovery reruns the complete source-bound workflow once, never just f
   assert.deepEqual(await recoverRunnerAllocation(f.context, f.api), {
     action: 'rerun', reason: 'confirmed-runner-allocation-failure', runId: 100, attempt: 1, jobIds: [200],
   });
-  assert.deepEqual(f.calls.filter(c => c.method === 'POST'), [{ route: `${root}/actions/runs/100/rerun`, method: 'POST' }]);
+  assert.deepEqual(f.calls.filter(c => c.method === 'POST'), [{ route: `${root}/actions/jobs/200/rerun`, method: 'POST' }]);
   assert.equal(f.calls.filter(c => c.route === `${root}/actions/runs/100`).length, 2);
   assert.equal(f.calls.filter(c => c.route === `${root}/branches/main`).length, 2);
+});
+
+test('multiple confirmed allocation failures use one failed-jobs request', async () => {
+  const f = fixture({ jobs: [
+    job({ name: 'contracts', conclusion: 'failure' }),
+    job({ id: 201, name: 'sealed-web (webkit)', conclusion: 'failure' }),
+    job({ id: 202, name: 'test-shards (core)', conclusion: 'success', runner_id: 3 }),
+  ] });
+  const result = await recoverRunnerAllocation(f.context, f.api);
+  assert.deepEqual(result.jobIds, [200, 201]);
+  assert.deepEqual(f.calls.filter(c => c.method === 'POST'),
+    [{ route: `${root}/actions/runs/100/rerun-failed-jobs`, method: 'POST' }]);
+});
+
+test('attempt-bound or unknown jobs block partial recovery even alongside an independent job', async () => {
+  for (const name of ['test-shards (core)', 'documentation', 'web-build', 'source-coverage', 'plan', 'unknown']) {
+    const f = fixture({ jobs: [job(), job({ id: 201, name })] });
+    assert.deepEqual(await recoverRunnerAllocation(f.context, f.api), {
+      action: 'skip', reason: 'complete-attempt-required', runId: 100, attempt: 1, jobIds: [200, 201],
+    });
+    assert.equal(f.calls.some(c => c.method === 'POST'), false);
+  }
+});
+
+test('a failed targeted request never falls back to a workflow rerun', async () => {
+  const f = fixture({ jobs: [job({ name: 'sealed-distribution (macos-15, arm64)' })] });
+  const attempts: string[] = [];
+  await assert.rejects(recoverRunnerAllocation(f.context, async (route, method) => {
+    if (method === 'POST') { attempts.push(route); throw new Error('request refused'); }
+    return f.api(route, method);
+  }), /request refused/u);
+  assert.deepEqual(attempts, [`${root}/actions/jobs/200/rerun`]);
 });
 
 test('current fork PR can recover without trusting run.pull_requests or executing PR files', async () => {
@@ -121,7 +153,7 @@ test('current attempt jobs and annotations are paginated; missing/duplicate/fore
   }), /unavailable/u);
 });
 
-test('HTTP adapter is restricted to GitHub, refuses redirects/errors and accepts only full rerun 201', async () => {
+test('HTTP adapter is restricted to GitHub, refuses redirects/errors and accepts only targeted rerun 201', async () => {
   const seen: { url: string; options: RequestInit | undefined }[] = [];
   const fakeFetch: typeof fetch = async (input, options) => {
     seen.push({ url: String(input), options });
@@ -129,12 +161,12 @@ test('HTTP adapter is restricted to GitHub, refuses redirects/errors and accepts
   };
   const api = githubApi('test-token', fakeFetch);
   assert.deepEqual(await api(`${root}/actions/runs/100`), {});
-  await api(`${root}/actions/runs/100/rerun`, 'POST');
+  await api(`${root}/actions/runs/100/rerun-failed-jobs`, 'POST');
   assert.equal(seen[0]?.url, `https://api.github.com${root}/actions/runs/100`);
   assert.equal(seen[0]?.options?.redirect, 'error');
   for (const route of ['https://foreign.invalid', '/repos/example/../other']) await assert.rejects(api(route));
   for (const status of [403, 429, 500, 200]) {
-    await assert.rejects(githubApi('test-token', async () => new Response(null, { status }))(`${root}/actions/runs/100/rerun`, 'POST'));
+    await assert.rejects(githubApi('test-token', async () => new Response(null, { status }))(`${root}/actions/runs/100/rerun-failed-jobs`, 'POST'));
   }
 });
 

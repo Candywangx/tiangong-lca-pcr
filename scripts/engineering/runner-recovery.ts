@@ -87,7 +87,14 @@ async function currentSource(api: Api, root: string, context: RecoveryEvent, run
     && object(object(pr.head).repo).full_name === object(run.head_repository).full_name);
 }
 
-/** The only mutation is POST /rerun, after fresh source and attempt checks. */
+// These jobs only feed the final gate. Other jobs may need measurements or
+// web handoffs from a single attempt, so partial recovery cannot qualify them.
+function supportsPartialRecovery(name: unknown): boolean {
+  return typeof name === 'string'
+    && /^(?:contracts|provider-importer|validate|(?:offline-distribution|sealed-distribution|sealed-web)(?: \([^()]+\))?)$/u.test(name);
+}
+
+/** Request only failed work and its dependents after fresh source and attempt checks. */
 export async function recoverRunnerAllocation(context: RecoveryEvent, api: Api): Promise<RecoveryResult> {
   const original = context.run, runId = integer(original.id), attempt = integer(original.run_attempt);
   const result = (reason: string, jobIds: number[] = [], action: 'skip' | 'rerun' = 'skip'): RecoveryResult =>
@@ -102,6 +109,7 @@ export async function recoverRunnerAllocation(context: RecoveryEvent, api: Api):
   const jobs = await list(api, `${root}/actions/runs/${runId}/attempts/${attempt}/jobs`, 'jobs');
   if (!jobs.length || new Set(jobs.map(j => integer(j.id))).size !== jobs.length) throw new Error('Missing or duplicate jobs.');
   const confirmed: number[] = [];
+  let requiresCompleteAttempt = false;
   for (const job of jobs) {
     if (job.run_id !== runId || job.run_attempt !== attempt || job.status !== 'completed') throw new Error('Foreign or incomplete job.');
     if (job.conclusion === 'success' || job.conclusion === 'skipped') continue;
@@ -115,8 +123,10 @@ export async function recoverRunnerAllocation(context: RecoveryEvent, api: Api):
     const annotations = await list(api, `${root}/check-runs/${integer(job.id)}/annotations`);
     if (!isAllocationFailure(job, annotations)) return result('unconfirmed-allocation-failure');
     confirmed.push(integer(job.id));
+    if (!supportsPartialRecovery(job.name)) requiresCompleteAttempt = true;
   }
   if (!confirmed.length) return result('no-allocation-failure');
+  if (requiresCompleteAttempt) return result('complete-attempt-required', confirmed);
   // A newer run for the same source must not compete with this recovery.
   const recent = object(await api(`${root}/actions/workflows/${integer(run.workflow_id)}/runs?event=${run.event}&branch=${encodeURIComponent(string(run.head_branch))}&per_page=100`));
   if (array(recent.workflow_runs).map(object).some(r => integer(r.id) > runId
@@ -124,7 +134,12 @@ export async function recoverRunnerAllocation(context: RecoveryEvent, api: Api):
   run = object(await api(`${root}/actions/runs/${runId}`));
   if (!sameAttempt(run, original) || !['failure', 'cancelled'].includes(String(run.conclusion))
     || !await currentSource(api, root, context, run)) return result('changed-before-rerun');
-  await api(`${root}/actions/runs/${runId}/rerun`, 'POST');
+  // GitHub can report an unallocated runner as cancelled. Target a single
+  // affected job by ID, and submit at most one request even for a matrix.
+  const route = confirmed.length === 1
+    ? `${root}/actions/jobs/${confirmed[0]}/rerun`
+    : `${root}/actions/runs/${runId}/rerun-failed-jobs`;
+  await api(route, 'POST');
   return result('confirmed-runner-allocation-failure', confirmed, 'rerun');
 }
 
@@ -137,7 +152,7 @@ export function githubApi(token: string, fetcher: typeof fetch = fetch): Api {
     });
     if (!response.ok) throw new Error(`GitHub recovery API returned ${response.status}; no automatic fallback.`);
     if (method === 'POST') {
-      if (response.status !== 201) throw new Error('GitHub did not accept the complete rerun.');
+      if (response.status !== 201) throw new Error('GitHub did not accept the targeted rerun.');
       return null;
     }
     return await response.json() as unknown;
