@@ -170,25 +170,7 @@ process_inventory:
                 - codex-cxc-52-2003
             ranges: []
       waste:
-        - row_id: receiving_rejects
-          role: "Rejected fish and receiving residues"
-          name: "Rejected fish and receiving residues"
-          flow_type: "waste"
-          property_unit: "Mass / kg"
-          description: "Record fish rejected at receipt and residues removed before accepted-input weighing, with destination and cause."
-          amount:
-            expression: "measured wet mass by destination"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_output_destination_mass
-              source_ids:
-                - codex-cxc-52-2003
-            ranges: []
+        []
       elementary:
         []
     outputs:
@@ -213,7 +195,25 @@ process_inventory:
                 - codex-cxc-52-2003
             ranges: []
       waste:
-        []
+        - row_id: receiving_rejects
+          role: "Rejected fish and receiving residues"
+          name: "Rejected fish and receiving residues"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record fish rejected at receipt and residues removed before accepted-input weighing, with destination and cause."
+          amount:
+            expression: "measured wet mass by destination"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_output_destination_mass
+              source_ids:
+                - codex-cxc-52-2003
+            ranges: []
       elementary:
         []
   - id: filleting_meat_preparation
@@ -742,7 +742,7 @@ data_sources:
     used_for: "System-boundary disclosure; allocation hierarchy; foreground data quality, representativeness, completeness, and validation requirements"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:dbc503e825f4f58b1042e40505cd8270388d1055cd7a065197078fe894ebdf65"
+  source_sha256: "sha256:b1d45262dd129f3ae631e4a6e356a31018f8e5865442b994697a69f5fd6b5015"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5448"
@@ -793,16 +793,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24274"
+    - unit_id: "normative_24204"
       family: "allocation"
       span:
         start:
-          offset: 24274
-          line: 514
+          offset: 24204
+          line: 510
           column: 1
         end:
-          offset: 25615
-          line: 523
+          offset: 25545
+          line: 519
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_first` | Multi-output processing | Avoid allocation by separately metering or subdividing filleting, mincing, chilling, and packing operations where technically feasible. | `eu-pef-2021-2279` |\n| `allocation_physical_relation` | Shared operations with saleable fish co-products | Where subdivision is not feasible and a defensible physical relationship represents resource use, allocate shared inputs and emissions using that relationship; wet mass may be used only when it reasonably reflects the underlying process relationship. | `eu-pef-2021-2279` |\n| `allocation_economic_fallback` | Joint outputs without a defensible physical relationship | Use a documented economic relationship only when subdivision and a representative physical relationship are not feasible; report prices, geography, time basis, averaging, and sensitivity to the allocation choice. | `eu-pef-2021-2279` |\n| `allocation_waste_not_coproduct` | Offcuts, spoiled fish, sludge, and packaging waste | Classify an output as a co-product only when it leaves as a product with a documented destination and value or function; otherwise model it as waste and include treatment attributable to the foreground system. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -821,12 +821,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24274
-              line: 514
+              offset: 24204
+              line: 510
               column: 1
             end:
-              offset: 24314
-              line: 514
+              offset: 24244
+              line: 510
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -841,16 +841,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32810"
+    - unit_id: "normative_32740"
       family: "validation"
       span:
         start:
-          offset: 32810
-          line: 554
+          offset: 32740
+          line: 550
           column: 1
         end:
-          offset: 34581
-          line: 566
+          offset: 34511
+          line: 562
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | Reference product | Confirm exactly 1 kg net product mass, the specified product-flow UUID, Mass property UUID, unit-group UUID, kg unit, and all required qualifiers. |  |\n| `validate_scope_state` | Product identity and boundary | Reject datasets for frozen or otherwise preserved product; verify that the received form and included processing route can produce the declared fresh or chilled fillet or fish-meat output. | `codex-cxc-52-2003` |\n| `validate_cold_chain_records` | Receipt through dispatch | Require time-temperature records and documented response to deviations for every declared control point. | `codex-cxc-52-2003` |\n| `validate_mass_balance` | Each process and reporting period | Reconcile fish inputs with edible output, saleable co-products, rejects, waste, and documented carryover; investigate rather than automatically accept values outside the provisional QA screen. |  |\n| `validate_allocation` | Multi-output operations | Confirm that subdivision was considered first, the selected driver is justified, outputs are not double counted as both co-product and waste, and allocation fractions reconcile to the unallocated total. | `eu-pef-2021-2279` |\n| `validate_provisional_ranges` | QA guardrails | Treat all `reasoned_estimate` ranges as non-normative screening values; flag exceedances for review and replace or confirm the ranges with reviewed evidence before activation. |  |\n| `validate_data_completeness` | Foreground package | Require full facility, temporal, route, utility, packaging, co-product, waste, wastewater, refrigerant, and source disclosure or an explicit documented exclusion. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -869,12 +869,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32810
-              line: 554
+              offset: 32740
+              line: 550
               column: 1
             end:
-              offset: 32832
-              line: 554
+              offset: 32762
+              line: 550
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -932,145 +932,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_first"
       identity_kind: "explicit"
-      unit_id: "normative_24274"
+      unit_id: "normative_24204"
       source_span:
         start:
-          offset: 24387
-          line: 518
+          offset: 24317
+          line: 514
           column: 1
         end:
-          offset: 24600
-          line: 518
+          offset: 24530
+          line: 514
           column: 214
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_relation"
       identity_kind: "explicit"
-      unit_id: "normative_24274"
+      unit_id: "normative_24204"
       source_span:
         start:
-          offset: 24601
-          line: 519
+          offset: 24531
+          line: 515
           column: 1
         end:
-          offset: 24960
-          line: 519
+          offset: 24890
+          line: 515
           column: 360
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_economic_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_24274"
+      unit_id: "normative_24204"
       source_span:
         start:
-          offset: 24961
-          line: 520
+          offset: 24891
+          line: 516
           column: 1
         end:
-          offset: 25290
-          line: 520
+          offset: 25220
+          line: 516
           column: 330
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_not_coproduct"
       identity_kind: "explicit"
-      unit_id: "normative_24274"
+      unit_id: "normative_24204"
       source_span:
         start:
-          offset: 25291
-          line: 521
+          offset: 25221
+          line: 517
           column: 1
         end:
-          offset: 25613
-          line: 521
+          offset: 25543
+          line: 517
           column: 323
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_32810"
+      unit_id: "normative_32740"
       source_span:
         start:
-          offset: 32905
-          line: 558
+          offset: 32835
+          line: 554
           column: 1
         end:
-          offset: 33106
-          line: 558
+          offset: 33036
+          line: 554
           column: 202
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope_state"
       identity_kind: "explicit"
-      unit_id: "normative_32810"
+      unit_id: "normative_32740"
       source_span:
         start:
-          offset: 33107
-          line: 559
+          offset: 33037
+          line: 555
           column: 1
         end:
-          offset: 33378
-          line: 559
+          offset: 33308
+          line: 555
           column: 272
     - pointer: "/validation_rules/2"
       rule_id: "validate_cold_chain_records"
       identity_kind: "explicit"
-      unit_id: "normative_32810"
+      unit_id: "normative_32740"
       source_span:
         start:
-          offset: 33379
-          line: 560
+          offset: 33309
+          line: 556
           column: 1
         end:
-          offset: 33568
-          line: 560
+          offset: 33498
+          line: 556
           column: 190
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_32810"
+      unit_id: "normative_32740"
       source_span:
         start:
-          offset: 33569
-          line: 561
+          offset: 33499
+          line: 557
           column: 1
         end:
-          offset: 33830
-          line: 561
+          offset: 33760
+          line: 557
           column: 262
     - pointer: "/validation_rules/4"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_32810"
+      unit_id: "normative_32740"
       source_span:
         start:
-          offset: 33831
-          line: 562
+          offset: 33761
+          line: 558
           column: 1
         end:
-          offset: 34108
-          line: 562
+          offset: 34038
+          line: 558
           column: 278
     - pointer: "/validation_rules/5"
       rule_id: "validate_provisional_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_32810"
+      unit_id: "normative_32740"
       source_span:
         start:
-          offset: 34109
-          line: 563
+          offset: 34039
+          line: 559
           column: 1
         end:
-          offset: 34339
-          line: 563
+          offset: 34269
+          line: 559
           column: 231
     - pointer: "/validation_rules/6"
       rule_id: "validate_data_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_32810"
+      unit_id: "normative_32740"
       source_span:
         start:
-          offset: 34340
-          line: 564
+          offset: 34270
+          line: 560
           column: 1
         end:
-          offset: 34579
-          line: 564
+          offset: 34509
+          line: 560
           column: 240
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1099,27 +1099,27 @@ normative_context:
           column: 278
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24274"
+      unit_id: "normative_24204"
       source_span:
         start:
-          offset: 24274
-          line: 514
+          offset: 24204
+          line: 510
           column: 1
         end:
-          offset: 24314
-          line: 514
+          offset: 24244
+          line: 510
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32810"
+      unit_id: "normative_32740"
       source_span:
         start:
-          offset: 32810
-          line: 554
+          offset: 32740
+          line: 550
           column: 1
         end:
-          offset: 32832
-          line: 554
+          offset: 32762
+          line: 550
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1128,5 +1128,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:dbc503e825f4f58b1042e40505cd8270388d1055cd7a065197078fe894ebdf65"
-  generated_content_sha256: "sha256:813a7506786f5f04e782cbc01fd079ffd260981971e0e54dc02e11d85f0fdb82"
+    sha256: "sha256:b1d45262dd129f3ae631e4a6e356a31018f8e5865442b994697a69f5fd6b5015"
+  generated_content_sha256: "sha256:1d4a5ab7977876ca8130a17ef85db39853184566cb22fb2e5b55f47dd4c1219f"

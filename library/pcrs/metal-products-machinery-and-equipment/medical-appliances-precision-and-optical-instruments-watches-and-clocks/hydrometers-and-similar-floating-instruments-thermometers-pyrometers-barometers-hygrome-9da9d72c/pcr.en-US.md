@@ -165,27 +165,6 @@ Source basis — per kg of accepted components transferred to assembly.
 - Collection protocol: `cp_material_component_records`
 - Sources:
 
-##### Waste flows
-
-###### Fabrication scrap and hazardous residues (`component_fabrication_waste`)
-
-Record metal, glass, polymer, electronic, coating, chemical, and mercury-containing wastes separately by treatment route. Mercury-containing waste shall not be combined with ordinary scrap.
-
-Source basis — per kg of accepted components transferred to assembly.
-
-- Selected flow: Select the matching Tiangong waste flow for each material and treatment route
-- Flow property / unit: Mass / kg
-- Amount rule: measured transferred waste plus documented inventory change, split by waste type and destination
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_emission_records`
-- Sources: `minamata-mercury-2024` for mercury-containing waste segregation
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -208,6 +187,23 @@ Source basis — per kg of accepted components transferred to assembly.
 - Sources:
 
 ##### Waste flows
+
+###### Fabrication scrap and hazardous residues (`component_fabrication_waste`)
+
+Record metal, glass, polymer, electronic, coating, chemical, and mercury-containing wastes separately by treatment route. Mercury-containing waste shall not be combined with ordinary scrap.
+
+Source basis — per kg of accepted components transferred to assembly.
+
+- Selected flow: Select the matching Tiangong waste flow for each material and treatment route
+- Flow property / unit: Mass / kg
+- Amount rule: measured transferred waste plus documented inventory change, split by waste type and destination
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_emission_records`
+- Sources: `minamata-mercury-2024` for mercury-containing waste segregation
 
 ##### Elementary flows
 

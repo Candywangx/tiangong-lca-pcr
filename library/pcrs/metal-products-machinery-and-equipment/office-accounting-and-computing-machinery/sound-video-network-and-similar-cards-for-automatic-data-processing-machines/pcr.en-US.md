@@ -195,25 +195,6 @@ Record passive components, power-delivery parts, oscillators, auxiliary controll
 - Collection protocol: `cp_product_specific_bom`
 - Sources: `itu-t-l1410-2024`; `ipc-1752a-2018`
 
-##### Waste flows
-
-###### Incoming packaging and rejected components (`incoming_rejects_and_packaging`)
-
-Record receiving packaging and components rejected before assembly by material or component family and treatment destination.
-
-- Selected flow: Site-specific waste flows selected by material and destination
-- Flow property / unit: Mass / `kg`
-- Amount rule: Weighed or documented rejected mass and packaging mass for the reporting period
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_yield_waste_rework`
-- Sources: `eu-pef-2021-2279`
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -237,7 +218,20 @@ Source basis — Accepted net card mass.
 
 ##### Waste flows
 
-##### Elementary flows
+###### Incoming packaging and rejected components (`incoming_rejects_and_packaging`)
+
+Record receiving packaging and components rejected before assembly by material or component family and treatment destination.
+
+- Selected flow: Site-specific waste flows selected by material and destination
+- Flow property / unit: Mass / `kg`
+- Amount rule: Weighed or documented rejected mass and packaging mass for the reporting period
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_yield_waste_rework`
+- Sources: `eu-pef-2021-2279`
 
 ### Process: Bare printed circuit board fabrication (`bare_pcb_fabrication`)
 
@@ -261,6 +255,27 @@ Source basis — Accepted bare PCB mass issued to card assembly.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_materials_water`
 - Sources: `eu-pef-2021-2279`; `iec-62474-2018`
+
+#### Outputs
+
+##### Product flows
+
+###### Accepted bare PCB (`accepted_bare_pcb`)
+
+Transfer only inspected bare boards meeting the declared design and finish specification to assembly.
+
+Source basis — Process output.
+
+- Selected flow: Internal accepted bare PCB for the declared card configuration
+- Flow property / unit: Mass / `kg`
+- Amount rule: Measured accepted dry mass after fabrication yield losses
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Product-specific (`product_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_yield_waste_rework`
+- Sources: `mass-balance-identity`
 
 ##### Waste flows
 
@@ -300,31 +315,6 @@ Source basis — Accepted bare PCB mass issued to card assembly.
 - Collection protocol: `cp_water_emissions`
 - Sources: `eu-pef-2021-2279`
 
-#### Outputs
-
-##### Product flows
-
-###### Accepted bare PCB (`accepted_bare_pcb`)
-
-Transfer only inspected bare boards meeting the declared design and finish specification to assembly.
-
-Source basis — Process output.
-
-- Selected flow: Internal accepted bare PCB for the declared card configuration
-- Flow property / unit: Mass / `kg`
-- Amount rule: Measured accepted dry mass after fabrication yield losses
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_yield_waste_rework`
-- Sources: `mass-balance-identity`
-
-##### Waste flows
-
-##### Elementary flows
-
 ### Process: Semiconductor die and package fabrication (`semiconductor_package_fabrication`)
 
 #### Inputs
@@ -347,6 +337,27 @@ Source basis — Accepted package mass or count issued to card assembly, reconci
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_materials_water`
 - Sources: `itu-t-l1410-2024`; `eu-pef-2021-2279`
+
+#### Outputs
+
+##### Product flows
+
+###### Accepted semiconductor packages (`accepted_semiconductor_packages`)
+
+Transfer tested packages by model and package technology to card assembly.
+
+Source basis — Process output.
+
+- Selected flow: Internal accepted semiconductor packages for the declared card configuration
+- Flow property / unit: Mass / `kg`; retain count
+- Amount rule: Accepted package mass after fabrication and test yield losses
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Product-specific (`product_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_yield_waste_rework`
+- Sources: `mass-balance-identity`
 
 ##### Waste flows
 
@@ -385,31 +396,6 @@ Source basis — Accepted package mass or count issued to card assembly, reconci
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_emissions`
 - Sources: `eu-pef-2021-2279`
-
-#### Outputs
-
-##### Product flows
-
-###### Accepted semiconductor packages (`accepted_semiconductor_packages`)
-
-Transfer tested packages by model and package technology to card assembly.
-
-Source basis — Process output.
-
-- Selected flow: Internal accepted semiconductor packages for the declared card configuration
-- Flow property / unit: Mass / `kg`; retain count
-- Amount rule: Accepted package mass after fabrication and test yield losses
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_yield_waste_rework`
-- Sources: `mass-balance-identity`
-
-##### Waste flows
-
-##### Elementary flows
 
 ### Process: Printed board assembly (`printed_board_assembly`)
 
@@ -451,6 +437,27 @@ Source basis — Accepted assembled PCBA mass.
 - Collection protocol: `cp_process_materials_water`
 - Sources: `ipc-jstd001j-a610j-2024`; `eu-pef-2021-2279`
 
+#### Outputs
+
+##### Product flows
+
+###### Accepted assembled PCBA (`accepted_assembled_pcba`)
+
+Transfer inspected PCB assemblies to final mechanical integration.
+
+Source basis — Process output.
+
+- Selected flow: Internal accepted assembled PCBA
+- Flow property / unit: Mass / `kg`
+- Amount rule: Measured accepted mass after assembly rejects and unrecoverable losses
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Product-specific (`product_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_yield_waste_rework`
+- Sources: `ipc-jstd001j-a610j-2024`
+
 ##### Waste flows
 
 ###### Assembly scrap and spent materials (`pcba_assembly_waste`)
@@ -488,31 +495,6 @@ Source basis — Accepted assembled PCBA mass.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_emissions`
 - Sources: `ipc-jstd001j-a610j-2024`
-
-#### Outputs
-
-##### Product flows
-
-###### Accepted assembled PCBA (`accepted_assembled_pcba`)
-
-Transfer inspected PCB assemblies to final mechanical integration.
-
-Source basis — Process output.
-
-- Selected flow: Internal accepted assembled PCBA
-- Flow property / unit: Mass / `kg`
-- Amount rule: Measured accepted mass after assembly rejects and unrecoverable losses
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_yield_waste_rework`
-- Sources: `ipc-jstd001j-a610j-2024`
-
-##### Waste flows
-
-##### Elementary flows
 
 ### Process: Thermal, mechanical and interface assembly (`thermal_mechanical_interface_assembly`)
 
@@ -554,27 +536,6 @@ Source basis — Mechanically complete card mass.
 - Collection protocol: `cp_process_materials_water`
 - Sources: `eu-pef-2021-2279`
 
-##### Waste flows
-
-###### Mechanical assembly waste (`final_assembly_waste`)
-
-Record rejected cooling parts, brackets, connectors, modules, fasteners, liners and other assembly residues by destination.
-
-Source basis — Mechanically complete card mass.
-
-- Selected flow: Site-specific waste flows selected by material and destination
-- Flow property / unit: Mass / `kg`
-- Amount rule: Weighed or documented waste after recoverable parts and rework are accounted for
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_yield_waste_rework`
-- Sources: `mass-balance-identity`
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -598,7 +559,22 @@ Source basis — Process output.
 
 ##### Waste flows
 
-##### Elementary flows
+###### Mechanical assembly waste (`final_assembly_waste`)
+
+Record rejected cooling parts, brackets, connectors, modules, fasteners, liners and other assembly residues by destination.
+
+Source basis — Mechanically complete card mass.
+
+- Selected flow: Site-specific waste flows selected by material and destination
+- Flow property / unit: Mass / `kg`
+- Amount rule: Weighed or documented waste after recoverable parts and rework are accounted for
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_yield_waste_rework`
+- Sources: `mass-balance-identity`
 
 ### Process: Firmware loading, functional test and acceptance (`firmware_test_and_acceptance`)
 
@@ -623,27 +599,6 @@ Source basis — Accepted finished card mass.
 - Collection protocol: `cp_test_acceptance`
 - Sources: `ipc-jstd001j-a610j-2024`; `eu-pef-2021-2279`
 
-##### Waste flows
-
-###### Unrecoverable test rejects (`test_reject_waste`)
-
-Record only units and components that leave internal rework as waste; reworked cards remain internal and their extra energy and materials stay in the process inventory.
-
-Source basis — Accepted finished card mass.
-
-- Selected flow: Site-specific rejected-card or component waste flow selected by material and destination
-- Flow property / unit: Mass / `kg`
-- Amount rule: Weighed unrecoverable rejects after rework disposition
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_yield_waste_rework`
-- Sources: `ipc-jstd001j-a610j-2024`
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -667,7 +622,22 @@ Source basis — Process output.
 
 ##### Waste flows
 
-##### Elementary flows
+###### Unrecoverable test rejects (`test_reject_waste`)
+
+Record only units and components that leave internal rework as waste; reworked cards remain internal and their extra energy and materials stay in the process inventory.
+
+Source basis — Accepted finished card mass.
+
+- Selected flow: Site-specific rejected-card or component waste flow selected by material and destination
+- Flow property / unit: Mass / `kg`
+- Amount rule: Weighed unrecoverable rejects after rework disposition
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_yield_waste_rework`
+- Sources: `ipc-jstd001j-a610j-2024`
 
 ### Process: Packaging and factory-gate dispatch (`packaging_and_dispatch`)
 
@@ -689,25 +659,6 @@ Record accepted card mass and every detachable antistatic bag, tray, cushion, ca
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `eu-pef-2021-2279`
-
-##### Waste flows
-
-###### Packaging trim and damaged packaging (`packaging_waste`)
-
-Record packaging waste by material and destination.
-
-- Selected flow: Site-specific packaging waste flows selected by material and destination
-- Flow property / unit: Mass / `kg`
-- Amount rule: Weighed or stock-balanced packaging loss
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_packaging`
-- Sources: `mass-balance-identity`
-
-##### Elementary flows
 
 #### Outputs
 
@@ -742,7 +693,20 @@ Output measurement — Fixed normalization output of `1 kg` net accepted card; d
 
 ##### Waste flows
 
-##### Elementary flows
+###### Packaging trim and damaged packaging (`packaging_waste`)
+
+Record packaging waste by material and destination.
+
+- Selected flow: Site-specific packaging waste flows selected by material and destination
+- Flow property / unit: Mass / `kg`
+- Amount rule: Weighed or stock-balanced packaging loss
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_packaging`
+- Sources: `mass-balance-identity`
 
 ## 7. Allocation and Co-product Handling
 

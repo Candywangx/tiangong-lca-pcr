@@ -129,25 +129,6 @@ Record metered or allocated electricity, fuel, steam, or refrigeration service u
 - Collection protocol: `cp_energy_and_fuel`
 - Sources: `eu-fdm-bat-2019-2031`
 
-##### Waste flows
-
-###### Rejected or spilled dairy material (`receipt_dairy_rejects`)
-
-Record rejected lots, spills, and line-clearance dairy material by destination without netting them against accepted input.
-
-- Selected flow: Buffalo dairy reject or spill to declared recovery, treatment, or disposal
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Weighed or mass-balance-derived quantity by incident and destination
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_coproduct_waste_mass`
-- Sources: `eu-fdm-bat-2019-2031`
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -171,7 +152,20 @@ Source basis — per receipt batch and per 1 kg net reference product.
 
 ##### Waste flows
 
-##### Elementary flows
+###### Rejected or spilled dairy material (`receipt_dairy_rejects`)
+
+Record rejected lots, spills, and line-clearance dairy material by destination without netting them against accepted input.
+
+- Selected flow: Buffalo dairy reject or spill to declared recovery, treatment, or disposal
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weighed or mass-balance-derived quantity by incident and destination
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_coproduct_waste_mass`
+- Sources: `eu-fdm-bat-2019-2031`
 
 ### Process: Fat Separation and Standardisation (`fat_separation_standardisation`)
 
@@ -651,6 +645,10 @@ Record segregated process, cleaning, cooling, and sanitary wastewater streams by
 - Collection protocol: `cp_direct_emissions_effluent`
 - Sources: `eu-fdm-bat-2019-2031`
 
+#### Outputs
+
+##### Waste flows
+
 ###### Treatment sludge and separated residues (`treatment_residues`)
 
 Record wastewater-treatment sludge, screenings, recovered fat, and other separated residues by wet or dry basis and destination.
@@ -665,14 +663,6 @@ Record wastewater-treatment sludge, screenings, recovered fat, and other separat
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_waste_mass`
 - Sources: `eu-fdm-bat-2019-2031`
-
-##### Elementary flows
-
-#### Outputs
-
-##### Product flows
-
-##### Waste flows
 
 ##### Elementary flows
 

@@ -237,35 +237,6 @@ Source basis — per 1 kg mixed dough and then per reference flow.
   - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Waste flows
-
-###### Ingredient spills and unrecovered dough-preparation waste (`dough_preparation_waste`)
-
-Record material that leaves the process without internal rework as waste and identify its treatment route.
-
-Source basis — per 1 kg mixed dough.
-
-- Selected flow: Organic food-production waste; Tiangong UUID unresolved
-- Flow property / unit: Mass / kg
-- Amount rule: measured disposed or externally recovered mass
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_outputs_rework_and_waste`
-- Sources: `eu-jrc-fdm-bref-2019`
-- Range: Provisional preparation-waste screening estimate
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 0.10
-  - Unit: kg/kg mixed dough
-  - Basis: waste leaving dough preparation per kg mixed dough
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -297,7 +268,30 @@ Source basis — per dough batch.
 
 ##### Waste flows
 
-##### Elementary flows
+###### Ingredient spills and unrecovered dough-preparation waste (`dough_preparation_waste`)
+
+Record material that leaves the process without internal rework as waste and identify its treatment route.
+
+Source basis — per 1 kg mixed dough.
+
+- Selected flow: Organic food-production waste; Tiangong UUID unresolved
+- Flow property / unit: Mass / kg
+- Amount rule: measured disposed or externally recovered mass
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_outputs_rework_and_waste`
+- Sources: `eu-jrc-fdm-bref-2019`
+- Range: Provisional preparation-waste screening estimate
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0
+  - Upper: 0.10
+  - Unit: kg/kg mixed dough
+  - Basis: waste leaving dough preparation per kg mixed dough
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: Piece forming and tunnel-oven baking (`forming_and_baking`)
 

@@ -155,6 +155,27 @@ Calculation — submetered electricity or allocated meter total under `calc_shar
 - Collection protocol: `cp_process_energy`
 - Sources:
 
+#### Outputs
+
+##### Product flows
+
+###### Accepted electronic assembly (`electronic_assembly_output`)
+
+Record accepted subassembly mass transferred to integration, including incorporated consumables.
+
+Source basis — per kg accepted electronic assembly output.
+
+- Selected flow: Accepted electronic and power-stage assembly
+- Flow property / unit: Mass / kg
+- Amount rule: measured accepted output mass
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Product-specific (`product_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_output_and_rework`
+- Sources:
+
 ##### Waste flows
 
 ###### Electronic rejects, solder dross and spent consumables (`electronic_waste`)
@@ -192,31 +213,6 @@ Source basis — per kg accepted electronic assembly output.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
 - Sources:
-
-#### Outputs
-
-##### Product flows
-
-###### Accepted electronic assembly (`electronic_assembly_output`)
-
-Record accepted subassembly mass transferred to integration, including incorporated consumables.
-
-Source basis — per kg accepted electronic assembly output.
-
-- Selected flow: Accepted electronic and power-stage assembly
-- Flow property / unit: Mass / kg
-- Amount rule: measured accepted output mass
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_output_and_rework`
-- Sources:
-
-##### Waste flows
-
-##### Elementary flows
 
 ### Process: Magnetic-component and winding assembly (`magnetic_component_assembly`)
 
@@ -258,6 +254,27 @@ Calculation — submetered electricity or allocated meter total under `calc_shar
 - Collection protocol: `cp_process_energy`
 - Sources:
 
+#### Outputs
+
+##### Product flows
+
+###### Accepted magnetic assembly (`magnetic_assembly_output`)
+
+Record accepted winding/core assembly mass transferred to integration.
+
+Source basis — per kg accepted magnetic assembly output.
+
+- Selected flow: Accepted magnetic component assembly
+- Flow property / unit: Mass / kg
+- Amount rule: measured accepted output mass
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Product-specific (`product_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_output_and_rework`
+- Sources:
+
 ##### Waste flows
 
 ###### Conductor, core and insulation waste (`magnetic_waste`)
@@ -295,31 +312,6 @@ Source basis — per kg accepted magnetic assembly output.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
 - Sources:
-
-#### Outputs
-
-##### Product flows
-
-###### Accepted magnetic assembly (`magnetic_assembly_output`)
-
-Record accepted winding/core assembly mass transferred to integration.
-
-Source basis — per kg accepted magnetic assembly output.
-
-- Selected flow: Accepted magnetic component assembly
-- Flow property / unit: Mass / kg
-- Amount rule: measured accepted output mass
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_output_and_rework`
-- Sources:
-
-##### Waste flows
-
-##### Elementary flows
 
 ### Process: Mechanical, insulation and thermal integration (`mechanical_thermal_integration`)
 
@@ -378,6 +370,27 @@ Calculation — submetered electricity or allocated meter total under `calc_shar
 - Collection protocol: `cp_process_energy`
 - Sources:
 
+#### Outputs
+
+##### Product flows
+
+###### Integrated unit ready for final test (`integrated_unit_output`)
+
+Record accepted integrated unit mass before final configuration, test and packaging.
+
+Source basis — per kg integrated unit output.
+
+- Selected flow: Integrated ballast, converter or inductor unit
+- Flow property / unit: Mass / kg
+- Amount rule: measured accepted output mass
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Product-specific (`product_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_output_and_rework`
+- Sources:
+
 ##### Waste flows
 
 ###### Integration scrap and spent coolant (`integration_waste`)
@@ -415,31 +428,6 @@ Source basis — per kg integrated unit output.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
 - Sources:
-
-#### Outputs
-
-##### Product flows
-
-###### Integrated unit ready for final test (`integrated_unit_output`)
-
-Record accepted integrated unit mass before final configuration, test and packaging.
-
-Source basis — per kg integrated unit output.
-
-- Selected flow: Integrated ballast, converter or inductor unit
-- Flow property / unit: Mass / kg
-- Amount rule: measured accepted output mass
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_output_and_rework`
-- Sources:
-
-##### Waste flows
-
-##### Elementary flows
 
 ### Process: Final assembly, configuration, testing and packaging (`final_test_packaging`)
 
@@ -492,40 +480,6 @@ Record primary and secondary packaging, labels and manuals separately from the n
 - Collection protocol: `cp_packaging`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
 
-##### Waste flows
-
-###### Test rejects and packaging waste (`final_stage_waste`)
-
-Record nonconforming units, replaced parts and packaging waste by rework or treatment destination.
-
-- Selected flow: Final-stage waste, declared fraction
-- Flow property / unit: Mass / kg
-- Amount rule: measured waste leaving the process, excluding documented rework returned to a named process
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_output_and_rework`
-- Sources:
-
-##### Elementary flows
-
-###### Direct test releases (`test_direct_emissions`)
-
-Record coolant, refrigerant, gas or other direct releases caused by testing; document non-applicability when the test route has no direct release mechanism.
-
-- Selected flow: Declared elementary emission by substance and compartment
-- Flow property / unit: Mass / kg
-- Amount rule: measured release assigned to final testing
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_and_emissions`
-- Sources:
-
 #### Outputs
 
 ##### Product flows
@@ -564,7 +518,37 @@ Record electricity exported from bidirectional testing only when separately mete
 
 ##### Waste flows
 
+###### Test rejects and packaging waste (`final_stage_waste`)
+
+Record nonconforming units, replaced parts and packaging waste by rework or treatment destination.
+
+- Selected flow: Final-stage waste, declared fraction
+- Flow property / unit: Mass / kg
+- Amount rule: measured waste leaving the process, excluding documented rework returned to a named process
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_output_and_rework`
+- Sources:
+
 ##### Elementary flows
+
+###### Direct test releases (`test_direct_emissions`)
+
+Record coolant, refrigerant, gas or other direct releases caused by testing; document non-applicability when the test route has no direct release mechanism.
+
+- Selected flow: Declared elementary emission by substance and compartment
+- Flow property / unit: Mass / kg
+- Amount rule: measured release assigned to final testing
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_and_emissions`
+- Sources:
 
 ## 7. Allocation and Co-product Handling
 

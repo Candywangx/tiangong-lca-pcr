@@ -189,32 +189,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_harvest_collection_and_landing_records`
 - 来源：`fao-sponge-production`, `martinangeli-commercial-sponges-2022`
 
-##### Waste flows
-
-###### 受损海绵、非目标物料和上岸残余物 (`damaged_sponges_non_target_material_and_landing_residues`)
-
-此行记录在声明的过程和系统边界内选定的交换。
-
-原始记录基准　每个采收航次或上岸批次，并在归一化后每 1,000 kg 可销售参考产品。
-
-- 选定流：Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`；路线特定受损海绵、剔除海绵、非目标物料、组织残余物、废水和处置流按场址记录选择
-- 流属性/单位：质量、体积或件数 / kg、m3 或 item
-- 数量规则：计量剔除或受损海绵、非目标物料、残余物质量、去向、处置路线、回收路线和受纳环境
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_reject_residue_and_discharge_records`
-- 数量范围：上岸残余物暂定筛选估计
-  - 范围角色：QA 校验（`qa_guardrail`）
-  - 下限：0
-  - 上限：10
-  - 单位：kg residue/kg accepted landed sponge
-  - 基准：采收和上岸阶段剔除物、受损海绵、组织和残余物的宽泛检查
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
-
 #### Outputs
 
 ##### Product flows
@@ -241,6 +215,32 @@ sync_with: pcr.en-US.md
   - 单位：kg accepted landed sponge/kg marketable product
   - 基准：清洗和干燥前上岸至可销售产品质量平衡的宽泛检查
   - 基准类型：参考流（`reference_flow`）
+  - 证据类型：推理估算（`reasoned_estimate`）
+
+##### Waste flows
+
+###### 卸货废弃残余物（`landing_discarded_biomass`）
+
+逐批按物料记录数量、原因及去向。仅计离开本工序的废物，排除内部回用及单独销售的产品。
+
+原始记录基准　每个采收航次或上岸批次，并在归一化后每 1,000 kg 可销售参考产品。
+
+- 选定流：卸货废弃残余物
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：将废弃非目标物与剔除生物质分别称量。保留物种、数量、兼捕去向与卸货记录。排除活体放归及自然沥水。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_reject_residue_and_discharge_records`
+- 数量范围：上岸残余物暂定筛选估计
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：10
+  - 单位：kg residue/kg accepted landed sponge
+  - 基准：采收和上岸阶段剔除物、受损海绵、组织和残余物的宽泛检查
+  - 基准类型：过程输出（`process_output`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
 ### Process: 初级整理、干燥和包装出货 (`primary_preparation_drying_and_packout`)
@@ -364,32 +364,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_preparation_packaging_and_storage_records`
 - 来源：`fao-sponge-production`
 
-##### Waste flows
-
-###### 修剪残余物、清洗水和包装废物 (`trimming_residues_wash_water_and_packaging_waste`)
-
-此行记录在声明的过程和系统边界内选定的交换。
-
-原始记录基准　每 1,000 kg 可销售参考产品。
-
-- 选定流：Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`；路线特定修剪残余物、组织残余物、清洗水、化学浴液、废水、包装废物和处置流按场址记录选择
-- 流属性/单位：质量或体积 / kg、L 或 m3
-- 数量规则：计量修剪残余物、清洗水、废浴液、废水、包装废物、处置路线、回收路线和受纳环境
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_reject_residue_and_discharge_records`
-- 数量范围：初级整理残余物 QA 校验
-  - 范围角色：QA 校验（`qa_guardrail`）
-  - 下限：0
-  - 上限：10
-  - 单位：kg or m3/kg marketable product
-  - 基准：剔除、修剪、清洗水、废浴液、包装废物和残余物的宽泛检查
-  - 基准类型：参考流（`reference_flow`）
-  - 证据类型：推理估算（`reasoned_estimate`）
-
 #### Outputs
 
 ##### Product flows
@@ -416,6 +390,58 @@ sync_with: pcr.en-US.md
   - 基准：固定参考流输出
   - 基准类型：参考流（`reference_flow`）
   - 证据类型：身份引用（`identity_reference`）
+
+##### Waste flows
+
+###### 处理工序废弃剔除物（`packout_discarded_biomass`）
+
+逐批按物料记录数量、原因及去向。仅计离开本工序的废物，排除内部回用及单独销售的产品。
+
+初级整理残余物 QA 校验（QA 校验（`qa_guardrail`））仅用于整组核对，范围为 0 至 10 kg or m3/kg marketable product。适用基准为剔除、修剪、清洗水、废浴液、包装废物和残余物的宽泛检查（参考流（`reference_flow`）），依据为推理估算（`reasoned_estimate`）。不同量纲分开核对，不得将整组范围重复套用于单项。
+
+原始记录基准　每 1,000 kg 可销售参考产品。
+
+- 选定流：处理工序废弃剔除物
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按组分称量废弃生物质。按适用情况分列剔除物、死亡物、修整残余和壳料，保留数量，核对操作损失，扣除已销售副产品。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_reject_residue_and_discharge_records`
+
+###### 转交处理的废水（`packout_wastewater_transfer`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　每 1,000 kg 可销售参考产品。
+
+- 选定流：转交处理的废水
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：按计量体积或有凭证的水平衡计量，扣除回流、留存和已分流部分。放血水、融冰水及沥水仅在收集时计入。直接排放按物质和受纳区室另列。衔接质量流须有交接时的实测密度。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_reject_residue_and_discharge_records`
+
+###### 废弃包装材料（`packout_discarded_packaging`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　每 1,000 kg 可销售参考产品。
+
+- 选定流：废弃包装材料
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：在废弃点按材料和处理去向称量废包装，扣除内容物、周转物及前一阶段已计入的包装。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_reject_residue_and_discharge_records`
 
 ### Process: 交付到声明边界 (`delivery_to_declared_gate`)
 

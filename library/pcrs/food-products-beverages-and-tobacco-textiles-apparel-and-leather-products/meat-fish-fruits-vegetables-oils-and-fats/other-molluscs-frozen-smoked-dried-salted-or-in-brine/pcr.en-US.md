@@ -316,30 +316,6 @@ Record primary, secondary, and route-attributable tertiary packaging by material
 
 ##### Waste flows
 
-##### Elementary flows
-
-###### Refrigerant released (`refrigerant_release`)
-
-Include attributable refrigerant leakage when mechanical refrigeration is within the foreground.
-
-- Selected flow: Refrigerant emission, substance-specific
-- Flow property / unit: Mass / kg
-- Amount rule: service-log mass balance allocated by documented operating driver
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_frozen_route_records`
-- Range: Provisional screening estimate, applicable only when leakage is attributable
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 0.01
-  - Unit: kg/kg qualifying frozen product
-  - Basis: substance-specific foreground refrigerant release
-  - Basis kind: Reference flow (`reference_flow`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
 #### Outputs
 
 ##### Product flows
@@ -365,6 +341,28 @@ Use this quantity only for final release on the matching route. Select the appli
 ##### Waste flows
 
 ##### Elementary flows
+
+###### Refrigerant released (`refrigerant_release`)
+
+Include attributable refrigerant leakage when mechanical refrigeration is within the foreground.
+
+- Selected flow: Refrigerant emission, substance-specific
+- Flow property / unit: Mass / kg
+- Amount rule: service-log mass balance allocated by documented operating driver
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Technology-specific (`technology_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_frozen_route_records`
+- Range: Provisional screening estimate, applicable only when leakage is attributable
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0
+  - Upper: 0.01
+  - Unit: kg/kg qualifying frozen product
+  - Basis: substance-specific foreground refrigerant release
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: Smoke or dry and finish product (`smoke_or_dry_product`)
 

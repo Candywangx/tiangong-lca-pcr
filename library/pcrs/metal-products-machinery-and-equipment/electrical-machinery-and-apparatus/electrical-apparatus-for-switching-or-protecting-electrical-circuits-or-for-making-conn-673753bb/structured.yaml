@@ -209,6 +209,30 @@ process_inventory:
                 evidence_kind: "collected_record"
                 source_ids: []
       waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: prepared_parts_output
+          role: "Prepared parts transferred to assembly"
+          name: "Product-specific internal intermediate flow; UUID not prescribed"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the measured mass of conforming in-house prepared parts transferred to the assembly process, disaggregated by the material and component families needed to reconcile the BOM. Source basis — per measured prepared-part output."
+          amount:
+            expression: "Measured accepted transfer mass"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bom_materials
+              source_ids: []
+            ranges: []
+      waste:
         - row_id: preparation_scrap
           role: "Segregated preparation scrap and treatment outputs"
           name: "Composition- and treatment-specific waste flow selected from the current Tiangong flow library"
@@ -235,30 +259,6 @@ process_inventory:
                 basis_kind: "reference_flow"
                 evidence_kind: "collected_record"
                 source_ids: []
-      elementary:
-        []
-    outputs:
-      product:
-        - row_id: prepared_parts_output
-          role: "Prepared parts transferred to assembly"
-          name: "Product-specific internal intermediate flow; UUID not prescribed"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Record the measured mass of conforming in-house prepared parts transferred to the assembly process, disaggregated by the material and component families needed to reconcile the BOM. Source basis — per measured prepared-part output."
-          amount:
-            expression: "Measured accepted transfer mass"
-            value_mode: "foreground_record"
-            specificity: "product_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_bom_materials
-              source_ids: []
-            ranges: []
-      waste:
-        []
       elementary:
         []
   - id: assembly_sealing
@@ -347,6 +347,30 @@ process_inventory:
                 evidence_kind: "collected_record"
                 source_ids: []
       waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: test_ready_apparatus
+          role: "Test-ready assembled apparatus"
+          name: "Product-specific internal intermediate flow; UUID not prescribed"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the measured net mass of assembled apparatus transferred to factory testing, together with the model, configuration, technology, and serial or batch identity. Source basis — per measured test-ready apparatus output."
+          amount:
+            expression: "Measured accepted transfer mass"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_product_output_mass
+              source_ids: []
+            ranges: []
+      waste:
         - row_id: assembly_waste
           role: "Assembly rejects and spent auxiliaries"
           name: "Composition- and treatment-specific waste flow"
@@ -373,30 +397,6 @@ process_inventory:
                 basis_kind: "reference_flow"
                 evidence_kind: "collected_record"
                 source_ids: []
-      elementary:
-        []
-    outputs:
-      product:
-        - row_id: test_ready_apparatus
-          role: "Test-ready assembled apparatus"
-          name: "Product-specific internal intermediate flow; UUID not prescribed"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Record the measured net mass of assembled apparatus transferred to factory testing, together with the model, configuration, technology, and serial or batch identity. Source basis — per measured test-ready apparatus output."
-          amount:
-            expression: "Measured accepted transfer mass"
-            value_mode: "foreground_record"
-            specificity: "product_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_product_output_mass
-              source_ids: []
-            ranges: []
-      waste:
-        []
       elementary:
         - row_id: assembly_medium_release
           role: "Insulating or interruption medium released during assembly and charging"
@@ -956,7 +956,7 @@ data_sources:
     used_for: "Goal/scope, inventory, allocation, interpretation, reporting, and critical-review framework"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f8c473acd8adb9f4c362d6d50c9d691250e7528326fd6a8000e6e5d0d575ab21"
+  source_sha256: "sha256:b4fc84c31152d8724152f31730b9096019dd63e53f81cf45ec15159bbc7e2cd9"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8489"
@@ -1007,16 +1007,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37230"
+    - unit_id: "normative_37168"
       family: "allocation"
       span:
         start:
-          offset: 37230
-          line: 612
+          offset: 37168
+          line: 606
           column: 1
         end:
-          offset: 38654
-          line: 621
+          offset: 38592
+          line: 615
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | Multi-product production lines | First avoid allocation by subdividing metered processes and tracing model-, line-, batch-, test-cell-, and medium-handling records. | `iso-14044-2006` |\n| `allocation_physical_then_other` | Unavoidable shared utilities and operations | When subdivision is not possible, use a documented causal physical driver such as machine time, test duration, processed mass, number of operations, or measured medium throughput. Use another relationship only when a physical relationship is not defensible, and disclose the rationale and sensitivity. | `iso-14044-2006` |\n| `allocation_recycling` | Scrap, recovered medium, returned parts, and recycling credits | Keep gross input, internal return, external recovery, treatment transfer, and any substitution credit separate. State the selected recycling or end-of-life method and do not credit the same recovered material or medium twice. | `iso-14044-2006`; `iec-62271-4-2022` |\n| `allocation_medium_losses` | Insulating or interruption medium balance | Attribute measured and residual medium releases to the operation and reporting period in which they occur. Do not allocate an unexplained mass-balance residual away from the foreground system or to the delivered product. | `us-epa-40-cfr-98-subpart-ss` |\n\n"
       headings:
@@ -1035,12 +1035,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37230
-              line: 612
+              offset: 37168
+              line: 606
               column: 1
             end:
-              offset: 37270
-              line: 612
+              offset: 37208
+              line: 606
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1055,16 +1055,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51470"
+    - unit_id: "normative_51408"
       family: "validation"
       span:
         start:
-          offset: 51470
-          line: 658
+          offset: 51408
+          line: 652
           column: 1
         end:
-          offset: 55185
-          line: 673
+          offset: 55123
+          line: 667
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_category_boundary` | Product identity | Confirm that the product is individual switching/protection/connection apparatus rated above 1 000 V. Reject complete equipped switchgear/controlgear assemblies, cabinets, low-voltage apparatus, empty housings, conductors/cables, transformers, and installation services. | `iec-62271-1-2017-amd1-2021`; `iec-62271-200-2021-amd1-2024` |\n| `validate_reference_identity` | Reference flow | Require product flow UUID `cf33015b-81bb-4bdf-8080-72e23c262f73`, Mass property UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, unit kg, and exactly 1 kg normalized net product output. |  |\n| `validate_rated_characteristics` | Required qualifiers | Require rated voltage above 1 000 V and the apparatus-applicable current, making/breaking, short-circuit withstand, insulation, frequency, and endurance declarations. A missing applicable rating is an error; an inapplicable field requires a reason. | `iec-62271-1-2017-amd1-2021`; `iec-62271-100-2021-amd1-2024`; `iec-62271-102-2018-amd1-2022` |\n| `validate_material_disclosure` | BOM and mass balance | Require separate contact and conductor material identities and masses, insulation/interruption medium, structural material families, electronics/mechanisms, net product mass, wastes, returns, and stock changes. Reject an unspecified single total as complete BOM evidence. | `iec-ts-62271-320-2025` |\n| `validate_medium_and_leakage` | Gas- or liquid-filled technology | Require medium identity/composition, opening and closing stock, acquisitions, charge, contained delivered mass, transfers to supplier/recycling/destruction, measured releases, residual calculation, seal design, and leak-test or monitoring basis. For non-fillable technology require an explicit `not_applicable` reason. | `iec-62271-4-2022`; `us-epa-40-cfr-98-subpart-ss` |\n| `validate_life_and_maintenance` | Downstream scenario readiness | Require designed service life, mechanical/electrical endurance or operating-cycle basis, maintenance schedule and scope, replaceable parts, medium top-up and leakage basis where applicable, and recovery/disassembly instruction. Reject performance comparisons that use mass alone while these descriptors differ or are missing. | `iec-ts-62271-320-2025`; `iec-62271-4-2022` |\n| `validate_process_completeness` | Foreground inventory | Require assembly/sealing, factory testing, packing/dispatch, any controlled parts preparation, all measured utilities, rejects/wastes, direct releases, and linked upstream datasets. Reconcile product, BOM, waste, medium, and stock records for the declared period. | `iso-14044-2006`; `us-epa-40-cfr-98-subpart-ss` |\n| `validate_allocation` | Shared processes and recycling | Require subdivision or a documented causal allocation driver, separately reported recycling/recovery transfers, and no double credit. Report any non-physical allocation and sensitivity. | `iso-14044-2006` |\n| `validate_market_rules` | Jurisdiction-specific use | When the dataset claims EU market applicability, validate current Regulation (EU) 2024/573 medium identity/GWP, charge, leakage label or monitoring, commissioning class/date, and derogation documentation. Otherwise label the check skipped rather than applying EU rules globally. | `eu-regulation-2024-573` |\n| `validate_source_traceability` | Evidence and data quality | Require source ids for external method rules and retain calibration, BOM, test, medium-balance, maintenance, allocation, proxy, and dataset-version evidence sufficient for independent reproduction. | `iso-14044-2006` |\n\n"
       headings:
@@ -1083,12 +1083,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51470
-              line: 658
+              offset: 51408
+              line: 652
               column: 1
             end:
-              offset: 51492
-              line: 658
+              offset: 51430
+              line: 652
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1185,184 +1185,184 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_37230"
+      unit_id: "normative_37168"
       source_span:
         start:
-          offset: 37343
-          line: 616
+          offset: 37281
+          line: 610
           column: 1
         end:
-          offset: 37557
-          line: 616
+          offset: 37495
+          line: 610
           column: 215
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_then_other"
       identity_kind: "explicit"
-      unit_id: "normative_37230"
+      unit_id: "normative_37168"
       source_span:
         start:
-          offset: 37558
-          line: 617
+          offset: 37496
+          line: 611
           column: 1
         end:
-          offset: 37963
-          line: 617
+          offset: 37901
+          line: 611
           column: 406
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_37230"
+      unit_id: "normative_37168"
       source_span:
         start:
-          offset: 37964
-          line: 618
+          offset: 37902
+          line: 612
           column: 1
         end:
-          offset: 38322
-          line: 618
+          offset: 38260
+          line: 612
           column: 359
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_medium_losses"
       identity_kind: "explicit"
-      unit_id: "normative_37230"
+      unit_id: "normative_37168"
       source_span:
         start:
-          offset: 38323
-          line: 619
+          offset: 38261
+          line: 613
           column: 1
         end:
-          offset: 38652
-          line: 619
+          offset: 38590
+          line: 613
           column: 330
     - pointer: "/validation_rules/0"
       rule_id: "validate_category_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_51470"
+      unit_id: "normative_51408"
       source_span:
         start:
-          offset: 51565
-          line: 662
+          offset: 51503
+          line: 656
           column: 1
         end:
-          offset: 51952
-          line: 662
+          offset: 51890
+          line: 656
           column: 388
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_51470"
+      unit_id: "normative_51408"
       source_span:
         start:
-          offset: 51953
-          line: 663
+          offset: 51891
+          line: 657
           column: 1
         end:
-          offset: 52249
-          line: 663
+          offset: 52187
+          line: 657
           column: 297
     - pointer: "/validation_rules/2"
       rule_id: "validate_rated_characteristics"
       identity_kind: "explicit"
-      unit_id: "normative_51470"
+      unit_id: "normative_51408"
       source_span:
         start:
-          offset: 52250
-          line: 664
+          offset: 52188
+          line: 658
           column: 1
         end:
-          offset: 52654
-          line: 664
+          offset: 52592
+          line: 658
           column: 405
     - pointer: "/validation_rules/3"
       rule_id: "validate_material_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_51470"
+      unit_id: "normative_51408"
       source_span:
         start:
-          offset: 52655
-          line: 665
+          offset: 52593
+          line: 659
           column: 1
         end:
-          offset: 53012
-          line: 665
+          offset: 52950
+          line: 659
           column: 358
     - pointer: "/validation_rules/4"
       rule_id: "validate_medium_and_leakage"
       identity_kind: "explicit"
-      unit_id: "normative_51470"
+      unit_id: "normative_51408"
       source_span:
         start:
-          offset: 53013
-          line: 666
+          offset: 52951
+          line: 660
           column: 1
         end:
-          offset: 53454
-          line: 666
+          offset: 53392
+          line: 660
           column: 442
     - pointer: "/validation_rules/5"
       rule_id: "validate_life_and_maintenance"
       identity_kind: "explicit"
-      unit_id: "normative_51470"
+      unit_id: "normative_51408"
       source_span:
         start:
-          offset: 53455
-          line: 667
+          offset: 53393
+          line: 661
           column: 1
         end:
-          offset: 53896
-          line: 667
+          offset: 53834
+          line: 661
           column: 442
     - pointer: "/validation_rules/6"
       rule_id: "validate_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_51470"
+      unit_id: "normative_51408"
       source_span:
         start:
-          offset: 53897
-          line: 668
+          offset: 53835
+          line: 662
           column: 1
         end:
-          offset: 54271
-          line: 668
+          offset: 54209
+          line: 662
           column: 375
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_51470"
+      unit_id: "normative_51408"
       source_span:
         start:
-          offset: 54272
-          line: 669
+          offset: 54210
+          line: 663
           column: 1
         end:
-          offset: 54537
-          line: 669
+          offset: 54475
+          line: 663
           column: 266
     - pointer: "/validation_rules/8"
       rule_id: "validate_market_rules"
       identity_kind: "explicit"
-      unit_id: "normative_51470"
+      unit_id: "normative_51408"
       source_span:
         start:
-          offset: 54538
-          line: 670
+          offset: 54476
+          line: 664
           column: 1
         end:
-          offset: 54901
-          line: 670
+          offset: 54839
+          line: 664
           column: 364
     - pointer: "/validation_rules/9"
       rule_id: "validate_source_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_51470"
+      unit_id: "normative_51408"
       source_span:
         start:
-          offset: 54902
-          line: 671
+          offset: 54840
+          line: 665
           column: 1
         end:
-          offset: 55183
-          line: 671
+          offset: 55121
+          line: 665
           column: 282
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1463,27 +1463,27 @@ normative_context:
           column: 398
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37230"
+      unit_id: "normative_37168"
       source_span:
         start:
-          offset: 37230
-          line: 612
+          offset: 37168
+          line: 606
           column: 1
         end:
-          offset: 37270
-          line: 612
+          offset: 37208
+          line: 606
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51470"
+      unit_id: "normative_51408"
       source_span:
         start:
-          offset: 51470
-          line: 658
+          offset: 51408
+          line: 652
           column: 1
         end:
-          offset: 51492
-          line: 658
+          offset: 51430
+          line: 652
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1492,5 +1492,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f8c473acd8adb9f4c362d6d50c9d691250e7528326fd6a8000e6e5d0d575ab21"
-  generated_content_sha256: "sha256:fef36ce9a6485962a0aa85ebb5cd59688637140f343823044cccfcf54dbadbfc"
+    sha256: "sha256:b4fc84c31152d8724152f31730b9096019dd63e53f81cf45ec15159bbc7e2cd9"
+  generated_content_sha256: "sha256:d0102b345fb07f008687b6b6eaf7a76670fdc99ea416b1f7be2d3303bfea0084"

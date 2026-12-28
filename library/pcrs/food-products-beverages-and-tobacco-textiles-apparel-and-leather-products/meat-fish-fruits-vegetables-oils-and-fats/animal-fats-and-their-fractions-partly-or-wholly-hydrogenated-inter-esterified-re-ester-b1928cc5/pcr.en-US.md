@@ -237,13 +237,15 @@ Source basis — per 1,000 kg conforming final product.
 
 ###### Conditioning wastewater (`conditioning_wastewater`)
 
+Select a separate route-specific flow for other treatment routes or direct releases.
+
 Record discharged water by treatment destination and preserve pollutant measurements; do not equate water intake with wastewater without a water balance.
 
 Source basis — per 1,000 kg conforming final product.
 
 - Selected flow: Wastewater `bc2cd1d5-69d5-42d7-818f-38a69ebb18ef`
-- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
-- Amount rule: metered discharge or documented water balance, separated by on-site and off-site treatment route
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Report untreated wastewater by destination before secondary or tertiary treatment. Use weighed kg or discharge volume (m3) × measured density (kg/m3) for the same stream and period. Retain pollutant data and check the water balance. Apply the volume screen only to the original m3.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -385,10 +387,6 @@ Source basis — per 1,000 kg hydrogenated intermediate.
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Waste flows
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -417,17 +415,15 @@ Source basis — per 1,000 kg hydrogenated intermediate.
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Waste flows
+###### Spent catalyst transferred as recovered material (`spent_hydrogenation_catalyst_recovery`)
 
-###### Spent hydrogenation catalyst (`spent_hydrogenation_catalyst`)
-
-Record recovered catalyst as a product output only when it is transferred for verified recovery; otherwise select the correct waste-flow identity and treatment route.
+Separate destinations at handover. Count each fraction once.
 
 Source basis — per 1,000 kg hydrogenated intermediate.
 
 - Selected flow: Spent catalyst `234379c3-585e-479e-8512-d647e4be69a2`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured recovered or discarded catalyst plus catalyst retained in filter media, reconciled with fresh and reused catalyst
+- Amount rule: Weigh only catalyst transferred as a product for documented recovery. Exclude catalyst still in use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -435,15 +431,27 @@ Source basis — per 1,000 kg hydrogenated intermediate.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydrogenation_records`
 - Sources: `ec-jrc-fdm-bref-2019`
-- Range: Catalyst recovery and loss QA ceiling
-  - Range role: QA guardrail (`qa_guardrail`)
-  - Lower: 0
-  - Upper: 10
-  - Unit: kg
-  - Basis: per 1,000 kg hydrogenated intermediate for the nickel-catalysed technique described by the source
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: External source (`external_source`)
-  - Sources: `ec-jrc-fdm-bref-2019`
+
+##### Waste flows
+
+###### Discarded hydrogenation catalyst for treatment (`spent_hydrogenation_catalyst`)
+
+Separate destinations at handover. Count each fraction once.
+
+Catalyst recovery and loss QA ceiling (QA guardrail (`qa_guardrail`)) applies to the group only. Check 0 to 10 kg on the following basis — per 1,000 kg hydrogenated intermediate for the nickel-catalysed technique described by the source (Process output (`process_output`)). Evidence comes from External source (`external_source`). Keep unlike units separate and do not assign the group range to each exchange. `ec-jrc-fdm-bref-2019`
+
+Source basis — per 1,000 kg hydrogenated intermediate.
+
+- Selected flow: Discarded hydrogenation catalyst for treatment
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Measure discarded catalyst, including catalyst retained in filter media only once. Reconcile discarded, recovered and reused fractions against fresh inputs.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Technology-specific (`technology_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_hydrogenation_records`
+- Sources: `ec-jrc-fdm-bref-2019`
 
 ##### Elementary flows
 
@@ -664,13 +672,15 @@ Source basis — per 1,000 kg route-modified intermediate.
 
 ###### Modification wastewater (`non_hydrogenation_wastewater`)
 
+Select a separate route-specific flow for other treatment routes or direct releases.
+
 Separate aqueous catalyst-inactivation streams, cleaning water, and vacuum-system wastewater when their treatment differs.
 
 Source basis — per 1,000 kg route-modified intermediate.
 
 - Selected flow: Wastewater `bc2cd1d5-69d5-42d7-818f-38a69ebb18ef`
-- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
-- Amount rule: metered discharge or documented water balance, with treatment route and key pollutant measurements
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Report untreated wastewater by destination before secondary or tertiary treatment. Use weighed kg or discharge volume (m3) × measured density (kg/m3) for the same stream and period. Retain pollutant data and check the water balance. Apply the volume screen only to the original m3.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -884,13 +894,15 @@ Source basis — per 1,000 kg conforming final product.
 
 ###### Finishing wastewater (`finishing_wastewater`)
 
+Select a separate route-specific flow for other treatment routes or direct releases.
+
 Record condensate or wastewater from vacuum, washing, or cleaning by treatment route and preserve COD or other applicable pollutant measurements.
 
 Source basis — per 1,000 kg conforming final product.
 
 - Selected flow: Wastewater `bc2cd1d5-69d5-42d7-818f-38a69ebb18ef`
-- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
-- Amount rule: metered discharge or documented water balance, separated by treatment route
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Report untreated wastewater by destination before secondary or tertiary treatment. Use weighed kg or discharge volume (m3) × measured density (kg/m3) for the same stream and period. Retain pollutant data and check the water balance. Apply the volume screen only to the original m3.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -927,10 +939,10 @@ Source basis — per 1,000 kg conforming final product.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_feedstock_records` | `feedstock_receipt_conditioning` | source fat, utilities, conditioned intermediate, residues, wastewater | weighbridge, tank, meter, batch, supplier, laboratory, and waste-shipment records | lot id; species/source-fat family; supplier; rendering/refining status; grade; opening/closing inventory; gross/tare/net mass; moisture; impurities; electricity; water; conditioned output; residues; wastewater; timestamps | calibrated scales and tanks, utility meters, supplier documents, laboratory results, and signed waste records. reconcile inventory and batch transfers; normalize by conforming final-product mass; keep unlike species, grades, or routes separate | kg; kWh; MJ; m3 | each lot and batch; utility meters at least monthly or per campaign | complete representative campaign and the declared reporting period | all receipt, storage, and conditioning equipment in the foreground facility | per 1 kg reference flow | calibration status; meter coverage; supplier traceability; lab method; inventory reconciliation; missing-data log |
+| `cp_feedstock_records` | `feedstock_receipt_conditioning` | source fat, utilities, conditioned intermediate, residues, wastewater | weighbridge, tank, meter, batch, supplier, laboratory, and waste-shipment records | lot id; species/source-fat family; supplier; rendering/refining status; grade; opening/closing inventory; gross/tare/net mass; moisture; impurities; electricity; water; conditioned output; residues; wastewater; timestamps, wastewater mass or volume, measured stream density and water mass fraction, sampling conditions and treatment destination | calibrated scales and tanks, utility meters, supplier documents, laboratory results, and signed waste records. reconcile inventory and batch transfers; normalize by conforming final-product mass; keep unlike species, grades, or routes separate | kg; kWh; MJ; m3, density in kg/m3 | each lot and batch; utility meters at least monthly or per campaign | complete representative campaign and the declared reporting period | all receipt, storage, and conditioning equipment in the foreground facility | per 1 kg reference flow | calibration status; meter coverage; supplier traceability; lab method; inventory reconciliation; missing-data log |
 | `cp_hydrogenation_records` | `hydrogenation` | fat feed, hydrogen, catalyst, electricity, steam, intermediate, spent catalyst, and vented hydrogen | batch sheet, gas meter, cylinder or tank inventory, catalyst issue/return, utility meter, product test, recovery and waste records | batch id; feed mass and quality; hydrogen opening/purchase/closing/recovery/vent; catalyst composition and active content; fresh/reused/recovered mass; kWh; steam state and mass; output mass and quality; spent catalyst; timestamps | calibrated mass and gas measurement, inventory reconciliation, batch control system, utility meters, laboratory results, and shipment records. calculate net hydrogen and catalyst use; reconcile mass and hydrogen balance; normalize by hydrogenated intermediate and final product | kg; kWh; MJ | every batch with monthly or campaign reconciliation | complete representative hydrogenation campaign and declared reporting period | all hydrogenation reactors, gas systems, separation, and directly controlled utilities | per 1 kg reference flow | meter calibration; gas purity record; catalyst certificate; batch genealogy; product analysis; balance residual and investigation |
-| `cp_non_hydrogenation_records` | `non_hydrogenation_modification` | fat and co-feed, route reagent, enzyme or catalyst, utilities, intermediate, residue, and wastewater | batch sheet, material issue/return, utility meter, enzyme-bed or reactor log, lab, recovery and waste records | route id; feed and co-feed mass; catalyst/enzyme/reagent identity, concentration and mass; reuse and recovery; kWh; steam; water; output mass and quality; residue; wastewater; timestamps | calibrated scales and meters, batch control records, supplier certificates, laboratory tests, and shipment records. keep routes separate; calculate net reagent use and route yield; normalize by route output and final product | kg; kWh; MJ; m3 | every batch with monthly or campaign reconciliation | complete representative route campaign and declared reporting period | each chemically or enzymatically distinct route in the foreground facility | per 1 kg reference flow | calibration; supplier certificate; route conditions; enzyme activity where applicable; lab method; mass-balance residual |
-| `cp_finishing_records` | `finishing_and_dispatch` | intermediate, bleaching earth, utilities, reference product, co-products, filter media, wastewater, and quality | tank and batch records, filter and deodoriser logs, material issue, utility meter, lab release, shipment and waste records | intermediate mass; inventory; bleaching-earth or filter-aid mass; kWh; steam state and mass; wastewater; condensate; filter residue; recovered fraction; final product net mass; grade; route; quality results; delivery state; timestamps | calibrated scales, tanks and meters, process logs, laboratory release records, dispatch documents, and signed waste records. count only conforming output as reference product; reconcile inputs, outputs, recycle, residues, inventory, and wastewater; normalize to 1,000 kg | kg; kWh; MJ; m3 | every batch and shipment with monthly or campaign reconciliation | complete representative finishing campaign and declared reporting period | all finishing, storage, forming, and bulk dispatch equipment inside the boundary | per 1 kg reference flow | calibration; batch genealogy; lab release; dispatch mass; treatment destination; balance residual and corrective action |
+| `cp_non_hydrogenation_records` | `non_hydrogenation_modification` | fat and co-feed, route reagent, enzyme or catalyst, utilities, intermediate, residue, and wastewater | batch sheet, material issue/return, utility meter, enzyme-bed or reactor log, lab, recovery and waste records | route id; feed and co-feed mass; catalyst/enzyme/reagent identity, concentration and mass; reuse and recovery; kWh; steam; water; output mass and quality; residue; wastewater; timestamps, wastewater mass or volume, measured stream density and water mass fraction, sampling conditions and treatment destination | calibrated scales and meters, batch control records, supplier certificates, laboratory tests, and shipment records. keep routes separate; calculate net reagent use and route yield; normalize by route output and final product | kg; kWh; MJ; m3, density in kg/m3 | every batch with monthly or campaign reconciliation | complete representative route campaign and declared reporting period | each chemically or enzymatically distinct route in the foreground facility | per 1 kg reference flow | calibration; supplier certificate; route conditions; enzyme activity where applicable; lab method; mass-balance residual |
+| `cp_finishing_records` | `finishing_and_dispatch` | intermediate, bleaching earth, utilities, reference product, co-products, filter media, wastewater, and quality | tank and batch records, filter and deodoriser logs, material issue, utility meter, lab release, shipment and waste records | intermediate mass; inventory; bleaching-earth or filter-aid mass; kWh; steam state and mass; wastewater; condensate; filter residue; recovered fraction; final product net mass; grade; route; quality results; delivery state; timestamps, wastewater mass or volume, measured stream density and water mass fraction, sampling conditions and treatment destination | calibrated scales, tanks and meters, process logs, laboratory release records, dispatch documents, and signed waste records. count only conforming output as reference product; reconcile inputs, outputs, recycle, residues, inventory, and wastewater; normalize to 1,000 kg | kg; kWh; MJ; m3, density in kg/m3 | every batch and shipment with monthly or campaign reconciliation | complete representative finishing campaign and declared reporting period | all finishing, storage, forming, and bulk dispatch equipment inside the boundary | per 1 kg reference flow | calibration; batch genealogy; lab release; dispatch mass; treatment destination; balance residual and corrective action |
 
 ### Calculation Rules
 
@@ -942,7 +954,7 @@ Source basis — per 1,000 kg conforming final product.
 | `calc_hydrogen_balance` | hydrogenation | hydrogen consumed or unaccounted = opening inventory + purchases - closing inventory - recovered hydrogen - measured transfers - measured vent; investigate unexplained residual | hydrogen inventory; purchases; recovery; transfer; vent measurements | hydrogen use, release, and balance residual | `ec-jrc-fdm-bref-2019` |
 | `calc_shared_utility` | shared electricity, steam, heat, water, vacuum, and treatment | use direct metering first; if unavailable, allocate only by a documented relevant physical driver and report the basis and sensitivity | facility utility total; direct meter data; operating time; throughput; equipment duty | product-attributed utility amount | `eu-environmental-footprint-2021-2279` |
 | `calc_steam_energy` | steam inputs | calculate useful heat from steam and condensate enthalpy at declared pressure and temperature; do not substitute steam mass for energy | steam mass; pressure; temperature; condensate state and return | useful heat in MJ and retained steam mass record |  |
-| `calc_water_balance` | each water-using process | water input = discharged wastewater + evaporation + water in products and residues + inventory change + documented losses; retain recirculation separately | water intake; discharge; evaporation; product/residue water; inventory; recycle | water balance and unexplained residual | `ec-jrc-fdm-bref-2019` |
+| `calc_water_balance` | each water-using process | water input = water in discharged wastewater (stream mass × measured water mass fraction) + evaporation + water in products and residues + inventory change + documented losses; retain recirculation separately | water intake; discharge; evaporation; product/residue water; inventory; recycle | water balance and unexplained residual | `ec-jrc-fdm-bref-2019` |
 | `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 | `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
 

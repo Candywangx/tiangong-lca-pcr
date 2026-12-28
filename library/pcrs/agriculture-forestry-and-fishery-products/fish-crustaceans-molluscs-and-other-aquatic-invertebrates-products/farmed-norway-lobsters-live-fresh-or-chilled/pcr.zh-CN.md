@@ -132,15 +132,17 @@ sync_with: pcr.en-US.md
   - 基准类型：过程输出（`process_output`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
-###### 育苗活饵、Artemia、贻贝、虾和起始饲料（`hatchery_live_feed_and_starter_feed`）
+###### 配合开口饲料（`nursery_fry_feed`）
 
-本行覆盖强化 Artemia、活饵、贻贝或虾块、配合起始饲料、亲体饲料和类似育苗或中间培育饲料。
+保留批次、物种、生命阶段及领用记录。扣除退回量，每项饲料只计一次。
+
+暂定育苗饲料筛选估计（默认估计（`default_estimate`））仅用于整组核对，范围为 0 至 5000 kg or feed-unit/1,000 kg marketable product。适用基准为相对市场化输出的宽泛首轮育苗和中间培育饲料投入（过程输出（`process_output`）），依据为推理估算（`reasoned_estimate`）。不同量纲分开核对，不得将整组范围重复套用于单项。
 
 原始记录基准　每个育苗或中间培育批次，并在归一化后折算到每 1,000 kg 市场化参考产品。
 
-- 选定流：Fry feed `3b09065d-9675-4dad-8d0e-1035b5cca324`; Fresh bait `40685ba7-0e7f-41bc-92b0-cec9e6696f19`; other hatchery or nursery feed selected from site records
-- 流属性/单位：Mass, volume, or count / kg, g, L, cyst count, or item
-- 数量规则：按批次、生命阶段和湿基/干基/按投喂基准实测饲料或活饵数量
+- 选定流：鱼苗饲料 `3b09065d-9675-4dad-8d0e-1035b5cca324`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：仅在物种和生长阶段适配时称量鱼苗饲料。亲体饲料与其他配方分列。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -148,14 +150,40 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feed_records`
 - 来源：`nephrops-hatchery-handbook-2019`, `nephrops-larval-diet-1998`, `nephrops-feed-consumption-2015`
-- 数量范围：暂定育苗饲料筛选估计
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：5000
-  - 单位：kg or feed-unit/1,000 kg marketable product
-  - 基准：相对市场化输出的宽泛首轮育苗和中间培育饲料投入
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
+
+###### 育苗鲜饵（`nursery_bait`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　每个育苗或中间培育批次，并在归一化后折算到每 1,000 kg 市场化参考产品。
+
+- 选定流：新鲜饵料 `40685ba7-0e7f-41bc-92b0-cec9e6696f19`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按物种和含水基准称量育苗鲜饵，排除冷冻饵料和活饵。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_feed_records`
+- 来源：`nephrops-hatchery-handbook-2019`, `nephrops-larval-diet-1998`, `nephrops-feed-consumption-2015`
+
+###### 育苗活饵（`nursery_live_feed`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　每个育苗或中间培育批次，并在归一化后折算到每 1,000 kg 市场化参考产品。
+
+- 选定流：育苗活饵
+- 流属性/单位：质量、体积或数量 / kg、L 或个
+- 数量规则：按物种和交付状态记录丰年虫等活饵。未取得同批实测换算依据时，卵囊数量、体积与质量分开记录。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_feed_records`
+- 来源：`nephrops-hatchery-handbook-2019`, `nephrops-larval-diet-1998`, `nephrops-feed-consumption-2015`
 
 ###### 育苗和中间培育用水（`hatchery_nursery_water`）
 
@@ -209,32 +237,6 @@ sync_with: pcr.en-US.md
   - 基准类型：过程输出（`process_output`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
-##### 废物流
-
-###### 育苗死亡、蜕壳、污泥和培养残留（`hatchery_mortalities_molts_sludge_and_culture_residue`）
-
-本行记录场内育苗或中间培育中的亲体死亡、幼体、后期幼体、剔除幼虾、蜕壳、壳、饲料残留、污泥、生物滤池固体和剔除苗种。
-
-原始记录基准　每个育苗或中间培育批次，并在归一化后折算到每 1,000 kg 市场化参考产品。
-
-- 选定流：Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`; Nephrops mortality, shell, molt, and other organic aquaculture residue remain site-specific waste-flow selections
-- 流属性/单位：Mass or count / kg or item
-- 数量规则：实测死亡数量、残留质量、污泥、剔除苗种以及处置或回收路径
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mortality_molt_residue_and_sludge_records`
-- 数量范围：暂定育苗残留筛选估计
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：2
-  - 单位：kg residue/kg accepted juveniles or postlarvae
-  - 基准：相对可用幼虾或后期幼体的宽泛首轮残留或死亡质量
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
-
 ##### 基本流
 
 育苗和中间培育不设置默认基本输入。只有在已选择 Tiangong 身份并明确场址范围时，才加入场址特定海水取用、水体排放、直接制冷剂损失或土地/海域占用流。
@@ -268,21 +270,59 @@ sync_with: pcr.en-US.md
   - 证据类型：方法公式（`method_formula`）
   - 来源：`nephrops-hatchery-handbook-2019`
 
+##### 废物流
+
+###### 育苗废弃生物质（`nursery_discarded_biomass`）
+
+逐批按物料记录数量、原因及去向。仅计离开本工序的废物，排除内部回用及单独销售的产品。
+
+暂定育苗残留筛选估计（默认估计（`default_estimate`））仅用于整组核对，范围为 0 至 2 kg residue/kg accepted juveniles or postlarvae。适用基准为相对可用幼虾或后期幼体的宽泛首轮残留或死亡质量（过程输出（`process_output`）），依据为推理估算（`reasoned_estimate`）。不同量纲分开核对，不得将整组范围重复套用于单项。
+
+原始记录基准　每个育苗或中间培育批次，并在归一化后折算到每 1,000 kg 市场化参考产品。
+
+- 选定流：育苗废弃生物质
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：分别记录死亡数量、剔除苗种及收集的蜕壳等残留物。按组分采用实测湿质量或有凭证的批次数量折算系数。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_mortality_molt_residue_and_sludge_records`
+
+###### 分离的处理污泥（`nursery_removed_sludge`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　每个育苗或中间培育批次，并在归一化后折算到每 1,000 kg 市场化参考产品。
+
+- 选定流：污泥 `725c8f6e-7975-4155-a250-1f95ef70c508`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：仅称量实际分离并交接的半固态水处理污泥，注明含固率，扣除已计入废水或生物质的残余。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_mortality_molt_residue_and_sludge_records`
+
 ### 过程：养成与洞穴基质管理（`growout_and_burrow_husbandry`）
 
 #### 输入
 
 ##### 产品流
 
-###### 养成饲料、饵料、自然觅食支持和补充物（`growout_feed_bait_natural_foraging_and_supplements`）
+###### 养成配合饲料（`growout_feed`）
 
-本行记录养成或隔间系统中的添加饲料、饵料、贻贝或鱼类饲料、配合饲料、补充物和自然觅食证明。
+保留批次、物种、生命阶段及领用记录。扣除退回量，每项饲料只计一次。记录自然摄食、存栏、养殖单元和期间，零投喂须有证据。饲料损失另记。
+
+暂定养成饲料筛选估计（默认估计（`default_estimate`））仅用于整组核对，范围为 0 至 10000 kg feed/1,000 kg marketable product。适用基准为宽泛首轮添加饲料投入；只有保留自然觅食系统证据时才可取零（过程输出（`process_output`）），依据为推理估算（`reasoned_estimate`）。不同量纲分开核对，不得将整组范围重复套用于单项。
 
 原始记录基准　按养成批次，并在归一化后折算到每 1,000 kg 市场化参考产品。
 
-- 选定流：Fry feed `3b09065d-9675-4dad-8d0e-1035b5cca324`; Fresh bait `40685ba7-0e7f-41bc-92b0-cec9e6696f19`; other Nephrops grow-out feed selected from site records
-- 流属性/单位：Mass or service basis / kg, g, item, or compartment-month
-- 数量规则：按批次实测饲料或饵料数量；若主张零添加饲料，则保留隔间、投放和暴露记录
+- 选定流：养成配合饲料
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按配方、水分及养殖批次称量各外购日粮，扣除开口料。药饵分列，全价料已含组分不得重复计入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -290,14 +330,40 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feed_records`
 - 来源：`nephrops-feed-consumption-2015`, `nephrops-hatchery-handbook-2019`, `asc-farm-standard-2025`
-- 数量范围：暂定养成饲料筛选估计
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：10000
-  - 单位：kg feed/1,000 kg marketable product
-  - 基准：宽泛首轮添加饲料投入；只有保留自然觅食系统证据时才可取零
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
+
+###### 养成鲜饵（`growout_bait`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　按养成批次，并在归一化后折算到每 1,000 kg 市场化参考产品。
+
+- 选定流：养成鲜饵
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按物种和供应状态称量鲜饵，冷冻饵和活饵分列。仅凭育苗饵料记录无法确认养成阶段适配。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_feed_records`
+- 来源：`nephrops-feed-consumption-2015`, `nephrops-hatchery-handbook-2019`, `asc-farm-standard-2025`
+
+###### 单独供应的饲料补充剂（`growout_supplement`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　按养成批次，并在归一化后折算到每 1,000 kg 市场化参考产品。
+
+- 选定流：单独供应的饲料补充剂
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按制剂及批次称量补充剂或添加剂净投入，扣除饲料供应商已含组分。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_feed_records`
+- 来源：`nephrops-feed-consumption-2015`, `nephrops-hatchery-handbook-2019`, `asc-farm-standard-2025`
 
 ###### 沉积物基质、洞穴遮蔽物和隔间（`sediment_substrate_burrow_shelters_and_compartments`）
 
@@ -404,60 +470,6 @@ sync_with: pcr.en-US.md
   - 基准类型：过程输出（`process_output`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
-##### 废物流
-
-###### 养成死亡、蜕壳、壳、污泥和残留（`growout_mortalities_molts_shells_sludge_and_residues`）
-
-本行记录死亡、淘汰个体、蜕壳、壳、未食饲料、废弃基质、污泥、去除的生物污损和其他有机残留。
-
-原始记录基准　按养成批次，并在归一化后折算到每 1,000 kg 市场化参考产品。
-
-- 选定流：Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`; Nephrops mortality, molt, shell, substrate, and organic aquaculture residue remain site-specific waste-flow selections
-- 流属性/单位：Mass or count / kg or item
-- 数量规则：实测死亡数量、残留质量、污泥、废弃基质、淘汰个体以及处置或回收路径
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mortality_molt_residue_and_sludge_records`
-- 来源：`asc-farm-standard-2025`, `nephrops-hatchery-handbook-2019`
-- 数量范围：暂定养成残留筛选估计
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：5
-  - 单位：kg residue/kg marketable product
-  - 基准：相对市场化输出的宽泛首轮死亡、蜕壳、污泥、废弃基质和残留质量
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
-
-##### 基本流
-
-###### 直接水体排放和逃逸（`direct_waterborne_emissions_and_escapes`）
-
-本行记录直接排入环境的营养盐、悬浮固体、处理残留和已知逃逸。
-
-原始记录基准　每 1,000 kg 市场化参考产品。
-
-- 选定流：Site-specific waterborne emission or escape flow selected from foreground records
-- 流属性/单位：Mass, count, or concentration-load / kg, g, item, or kg nutrient
-- 数量规则：根据水质记录、排放体积、处理记录、已知逃逸数量和质量平衡校验实测或计算负荷
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：由采集记录计算（`calculated_from_collection`）
-- 采集协议：`cp_water_temperature_salinity_and_discharge_records`
-- 来源：`asc-farm-standard-2025`
-- 数量范围：暂定直接释放筛选估计
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：500
-  - 单位：kg released material/1,000 kg marketable product
-  - 基准：宽泛首轮直接水体释放、固体、营养盐或残留负荷
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
-
 #### 输出
 
 ##### 产品流
@@ -487,21 +499,88 @@ sync_with: pcr.en-US.md
   - 证据类型：方法公式（`method_formula`）
   - 来源：`mass-balance-identity`
 
+##### 废物流
+
+###### 养成清除残余物（`growout_discarded_biomass`）
+
+逐批按物料记录数量、原因及去向。仅计离开本工序的废物，排除内部回用及单独销售的产品。
+
+暂定养成残留筛选估计（默认估计（`default_estimate`））仅用于整组核对，范围为 0 至 5 kg residue/kg marketable product。适用基准为相对市场化输出的宽泛首轮死亡、蜕壳、污泥、废弃基质和残留质量（过程输出（`process_output`）），依据为推理估算（`reasoned_estimate`）。不同量纲分开核对，不得将整组范围重复套用于单项。
+
+原始记录基准　按养成批次，并在归一化后折算到每 1,000 kg 市场化参考产品。
+
+- 选定流：养成清除残余物
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：分别称量收集的死亡物、残饵及其他清除的生物质。按适用情况保留贝壳、蜕壳、生物附着物、死亡数量及去向记录。逃逸及未收集损失与外送废物分开记录。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_mortality_molt_residue_and_sludge_records`
+- 来源：`asc-farm-standard-2025`, `nephrops-hatchery-handbook-2019`
+
+###### 分离的处理污泥（`growout_removed_sludge`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　按养成批次，并在归一化后折算到每 1,000 kg 市场化参考产品。
+
+- 选定流：污泥 `725c8f6e-7975-4155-a250-1f95ef70c508`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：仅称量实际分离并交接的半固态水处理污泥，注明含固率，扣除已计入废水或生物质的残余。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_mortality_molt_residue_and_sludge_records`
+- 来源：`asc-farm-standard-2025`, `nephrops-hatchery-handbook-2019`
+
+##### 基本流
+
+###### 直接水体排放和逃逸（`direct_waterborne_emissions_and_escapes`）
+
+本行记录直接排入环境的营养盐、悬浮固体、处理残留和已知逃逸。
+
+原始记录基准　每 1,000 kg 市场化参考产品。
+
+- 选定流：Site-specific waterborne emission or escape flow selected from foreground records
+- 流属性/单位：Mass, count, or concentration-load / kg, g, item, or kg nutrient
+- 数量规则：根据水质记录、排放体积、处理记录、已知逃逸数量和质量平衡校验实测或计算负荷
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_water_temperature_salinity_and_discharge_records`
+- 来源：`asc-farm-standard-2025`
+- 数量范围：暂定直接释放筛选估计
+  - 范围角色：默认估计（`default_estimate`）
+  - 下限：0
+  - 上限：500
+  - 单位：kg released material/1,000 kg marketable product
+  - 基准：宽泛首轮直接水体释放、固体、营养盐或残留负荷
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
+
 ### 过程：采收、活体暂养、冷藏与包装出货（`harvest_live_holding_chilling_and_packout`）
 
 #### 输入
 
 ##### 产品流
 
-###### 暂养水、冰、氧气和包装（`holding_water_ice_oxygen_and_packaging`）
+###### 供应的处理工艺用水（`packout_water`）
 
-本行记录活体暂养水、冷藏冰、氧气、捆扎带、周转箱、箱、内衬、保温容器、标签和托盘。
+按本次作业核对实测或分配的领用量。服务方已包含的物资不得重复计入直接采购。
+
+暂定包装出货材料筛选估计（默认估计（`default_estimate`））仅用于整组核对，范围为 0 至 1000 kg material or water/1,000 kg marketable product。适用基准为宽泛首轮暂养水、冰、氧气和包装投入（参考流（`reference_flow`）），依据为推理估算（`reasoned_estimate`）。不同量纲分开核对，不得将整组范围重复套用于单项。
 
 原始记录基准　每 1,000 kg 市场化参考产品。
 
-- 选定流：Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`; Packaging materials, unspecified `7336a8ee-9e4d-49a6-9fe5-ce285f613245`; ice, oxygen, bands, and live-pack materials selected from site records
-- 流属性/单位：Mass, volume, gas volume, or item count / kg, m3, L, m3 gas, or item
-- 数量规则：实测材料、水、冰、氧气和包装数量，并保留复用、皮重和产品基准
+- 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：计量新增处理工艺水，按记录温度下的密度折算质量。扣除循环水，海水与直接取水分列。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -509,14 +588,57 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_live_holding_and_chilling_records`
 - 来源：`asc-farm-standard-2025`
-- 数量范围：暂定包装出货材料筛选估计
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：1000
-  - 单位：kg material or water/1,000 kg marketable product
-  - 基准：宽泛首轮暂养水、冰、氧气和包装投入
-  - 基准类型：参考流（`reference_flow`）
-  - 证据类型：推理估算（`reasoned_estimate`）
+
+###### 外购气态氧（`packout_oxygen`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　每 1,000 kg 市场化参考产品。
+
+- 选定流：氧气 `f804eb52-65c3-4db0-9d2d-e463b29e6e4b`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：按记录的温压计量气体体积。由 kg 换算须使用同温压下有凭证的密度。扣除曝气电耗和服务已含氧气。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_packaging_live_holding_and_chilling_records`
+- 来源：`asc-farm-standard-2025`
+
+###### 外购冷却冰（`packout_ice`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　每 1,000 kg 市场化参考产品。
+
+- 选定流：冰 `24f9f87d-3f3e-49cb-9413-c7471f5d290b`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：称量本工序新增常规工业制冷水冰，扣除来料带冰和冷却或运输服务已含冰。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_packaging_live_holding_and_chilling_records`
+- 来源：`asc-farm-standard-2025`
+
+###### 耗用包装材料（`packout_packaging`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　每 1,000 kg 市场化参考产品。
+
+- 选定流：包装材料，未指定 `7336a8ee-9e4d-49a6-9fe5-ce285f613245`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按材料记录净领用质量。仅在无法辨明初级或次级包装材质时使用未指定流。已知的绑带、箱、衬袋分列。周转箱按有凭证的周转次数和皮重另计。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_packaging_live_holding_and_chilling_records`
+- 来源：`asc-farm-standard-2025`
 
 ###### 出货处理 · 交流用电（`packout_electricity`）
 
@@ -547,32 +669,6 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel_records`
 - 来源：`asc-farm-standard-2025`
-
-##### 废物流
-
-###### 包装出货剔除、死亡、废水和使用后包装（`packout_rejects_mortalities_wastewater_and_used_packaging`）
-
-本行记录到场死亡个体、淘汰品、剔除产品、废水、融冰水、使用后捆扎带、损坏箱和未复用包装。
-
-原始记录基准　每 1,000 kg 市场化参考产品。
-
-- 选定流：Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`; packaging materials, wastewater, Norway lobster rejects, and organic residue selected from site records
-- 流属性/单位：Mass, volume, or count / kg, m3, or item
-- 数量规则：实测剔除质量或数量、废水体积、使用后包装质量以及处置或回收路径
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mortality_molt_residue_and_sludge_records`
-- 数量范围：暂定包装出货废物筛选估计
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：2
-  - 单位：kg waste/kg marketable product
-  - 基准：宽泛首轮剔除、废水固体和使用后包装质量
-  - 基准类型：参考流（`reference_flow`）
-  - 证据类型：推理估算（`reasoned_estimate`）
 
 ##### 基本流
 
@@ -607,6 +703,58 @@ sync_with: pcr.en-US.md
   - 证据类型：方法公式（`method_formula`）
   - 来源：`mass-balance-identity`
 
+##### 废物流
+
+###### 处理工序废弃剔除物（`packout_discarded_biomass`）
+
+逐批按物料记录数量、原因及去向。仅计离开本工序的废物，排除内部回用及单独销售的产品。
+
+暂定包装出货废物筛选估计（默认估计（`default_estimate`））仅用于整组核对，范围为 0 至 2 kg waste/kg marketable product。适用基准为宽泛首轮剔除、废水固体和使用后包装质量（参考流（`reference_flow`）），依据为推理估算（`reasoned_estimate`）。不同量纲分开核对，不得将整组范围重复套用于单项。
+
+原始记录基准　每 1,000 kg 市场化参考产品。
+
+- 选定流：处理工序废弃剔除物
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按组分称量废弃生物质。按适用情况分列剔除物、死亡物、修整残余和壳料，保留数量，核对操作损失，扣除已销售副产品。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_mortality_molt_residue_and_sludge_records`
+
+###### 转交处理的废水（`packout_wastewater_transfer`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　每 1,000 kg 市场化参考产品。
+
+- 选定流：转交处理的废水
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：按计量体积或有凭证的水平衡计量，扣除回流、留存和已分流部分。放血水、融冰水及沥水仅在收集时计入。直接排放按物质和受纳区室另列。衔接质量流须有交接时的实测密度。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_mortality_molt_residue_and_sludge_records`
+
+###### 废弃包装材料（`packout_discarded_packaging`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　每 1,000 kg 市场化参考产品。
+
+- 选定流：废弃包装材料
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：在废弃点按材料和处理去向称量废包装，扣除内容物、周转物及前一阶段已计入的包装。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_mortality_molt_residue_and_sludge_records`
+
 ### 过程：至声明边界交付（`delivery_to_declared_gate`）
 
 #### 输入
@@ -634,32 +782,6 @@ sync_with: pcr.en-US.md
   - 上限：5000
   - 单位：tonne-km/1,000 kg delivered product
   - 基准：宽泛首轮交付运输服务
-  - 基准类型：运输服务（`transport_service`）
-  - 证据类型：推理估算（`reasoned_estimate`）
-
-##### 废物流
-
-###### 交付死亡、拒收产品和运输残留（`delivery_mortalities_rejected_product_and_transport_residue`）
-
-当交付纳入范围时，本行记录活体运输死亡、拒收产品、溢出冰或水残留以及损坏包装。
-
-原始记录基准　每送达 1,000 kg 参考产品。
-
-- 选定流：Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`; Norway lobster mortality, rejected product, and transport residue selected from site records
-- 流属性/单位：Mass, volume, or count / kg, m3, or item
-- 数量规则：实测交付损失、死亡数量、剔除质量、残留数量以及处置或回收路径
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：路径特定（`route_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：运输服务（`transport_service`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_delivery_and_route_records`
-- 数量范围：暂定交付损失筛选估计
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：0.5
-  - 单位：kg loss/kg delivered product
-  - 基准：相对送达产品的宽泛首轮路径损失
   - 基准类型：运输服务（`transport_service`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
@@ -693,6 +815,32 @@ sync_with: pcr.en-US.md
   - 基准类型：参考流（`reference_flow`）
   - 证据类型：方法公式（`method_formula`）
   - 来源：`mass-balance-identity`
+
+##### 废物流
+
+###### 交付废弃拒收品（`delivery_discarded_biomass`）
+
+逐批按物料记录数量、原因及去向。仅计离开本工序的废物，排除内部回用及单独销售的产品。
+
+原始记录基准　每送达 1,000 kg 参考产品。
+
+- 选定流：交付废弃拒收品
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按批次和去向计量交付废弃损失。保留死亡数量、拒收原因及运输残留记录。扣除退回再售的产品。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：路径特定（`route_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：运输服务（`transport_service`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_delivery_and_route_records`
+- 数量范围：暂定交付损失筛选估计
+  - 范围角色：默认估计（`default_estimate`）
+  - 下限：0
+  - 上限：0.5
+  - 单位：kg loss/kg delivered product
+  - 基准：相对送达产品的宽泛首轮路径损失
+  - 基准类型：运输服务（`transport_service`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ## 7. 分配与共产品处理
 

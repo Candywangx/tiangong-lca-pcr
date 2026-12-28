@@ -262,25 +262,6 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
-
-###### 织造过程排放的 PM2.5（`weaving_dust_air`）
-
-当经治理后的实测 PM2.5 跨越环境边界时予以记录。其他实测粒径区间须使用独立基本流行；不得与作为废物报告的捕集粉尘重复。
-
-原始记录基准　每 kg 坯布输出。
-
-- 选定流：颗粒物 (PM2.5) `08a91e70-3ddc-11dd-9293-0050c2490048`
-- 流属性/单位：Mass / kg
-- 数量规则：实测质量流量按运行时间积分，或有记录的场址排放计算
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：基于采集计算（`calculated_from_collection`）
-- 采集协议：`cp_emissions_monitoring`
-- 来源：`eu-textiles-bat-2022`
-
 #### 输出
 
 ##### 产品流
@@ -321,6 +302,23 @@ sync_with: pcr.en-US.md
 - 来源：`eu-textiles-bat-2022`
 
 ##### 基本流
+
+###### 织造过程排放的 PM2.5（`weaving_dust_air`）
+
+当经治理后的实测 PM2.5 跨越环境边界时予以记录。其他实测粒径区间须使用独立基本流行；不得与作为废物报告的捕集粉尘重复。
+
+原始记录基准　每 kg 坯布输出。
+
+- 选定流：颗粒物 (PM2.5) `08a91e70-3ddc-11dd-9293-0050c2490048`
+- 流属性/单位：Mass / kg
+- 数量规则：实测质量流量按运行时间积分，或有记录的场址排放计算
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集计算（`calculated_from_collection`）
+- 采集协议：`cp_emissions_monitoring`
+- 来源：`eu-textiles-bat-2022`
 
 ### 过程：湿法前处理、着色和后整理（`wet_finishing`）
 

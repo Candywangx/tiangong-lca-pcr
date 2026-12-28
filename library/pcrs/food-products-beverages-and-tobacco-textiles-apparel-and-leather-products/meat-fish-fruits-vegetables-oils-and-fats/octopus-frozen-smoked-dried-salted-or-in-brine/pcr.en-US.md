@@ -558,9 +558,9 @@ natural gas in the gaseous state is recorded as one separate product flow enteri
 
 Source basis — per kg smoked octopus output.
 
-- Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured natural gas combusted for the smoked route; apply only when this fuel is used
+- Selected flow: Natural gas, gaseous `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- Amount rule: Use metered pipeline gas at the declared handover conditions. For mass records, divide kg by the measured gas density (kg/m3) at the same temperature, absolute pressure and composition. Include only fuel consumed by this route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -851,9 +851,9 @@ natural gas in the gaseous state is recorded as one separate product flow enteri
 
 Source basis — per kg dried octopus output.
 
-- Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured natural gas combusted for drying; apply only when this fuel is used
+- Selected flow: Natural gas, gaseous `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- Amount rule: Use metered pipeline gas at the declared handover conditions. For mass records, divide kg by the measured gas density (kg/m3) at the same temperature, absolute pressure and composition. Include only fuel consumed by this route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -1791,7 +1791,7 @@ Chloride, to water, declared compartment is recorded as one separate elementary 
 | `cp_smoked_route` | `smoked_route` | salt, brine, water, wood chips, electricity, steam, ash and smoke-route residues | recipes, meters, issue and stack records | lot_id; salt; brine; water; wood_species; wood_moisture; electricity; steam; ash; process_time; temperature | Reconcile each material and utility separately by lot. Do not combine smoke material, electricity, steam or fuel. | kg; kWh; hour; degree Celsius | each lot | Same period as mass balance. | Every smoking line. | per 1 kg reference flow | Approved recipe, meter calibration and material ledger. |
 | `cp_dried_route` | `dried_route` | drying electricity, steam, moisture and rejects | meters, moisture tests, dryer and batch logs | lot_id; inlet_mass; outlet_mass; inlet_moisture; outlet_moisture; electricity; steam; time; temperature; reject_mass | Meter utilities and close a moisture balance by lot. Calculate removed water from compatible moisture measurements. | kg; kWh; percent | each lot | Same period as mass balance. | Every dryer. | per 1 kg reference flow | Meter and moisture-method QA. |
 | `cp_salted_brined_route` | `salted_brined_route` | salt, water, brine and each additive | recipes, scales, meters and issue records | lot_id; route; ingredient_id; quantity; concentration; returned_quantity; reused_brine | Reconcile each ingredient and brine loop separately. Never combine additives or net discharged brine from input. | kg; percent | each lot | Same period as mass balance. | Every salting/brining line. | per 1 kg reference flow | Recipe approval and scale/meter calibration. |
-| `cp_combustion_fuels` | `smoked_route`; `dried_route` | natural gas, diesel and LPG | fuel meters, invoices, tank and cylinder ledgers | equipment_id; fuel_id; quantity; unit; stock_start; stock_end; net_calorific_value; operating_time | Reconcile each actual fuel separately to equipment and route. No generic thermal-energy or combined-fuel row. | kg; MJ | monthly with lot allocation | Same period as route production. | Every on-site combustion source. | per 1 kg reference flow | Meter, invoice and stock reconciliation. |
+| `cp_combustion_fuels` | `smoked_route`; `dried_route` | natural gas, diesel and LPG | fuel meters, invoices, tank and cylinder ledgers | equipment_id; fuel_id; quantity; unit; stock_start; stock_end; net_calorific_value; operating_time, pipeline gas volume or mass, handover temperature, absolute pressure, composition and measured density for conversion | Reconcile each actual fuel separately to equipment and route. No generic thermal-energy or combined-fuel row. | kg; MJ, gas in m3 or kg, density in kg/m3 | monthly with lot allocation | Same period as route production. | Every on-site combustion source. | per 1 kg reference flow | Meter, invoice and stock reconciliation. |
 | `cp_combustion_emissions` | `smoked_route`; `dried_route` | CO2, CH4, N2O, NOx, SO2, CO and PM2.5 | stack monitoring and fuel-specific calculations | source_id; pollutant; measured_concentration; gas_flow; fuel_quantity; factor; factor_source; control_efficiency | Prefer source-specific monitoring; otherwise use documented fuel- and equipment-specific factors. Calculate each pollutant separately after controls. | kg | monitoring campaign or monthly calculation | Same period as fuel records. | Every stack or direct smoke source. | per 1 kg reference flow | Monitoring QA, fuel specification and factor provenance. |
 | `cp_refrigerant_balance` | `frozen_route`; `packaging_storage` | each refrigerant make-up and release | refrigerant ledger and service records | equipment_id; refrigerant_id; charge_start; purchases; additions; recovery; charge_end; measured_release | Close a separate mass balance for each refrigerant identity and equipment group. Never combine refrigerants or assume R717 and R404A both apply. | kg | each service event and annual closure | Same period as product data. | Every refrigeration system. | per 1 kg reference flow | Technician records and reconciled ledger. |
 | `cp_packaging_storage` | `packaging_storage` | each packaging component, scrap, storage electricity and storage condition | BOM, issue records, packed counts, warehouse meters and logs | component_id; flow_uuid; mass; units; scrap; destination; stored_mass; temperature; start; end; electricity | Reconcile each component separately and allocate storage electricity by compatible temperature-zone mass-time. No combined packaging-material or packaging-waste row. | kg; kWh; day | each campaign and monthly | Same period as product data. | All packaging lines and storage rooms. | per 1 kg reference flow | BOM revision, stock reconciliation and temperature logs. |

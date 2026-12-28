@@ -348,34 +348,7 @@ process_inventory:
                 - asc-farm-standard-2025
             ranges: []
       waste:
-        - row_id: hatchery_mortalities_molts_sludge_and_residue
-          role: "Hatchery mortalities, molts, sludge, and residue"
-          name: "Sludge ; route-specific mortalities, molts, shells, feed residue, biofilter solids, and rejected stock selected from site records"
-          flow_type: "waste"
-          flow_ref:
-            uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
-          property_unit: "Mass or count / kg or item"
-          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization."
-          amount:
-            expression: "measured mortality count, residue mass, sludge, rejected stock, and disposal or recovery route"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_mortality_residue_and_discharge_records
-              source_ids: []
-            ranges:
-              - role: qa_guardrail
-                lower: "0"
-                upper: "5"
-                unit: "kg residue/kg accepted seed or stocked biomass"
-                basis: "broad hatchery and nursery mortality, molt, shell, sludge, and residue check"
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+        []
       elementary:
         []
     outputs:
@@ -407,7 +380,44 @@ process_inventory:
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
       waste:
-        []
+        - row_id: nursery_discarded_biomass
+          role: "Discarded hatchery biomass"
+          name: "Discarded hatchery biomass"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products. Provisional hatchery residue screening estimate (QA guardrail (qa_guardrail)) applies to the group only. Check 0 to 5 kg residue/kg accepted seed or stocked biomass on the following basis — broad hatchery and nursery mortality, molt, shell, sludge, and residue check (Process output (process_output)). Evidence comes from Reasoned estimate (reasoned_estimate). Keep unlike units separate and do not assign the group range to each exchange. Source basis — per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization."
+          amount:
+            expression: "Record mortality counts, rejected stock and collected residues such as moults separately. Use measured wet mass by fraction or documented batch-specific count-to-mass factors."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_residue_and_discharge_records
+              source_ids: []
+            ranges: []
+        - row_id: nursery_removed_sludge
+          role: "Separated treatment sludge"
+          name: "Sludge"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization."
+          amount:
+            expression: "Weigh only removed semi-solid water treatment sludge as handed over. Document solids content and exclude residues already in wastewater or biomass."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_residue_and_discharge_records
+              source_ids: []
+            ranges: []
       elementary:
         []
   - id: growout_and_fattening_husbandry
@@ -565,35 +575,7 @@ process_inventory:
                 - asc-farm-standard-2025
             ranges: []
       waste:
-        - row_id: mortalities_molts_shells_sludge_discharge_and_escapes
-          role: "Mortalities, molts, shells, sludge, discharge, and escapes"
-          name: "Sludge ; route-specific mortality, molt, shell, sludge, wastewater, and escape flow selected from site records"
-          flow_type: "waste"
-          flow_ref:
-            uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
-          property_unit: "Mass, volume, or count / kg, m3, or item"
-          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization."
-          amount:
-            expression: "measured mortality count, molt or shell mass, sludge, wastewater, escapes where relevant, disposal route, recovery route, and receiving environment"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_mortality_residue_and_discharge_records
-              source_ids:
-                - asc-farm-standard-2025
-            ranges:
-              - role: qa_guardrail
-                lower: "0"
-                upper: "5"
-                unit: "kg residue/kg marketable product"
-                basis: "broad mortality, molt, shell, sludge, discharge, and escape check"
-                basis_kind: "reference_flow"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+        []
       elementary:
         []
     outputs:
@@ -625,7 +607,65 @@ process_inventory:
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
       waste:
-        []
+        - row_id: growout_discarded_biomass
+          role: "Removed culture residues"
+          name: "Removed culture residues"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products. Provisional grow-out residue screening estimate (QA guardrail (qa_guardrail)) applies to the group only. Check 0 to 5 kg residue/kg marketable product on the following basis — broad mortality, molt, shell, sludge, discharge, and escape check (Reference flow (reference_flow)). Evidence comes from Reasoned estimate (reasoned_estimate). Keep unlike units separate and do not assign the group range to each exchange. Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization."
+          amount:
+            expression: "Weigh collected mortalities, feed residues and other removed biomass separately. Retain applicable shell, moult, biofouling, mortality count and fate records. Document escapes and uncollected losses separately from transferred waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_residue_and_discharge_records
+              source_ids:
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: growout_wastewater_transfer
+          role: "Wastewater transferred for treatment"
+          name: "Wastewater transferred for treatment"
+          flow_type: "waste"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          description: "Use only for a separately documented exchange in this process. Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization."
+          amount:
+            expression: "Use metered volume or a documented water balance excluding recirculation, retention and separately managed streams. Track bleed water, spent ice and drainage only where collected. Keep direct releases by substance and receiving compartment separate. A mass link requires measured stream density at handover."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_residue_and_discharge_records
+              source_ids:
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: growout_removed_sludge
+          role: "Separated treatment sludge"
+          name: "Sludge"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization."
+          amount:
+            expression: "Weigh only removed semi-solid water treatment sludge as handed over. Document solids content and exclude residues already in wastewater or biomass."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_residue_and_discharge_records
+              source_ids:
+                - asc-farm-standard-2025
+            ranges: []
       elementary:
         []
   - id: harvest_live_holding_chilling_and_packout
@@ -807,34 +847,7 @@ process_inventory:
                 - asc-farm-standard-2025
             ranges: []
       waste:
-        - row_id: handling_rejects_mortalities_shell_wastewater_and_packaging_waste
-          role: "Handling rejects, mortalities, shell, wastewater, and packaging waste"
-          name: "Sludge ; route-specific rejected crustaceans, mortalities, shell, wastewater, packaging waste, and residue selected from site records"
-          flow_type: "waste"
-          flow_ref:
-            uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
-          property_unit: "Mass or volume / kg or m3"
-          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per 1,000 kg marketable reference product."
-          amount:
-            expression: "measured rejected product, handling losses, mortalities, shell or molt residue, wastewater, packaging waste, disposal route, recovery route, and receiving environment"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_mortality_residue_and_discharge_records
-              source_ids: []
-            ranges:
-              - role: qa_guardrail
-                lower: "0"
-                upper: "5"
-                unit: "kg residue/kg marketable product"
-                basis: "broad reject, mortality, shell, wastewater, packaging waste, and residue check"
-                basis_kind: "reference_flow"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+        []
       elementary:
         []
     outputs:
@@ -865,7 +878,60 @@ process_inventory:
                 evidence_kind: "identity_reference"
                 source_ids: []
       waste:
-        []
+        - row_id: packout_discarded_biomass
+          role: "Discarded processing rejects"
+          name: "Discarded processing rejects"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products. Final handling residue QA guardrail (QA guardrail (qa_guardrail)) applies to the group only. Check 0 to 5 kg residue/kg marketable product on the following basis — broad reject, mortality, shell, wastewater, packaging waste, and residue check (Reference flow (reference_flow)). Evidence comes from Reasoned estimate (reasoned_estimate). Keep unlike units separate and do not assign the group range to each exchange. Source basis — per 1,000 kg marketable reference product."
+          amount:
+            expression: "Weigh discarded biomass by fraction. Keep rejects, mortalities, trimmings and shell residues separate where applicable. Retain counts and reconcile handling losses without counting marketed by-products."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_residue_and_discharge_records
+              source_ids: []
+            ranges: []
+        - row_id: packout_wastewater_transfer
+          role: "Wastewater transferred for treatment"
+          name: "Wastewater transferred for treatment"
+          flow_type: "waste"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          description: "Use only for a separately documented exchange in this process. Source basis — per 1,000 kg marketable reference product."
+          amount:
+            expression: "Use metered volume or a documented water balance excluding recirculation, retention and separately managed streams. Track bleed water, spent ice and drainage only where collected. Keep direct releases by substance and receiving compartment separate. A mass link requires measured stream density at handover."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_residue_and_discharge_records
+              source_ids: []
+            ranges: []
+        - row_id: packout_discarded_packaging
+          role: "Discarded packaging material"
+          name: "Discarded packaging material"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per 1,000 kg marketable reference product."
+          amount:
+            expression: "Weigh discarded packaging by material and treatment at the point of discard. Deduct contents, returnable items and packaging already counted at an earlier stage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_residue_and_discharge_records
+              source_ids: []
+            ranges: []
       elementary:
         []
   - id: delivery_to_declared_gate
@@ -1307,7 +1373,7 @@ data_sources:
     used_for: "normalization, allocation, stock balance, yield, and delivery calculations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d8de39475889d0515ba43384625ce394b8f018617f5686de40312f3a748dd5fe"
+  source_sha256: "sha256:92bfdc4ed09e5eced47ac7c52788dacee95b2a0709bd393d1bbedb8867db01e5"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8068"
@@ -1358,16 +1424,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50787"
+    - unit_id: "normative_55456"
       family: "allocation"
       span:
         start:
-          offset: 50787
-          line: 772
+          offset: 55456
+          line: 836
           column: 1
         end:
-          offset: 52146
-          line: 780
+          offset: 56815
+          line: 844
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| allocation_id | Applies to | Rule | Required data | Source |\n| --- | --- | --- | --- | --- |\n| `single_reference_product_default` | marketable live, fresh, or chilled other farmed crustacean output | Treat the declared reference product as the single reference product unless shells, molts, mortalities, residues, or processing outputs are intentionally recovered as co-products. | marketable mass, rejected mass, recovered co-product mass, destination, and revenue or physical relation where co-products are claimed | `mass-balance-identity` |\n| `fallback_scope_priority` | all datasets | If a more specific canonical farmed crustacean PCR exists for the species or product state, use that PCR instead of this fallback category. | species, route, product state, classification mapping, and PCR selection note | `mass-balance-identity` |\n| `shared_system_allocation` | multi-species, multi-lot, polyculture, or shared-service farms | Allocate shared stock, feed, water, electricity, fuel, oxygen, chemicals, packaging, and infrastructure by direct measurement, batch log, biomass-time, pond-time, cage-time, package count, or another declared physical driver before economic allocation. | meters, service logs, pond or cage occupancy, biomass-time, harvest mass, and allocation driver | `asc-farm-standard-2025` |\n\n"
       headings:
@@ -1386,12 +1452,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 50787
-              line: 772
+              offset: 55456
+              line: 836
               column: 1
             end:
-              offset: 50827
-              line: 772
+              offset: 55496
+              line: 836
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1406,16 +1472,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_63078"
+    - unit_id: "normative_67747"
       family: "validation"
       span:
         start:
-          offset: 63078
-          line: 815
+          offset: 67747
+          line: 879
           column: 1
         end:
-          offset: 64603
-          line: 826
+          offset: 69272
+          line: 890
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | Severity | Failure message |\n| --- | --- | --- | --- |\n| `val_reference_flow_uuid` | Require a documented match to the eligible farmed species, live, fresh or chilled condition and declared gate before linking a UUID. Refer unresolved identities for manual review. Exclude dried products and species covered by more specific PCRs. | error | Reject unverified or incompatible product flow links. |\n| `val_fallback_scope` | Dataset states why no more specific farmed crustacean PCR applies. | error | Other farmed crustaceans fallback PCR requires species and PCR-selection justification. |\n| `val_farmed_proof` | Dataset has controlled aquaculture, nursery, grow-out, or fattening evidence beyond wild capture and post-capture handling. | error | Wild capture only belongs under a wild crustacean PCR, not this farmed product PCR. |\n| `val_product_state` | Product state is live, fresh, or chilled and excludes frozen, dried, salted, brined, prepared, preserved, ornamental, or processed product. | error | Product state is outside the other farmed crustacean live, fresh, or chilled PCR scope. |\n| `val_mass_basis` | Product mass basis is declared as live, fresh, chilled, drained, ice-excluded, whole, soft-shell, molted, or another stated basis. | error | Product mass basis is missing or ambiguous. |\n| `val_structured_sync` | `structured.yaml` is regenerated from the bilingual Markdown after edits. | error | Structured projection is out of sync with authored PCR Markdown. |\n\n"
       headings:
@@ -1434,12 +1500,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 63078
-              line: 815
+              offset: 67747
+              line: 879
               column: 1
             end:
-              offset: 63100
-              line: 815
+              offset: 67769
+              line: 879
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1523,119 +1589,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50787"
+      unit_id: "normative_55456"
       source_span:
         start:
-          offset: 50924
-          line: 776
+          offset: 55593
+          line: 840
           column: 1
         end:
-          offset: 51375
-          line: 776
+          offset: 56044
+          line: 840
           column: 452
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50787"
+      unit_id: "normative_55456"
       source_span:
         start:
-          offset: 51376
-          line: 777
+          offset: 56045
+          line: 841
           column: 1
         end:
-          offset: 51668
-          line: 777
+          offset: 56337
+          line: 841
           column: 293
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50787"
+      unit_id: "normative_55456"
       source_span:
         start:
-          offset: 51669
-          line: 778
+          offset: 56338
+          line: 842
           column: 1
         end:
-          offset: 52144
-          line: 778
+          offset: 56813
+          line: 842
           column: 476
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_flow_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_63078"
+      unit_id: "normative_67747"
       source_span:
         start:
-          offset: 63176
-          line: 819
+          offset: 67845
+          line: 883
           column: 1
         end:
-          offset: 63517
-          line: 819
+          offset: 68186
+          line: 883
           column: 342
     - pointer: "/validation_rules/1"
       rule_id: "val_fallback_scope"
       identity_kind: "explicit"
-      unit_id: "normative_63078"
+      unit_id: "normative_67747"
       source_span:
         start:
-          offset: 63518
-          line: 820
+          offset: 68187
+          line: 884
           column: 1
         end:
-          offset: 63709
-          line: 820
+          offset: 68378
+          line: 884
           column: 192
     - pointer: "/validation_rules/2"
       rule_id: "val_farmed_proof"
       identity_kind: "explicit"
-      unit_id: "normative_63078"
+      unit_id: "normative_67747"
       source_span:
         start:
-          offset: 63710
-          line: 821
+          offset: 68379
+          line: 885
           column: 1
         end:
-          offset: 63952
-          line: 821
+          offset: 68621
+          line: 885
           column: 243
     - pointer: "/validation_rules/3"
       rule_id: "val_product_state"
       identity_kind: "explicit"
-      unit_id: "normative_63078"
+      unit_id: "normative_67747"
       source_span:
         start:
-          offset: 63953
-          line: 822
+          offset: 68622
+          line: 886
           column: 1
         end:
-          offset: 64216
-          line: 822
+          offset: 68885
+          line: 886
           column: 264
     - pointer: "/validation_rules/4"
       rule_id: "val_mass_basis"
       identity_kind: "explicit"
-      unit_id: "normative_63078"
+      unit_id: "normative_67747"
       source_span:
         start:
-          offset: 64217
-          line: 823
+          offset: 68886
+          line: 887
           column: 1
         end:
-          offset: 64424
-          line: 823
+          offset: 69093
+          line: 887
           column: 208
     - pointer: "/validation_rules/5"
       rule_id: "val_structured_sync"
       identity_kind: "explicit"
-      unit_id: "normative_63078"
+      unit_id: "normative_67747"
       source_span:
         start:
-          offset: 64425
-          line: 824
+          offset: 69094
+          line: 888
           column: 1
         end:
-          offset: 64601
-          line: 824
+          offset: 69270
+          line: 888
           column: 177
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1664,27 +1730,27 @@ normative_context:
           column: 421
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50787"
+      unit_id: "normative_55456"
       source_span:
         start:
-          offset: 50787
-          line: 772
+          offset: 55456
+          line: 836
           column: 1
         end:
-          offset: 50827
-          line: 772
+          offset: 55496
+          line: 836
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_63078"
+      unit_id: "normative_67747"
       source_span:
         start:
-          offset: 63078
-          line: 815
+          offset: 67747
+          line: 879
           column: 1
         end:
-          offset: 63100
-          line: 815
+          offset: 67769
+          line: 879
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1693,5 +1759,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d8de39475889d0515ba43384625ce394b8f018617f5686de40312f3a748dd5fe"
-  generated_content_sha256: "sha256:2d6d4f73ce7d2037cd14c158817b2b765bd5c8269d28bae32dbaef16f75b16ee"
+    sha256: "sha256:92bfdc4ed09e5eced47ac7c52788dacee95b2a0709bd393d1bbedb8867db01e5"
+  generated_content_sha256: "sha256:69e3cca386b7f535f51226c9aca090d079ab15d89309adeeff68598c3b752501"

@@ -163,35 +163,6 @@ sync_with: pcr.en-US.md
 
 仅当实际配方及等级兼容时使用此产品身份。保留供应商组成及质量记录，不以养分质量、稀释溶液质量或服务活动替代产品质量。UUID本身不提供剂量或排放因子。
 
-##### 废物流
-
-###### 未采集或拒收来源生物质（`rejected_source_biomass`）
-
-当被拒收的树皮、叶片、枝条、灌木材料或受污染粗胶作为废物离开前景系统，或返回来源区域时记录。
-
-- 选定流：生物源植物残余物
-- 流属性/单位：Mass / kg dry matter
-- 数量规则：来源采集后的实测或计算拒收生物质
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-原始采集或过程口径：每 1 kg 可销售参考产品
-
-- 归一化基准：每声明的参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_residue_records`
-- 来源：
-
-
-- 数量范围：暂定筛查范围
-  - 范围角色：`qa_guardrail`
-  - 下限：0
-  - 上限：50
-  - 单位：kg 干物质
-  - 基准：每 1 kg 可销售参考产品
-  - 基准类型：`reference_flow`
-  - 证据类型：`reasoned_estimate`
-
 ##### 基本流
 
 ###### 来源区域土地占用披露（`source_area_occupation`）
@@ -254,7 +225,32 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 未采集或拒收来源生物质（`rejected_source_biomass`）
+
+当被拒收的树皮、叶片、枝条、灌木材料或受污染粗胶作为废物离开前景系统，或返回来源区域时记录。
+
+- 选定流：生物源植物残余物
+- 流属性/单位：Mass / kg dry matter
+- 数量规则：来源采集后的实测或计算拒收生物质
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+原始采集或过程口径：每 1 kg 可销售参考产品
+
+- 归一化基准：每声明的参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_residue_records`
+- 来源：
+
+
+- 数量范围：暂定筛查范围
+  - 范围角色：`qa_guardrail`
+  - 下限：0
+  - 上限：50
+  - 单位：kg 干物质
+  - 基准：每 1 kg 可销售参考产品
+  - 基准类型：`reference_flow`
+  - 证据类型：`reasoned_estimate`
 
 ### 过程：初级浓缩、凝固、煮制或萃取（`primary_concentration_or_extraction`）
 

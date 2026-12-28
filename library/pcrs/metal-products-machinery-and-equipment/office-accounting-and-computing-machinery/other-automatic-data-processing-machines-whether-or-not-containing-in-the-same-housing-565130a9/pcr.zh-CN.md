@@ -153,27 +153,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_bom_and_component_records`
 - 来源：`un-cpc-3-2025`; `energy-star-computers-9-2025`
 
-##### 废物流
-
-###### 进料包装和拒收部件废物（`incoming_component_waste`）
-
-按材料、危险属性和处理路线记录进料包装和拒收部件。
-
-原始记录基准　每单位验收部件套件产出。
-
-- 选定流：在具体数据集中选择材料和处理特定的废物流
-- 流属性/单位：Mass / kg
-- 数量规则：接收与配套环节离场废物的实测质量，扣除有凭证的供应商退回量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_rework_and_yield`
-- 来源：`itu-l1410-2024`
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -197,7 +176,22 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 进料包装和拒收部件废物（`incoming_component_waste`）
+
+按材料、危险属性和处理路线记录进料包装和拒收部件。
+
+原始记录基准　每单位验收部件套件产出。
+
+- 选定流：在具体数据集中选择材料和处理特定的废物流
+- 流属性/单位：Mass / kg
+- 数量规则：接收与配套环节离场废物的实测质量，扣除有凭证的供应商退回量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_rework_and_yield`
+- 来源：`itu-l1410-2024`
 
 ### 过程：板级装联与系统集成（`board_and_system_integration`）
 
@@ -256,6 +250,27 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_consumables_and_energy`
 - 来源：`itu-l1410-2024`
 
+#### 输出
+
+##### 产品流
+
+###### 已装配机器（`assembled_machine`）
+
+转移每台已装配机器时保留其架构、机壳内单元组合、配置标识以及实测或核对质量。
+
+原始记录基准　每单位已装配机器产出。
+
+- 选定流：内部已装配自动数据处理机器
+- 流属性/单位：Mass / kg
+- 数量规则：转入配置与测试的实测已装配产出质量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：产品特定（`product_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_output_transfer_and_mass`
+- 来源：`itu-l1410-2024`
+
 ##### 废物流
 
 ###### 装配废料和残余物（`assembly_waste`）
@@ -266,7 +281,7 @@ sync_with: pcr.en-US.md
 
 - 选定流：在具体数据集中选择材料、危险属性和处理特定的废物流
 - 流属性/单位：Mass / kg
-- 数量规则：转入内部回收、供应商退回或外部处理的实测废物
+- 数量规则：按去向计量交付处理或回收的废物，并与批次记录核对。扣除内部返工、可复用的退回产品以及单独销售的共产品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -293,31 +308,6 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_consumables_and_energy`
 - 来源：`itu-l1410-2024`
-
-#### 输出
-
-##### 产品流
-
-###### 已装配机器（`assembled_machine`）
-
-转移每台已装配机器时保留其架构、机壳内单元组合、配置标识以及实测或核对质量。
-
-原始记录基准　每单位已装配机器产出。
-
-- 选定流：内部已装配自动数据处理机器
-- 流属性/单位：Mass / kg
-- 数量规则：转入配置与测试的实测已装配产出质量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_output_transfer_and_mass`
-- 来源：`itu-l1410-2024`
-
-##### 废物流
-
-##### 基本流
 
 ### 过程：固件或软件加载、配置、测试、老化与返工（`configuration_and_testing`）
 
@@ -376,27 +366,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_waste_rework_and_yield`
 - 来源：`itu-l1410-2024`
 
-##### 废物流
-
-###### 失败机器、更换件与测试废物（`test_and_rework_waste`）
-
-按材料、危险属性和路线记录失败机器、未回收更换件、废测试耗材及其他测试废物。
-
-原始记录基准　每单位已测试合格机器产出质量。
-
-- 选定流：在具体数据集中选择材料、危险属性和处理特定的废物流
-- 流属性/单位：Mass / kg
-- 数量规则：从批次移出并转往回收、供应商退回或处理的实测质量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_rework_and_yield`
-- 来源：`itu-l1410-2024`
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -420,7 +389,22 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 失败机器、更换件与测试废物（`test_and_rework_waste`）
+
+按材料、危险属性和路线记录失败机器、未回收更换件、废测试耗材及其他测试废物。
+
+原始记录基准　每单位已测试合格机器产出质量。
+
+- 选定流：在具体数据集中选择材料、危险属性和处理特定的废物流
+- 流属性/单位：Mass / kg
+- 数量规则：按去向计量交付处理或回收的废物，并与批次记录核对。扣除内部返工、可复用的退回产品以及单独销售的共产品。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_rework_and_yield`
+- 来源：`itu-l1410-2024`
 
 ### 过程：最终整理、包装与生产者门口放行（`finishing_and_gate_release`）
 
@@ -479,27 +463,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_packaging_and_gate_records`
 - 来源：`itu-l1410-2024`
 
-##### 废物流
-
-###### 整理与包装废物（`packaging_waste`）
-
-按材料和处理路线记录损坏包装、标签衬纸、保护膜、清洁废物和最终拒收附件。
-
-原始记录基准　每单位成品机器产出质量。
-
-- 选定流：在具体数据集中选择材料和处理特定的废物流
-- 流属性/单位：Mass / kg
-- 数量规则：整理和包装产生的实测废物，扣除有凭证的再使用或退回量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_packaging_and_gate_records`
-- 来源：`itu-l1410-2024`
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -522,7 +485,22 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 整理与包装废物（`packaging_waste`）
+
+按材料和处理路线记录损坏包装、标签衬纸、保护膜、清洁废物和最终拒收附件。
+
+原始记录基准　每单位成品机器产出质量。
+
+- 选定流：在具体数据集中选择材料和处理特定的废物流
+- 流属性/单位：Mass / kg
+- 数量规则：整理和包装产生的实测废物，扣除有凭证的再使用或退回量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_packaging_and_gate_records`
+- 来源：`itu-l1410-2024`
 
 ## 7. 分配与共产品处理
 

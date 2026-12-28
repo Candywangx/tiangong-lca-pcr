@@ -211,24 +211,7 @@ process_inventory:
                 - iec-62109-3-2020
             ranges: []
       waste:
-        - row_id: incoming_rejects
-          role: "Rejected incoming components and transport packaging"
-          name: "Route-specific rejected component and packaging waste flows"
-          flow_type: "waste"
-          property_unit: "Mass / kg"
-          description: "Record rejected or damaged components and incoming packaging by treatment route; returned supplier property is disclosed separately from waste crossing the facility boundary."
-          amount:
-            expression: "measured waste dispatched by treatment route"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_waste_records
-              source_ids: []
-            ranges: []
+        []
       elementary:
         []
     outputs:
@@ -252,7 +235,24 @@ process_inventory:
               source_ids: []
             ranges: []
       waste:
-        []
+        - row_id: incoming_rejects
+          role: "Rejected incoming components and transport packaging"
+          name: "Route-specific rejected component and packaging waste flows"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record rejected or damaged components and incoming packaging by treatment route; returned supplier property is disclosed separately from waste crossing the facility boundary."
+          amount:
+            expression: "measured waste dispatched by treatment route"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste_records
+              source_ids: []
+            ranges: []
       elementary:
         []
   - id: generator_assembly
@@ -1027,7 +1027,7 @@ data_sources:
     used_for: "Product boundary and testing basis for module-integrated electronics sold with photovoltaic elements as one product"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e344ae560b8ce0024d201c0f73ca7275b27512debd5c7b8f19b8c82a5f6eacc1"
+  source_sha256: "sha256:52e7a0218d0a9f0090afe8259a634509de3a501e0545c6b4e59e37bdb82250de"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7750"
@@ -1078,16 +1078,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34239"
+    - unit_id: "normative_34220"
       family: "allocation"
       span:
         start:
-          offset: 34239
-          line: 620
+          offset: 34220
+          line: 618
           column: 1
         end:
-          offset: 35684
-          line: 629
+          offset: 35665
+          line: 627
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | all foreground processes | Avoid allocation by subdivision, separate metering and separate material records whenever practical. Same-category intermediates transferred between foreground processes carry burdens without creating a second final product. | `iea-pvps-t12-18-2020` |\n| `allocation_shared_facility` | shared electricity, water, climate control and waste handling | Allocate shared facility quantities using a documented causal driver such as machine-hours, metered energy, occupied controlled area-time or processed mass. Production count or revenue may be used only when a causal driver is unavailable and the sensitivity is disclosed. | `iea-pvps-t12-18-2020` |\n| `allocation_recycling` | recycled inputs and recyclable manufacturing waste | Use a recycled-content cut-off approach as the default foreground accounting convention. Report any avoided-burden or system-expansion result separately and do not net it silently against factory-gate burdens. | `iea-pvps-t12-18-2020`; `jrc-2025-pv-carbon-footprint` |\n| `allocation_bipv` | building-integrated photovoltaic product | When one sold BIPV product also replaces a building element, declare the multifunctionality and allocate only with clearly described physical or functional criteria; avoid unreported credits. | `iea-pvps-t12-18-2020` |\n\n"
       headings:
@@ -1106,12 +1106,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34239
-              line: 620
+              offset: 34220
+              line: 618
               column: 1
             end:
-              offset: 34279
-              line: 620
+              offset: 34260
+              line: 618
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1126,16 +1126,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45922"
+    - unit_id: "normative_45903"
       family: "validation"
       span:
         start:
-          offset: 45922
-          line: 668
+          offset: 45903
+          line: 666
           column: 1
         end:
-          offset: 48466
-          line: 682
+          offset: 48447
+          line: 680
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | dataset identity | Fail if the canonical PCR id, product flow UUID, Product flow type, CPC 46113 scope or required product qualifiers are missing or contradictory. | `unsd-cpc-v3-photovoltaic-generators` |\n| `validation_reference_amount` | quantitative reference | Require exactly 1 Item(s) of `3f66ec10-aedd-4032-baff-5f7764c1670e` with Number of items `01846770-4cfe-4a25-8ad9-919d8d378345`; require a declared rated DC power to enable per-kWp disclosure. |  |\n| `validation_boundary` | foreground boundary | Fail if an electricity flow, installed power station, construction service, separately sold inverter or battery is used as the reference product, or if distribution/installation/use/end-of-life burdens are silently mixed into the factory-gate package. | `unsd-cpc-v3-photovoltaic-generators`; `jrc-2025-pv-carbon-footprint` |\n| `validation_route` | product technology and configuration | Require separate disclosure and inventory for technology, product architecture, AC/DC output and integrated electronics. Reject an unlabeled single-technology dataset presented as a generic category average. | `jrc-2025-pv-carbon-footprint`; `iea-pvps-t12-18-2020` |\n| `validation_bom_mass` | components and outputs | Require BOM-to-product-and-loss mass reconciliation and investigate material differences beyond the producer's documented measurement uncertainty. | `jrc-2025-pv-carbon-footprint` |\n| `validation_energy_water` | utilities | Require period-aligned meter or invoice reconciliation, causal allocation of shared utilities and no double counting of recirculated water. | `iea-pvps-t12-18-2020` |\n| `validation_test_release` | performance and safety | Require traceable test/release evidence for the represented product configuration; AC-integrated products must identify the applicable inverter or module-integrated electronics test basis. | `iec-61215-1-2021`; `iec-61730-1-2023`; `iec-62109-2-2011`; `iec-62109-3-2020` |\n| `validation_recursive_input` | same-category input | Require a separate upstream dataset for a purchased photovoltaic generator input and prevent its burdens from being expanded and counted again in the consuming foreground process. |  |\n| `validation_estimate_status` | provisional ranges | Treat all `reasoned_estimate` ranges as candidate-stage screens only; fail publication readiness if a publication-critical allowed range relies on them without explicit review acceptance. |  |\n\n"
       headings:
@@ -1154,12 +1154,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45922
-              line: 668
+              offset: 45903
+              line: 666
               column: 1
             end:
-              offset: 45944
-              line: 668
+              offset: 45925
+              line: 666
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1230,171 +1230,171 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_34239"
+      unit_id: "normative_34220"
       source_span:
         start:
-          offset: 34352
-          line: 624
+          offset: 34333
+          line: 622
           column: 1
         end:
-          offset: 34653
-          line: 624
+          offset: 34634
+          line: 622
           column: 302
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_facility"
       identity_kind: "explicit"
-      unit_id: "normative_34239"
+      unit_id: "normative_34220"
       source_span:
         start:
-          offset: 34654
-          line: 625
+          offset: 34635
+          line: 623
           column: 1
         end:
-          offset: 35049
-          line: 625
+          offset: 35030
+          line: 623
           column: 396
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_34239"
+      unit_id: "normative_34220"
       source_span:
         start:
-          offset: 35050
-          line: 626
+          offset: 35031
+          line: 624
           column: 1
         end:
-          offset: 35398
-          line: 626
+          offset: 35379
+          line: 624
           column: 349
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_bipv"
       identity_kind: "explicit"
-      unit_id: "normative_34239"
+      unit_id: "normative_34220"
       source_span:
         start:
-          offset: 35399
-          line: 627
+          offset: 35380
+          line: 625
           column: 1
         end:
-          offset: 35682
-          line: 627
+          offset: 35663
+          line: 625
           column: 284
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_45922"
+      unit_id: "normative_45903"
       source_span:
         start:
-          offset: 46017
-          line: 672
+          offset: 45998
+          line: 670
           column: 1
         end:
-          offset: 46248
-          line: 672
+          offset: 46229
+          line: 670
           column: 232
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_45922"
+      unit_id: "normative_45903"
       source_span:
         start:
-          offset: 46249
-          line: 673
+          offset: 46230
+          line: 671
           column: 1
         end:
-          offset: 46505
-          line: 673
+          offset: 46486
+          line: 671
           column: 257
     - pointer: "/validation_rules/2"
       rule_id: "validation_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_45922"
+      unit_id: "normative_45903"
       source_span:
         start:
-          offset: 46506
-          line: 674
+          offset: 46487
+          line: 672
           column: 1
         end:
-          offset: 46879
-          line: 674
+          offset: 46860
+          line: 672
           column: 374
     - pointer: "/validation_rules/3"
       rule_id: "validation_route"
       identity_kind: "explicit"
-      unit_id: "normative_45922"
+      unit_id: "normative_45903"
       source_span:
         start:
-          offset: 46880
-          line: 675
+          offset: 46861
+          line: 673
           column: 1
         end:
-          offset: 47208
-          line: 675
+          offset: 47189
+          line: 673
           column: 329
     - pointer: "/validation_rules/4"
       rule_id: "validation_bom_mass"
       identity_kind: "explicit"
-      unit_id: "normative_45922"
+      unit_id: "normative_45903"
       source_span:
         start:
-          offset: 47209
-          line: 676
+          offset: 47190
+          line: 674
           column: 1
         end:
-          offset: 47441
-          line: 676
+          offset: 47422
+          line: 674
           column: 233
     - pointer: "/validation_rules/5"
       rule_id: "validation_energy_water"
       identity_kind: "explicit"
-      unit_id: "normative_45922"
+      unit_id: "normative_45903"
       source_span:
         start:
-          offset: 47442
-          line: 677
+          offset: 47423
+          line: 675
           column: 1
         end:
-          offset: 47650
-          line: 677
+          offset: 47631
+          line: 675
           column: 209
     - pointer: "/validation_rules/6"
       rule_id: "validation_test_release"
       identity_kind: "explicit"
-      unit_id: "normative_45922"
+      unit_id: "normative_45903"
       source_span:
         start:
-          offset: 47651
-          line: 678
+          offset: 47632
+          line: 676
           column: 1
         end:
-          offset: 47977
-          line: 678
+          offset: 47958
+          line: 676
           column: 327
     - pointer: "/validation_rules/7"
       rule_id: "validation_recursive_input"
       identity_kind: "explicit"
-      unit_id: "normative_45922"
+      unit_id: "normative_45903"
       source_span:
         start:
-          offset: 47978
-          line: 679
+          offset: 47959
+          line: 677
           column: 1
         end:
-          offset: 48217
-          line: 679
+          offset: 48198
+          line: 677
           column: 240
     - pointer: "/validation_rules/8"
       rule_id: "validation_estimate_status"
       identity_kind: "explicit"
-      unit_id: "normative_45922"
+      unit_id: "normative_45903"
       source_span:
         start:
-          offset: 48218
-          line: 680
+          offset: 48199
+          line: 678
           column: 1
         end:
-          offset: 48464
-          line: 680
+          offset: 48445
+          line: 678
           column: 247
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1423,27 +1423,27 @@ normative_context:
           column: 253
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34239"
+      unit_id: "normative_34220"
       source_span:
         start:
-          offset: 34239
-          line: 620
+          offset: 34220
+          line: 618
           column: 1
         end:
-          offset: 34279
-          line: 620
+          offset: 34260
+          line: 618
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45922"
+      unit_id: "normative_45903"
       source_span:
         start:
-          offset: 45922
-          line: 668
+          offset: 45903
+          line: 666
           column: 1
         end:
-          offset: 45944
-          line: 668
+          offset: 45925
+          line: 666
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1452,5 +1452,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e344ae560b8ce0024d201c0f73ca7275b27512debd5c7b8f19b8c82a5f6eacc1"
-  generated_content_sha256: "sha256:92964a6b26cc520b6dc812721e78f4c12a7934a4189e2296438a8c130d8368d4"
+    sha256: "sha256:52e7a0218d0a9f0090afe8259a634509de3a501e0545c6b4e59e37bdb82250de"
+  generated_content_sha256: "sha256:97858438e5b5c7052c1ef7b60e2e1cfd5e72ab3706adee48369c88caf177ed9d"

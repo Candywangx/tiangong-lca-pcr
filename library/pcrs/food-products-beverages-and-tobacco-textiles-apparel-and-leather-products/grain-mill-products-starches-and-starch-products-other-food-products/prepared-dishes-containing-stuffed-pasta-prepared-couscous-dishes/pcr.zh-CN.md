@@ -145,25 +145,6 @@ sync_with: pcr.en-US.md
   - 基准类型：参考流（`reference_flow`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
-##### 废物流
-
-###### 被拒收配料与准备残余（`preparation_loss`）
-
-按去向记录过期、破损、洒落、修整、筛除或以其他方式被拒收的配料物质。
-
-- 选定流：产品特定食品准备废物；Tiangong UUID 未解析
-- 流属性/单位：Mass / kg
-- 数量规则：计量废物容器净质量或通过批次闭合质量平衡计算
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：根据采集记录计算（`calculated_from_collection`）
-- 采集协议：`cp_batch_material_balance`
-- 来源：mass-balance-identity
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -187,7 +168,20 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 被拒收配料与准备残余（`preparation_loss`）
+
+按去向记录过期、破损、洒落、修整、筛除或以其他方式被拒收的配料物质。
+
+- 选定流：产品特定食品准备废物；Tiangong UUID 未解析
+- 流属性/单位：Mass / kg
+- 数量规则：计量废物容器净质量或通过批次闭合质量平衡计算
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_batch_material_balance`
+- 来源：mass-balance-identity
 
 ### 过程：面团/粗麦粉准备、填馅、成型、分份和菜肴组装（`dish_assembly`）
 
@@ -235,25 +229,6 @@ sync_with: pcr.en-US.md
   - 基准类型：参考流（`reference_flow`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
-##### 废物流
-
-###### 成型与组装废次品（`assembly_rejects`）
-
-按回收或处置路线记录不合格份、开线物料、洒落物和换线残余。
-
-- 选定流：产品特定食品制造废物；Tiangong UUID 未解析
-- 流属性/单位：Mass / kg
-- 数量规则：按批次和去向计量废次品质量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_and_wastewater`
-- 来源：mass-balance-identity
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -277,7 +252,20 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 成型与组装废次品（`assembly_rejects`）
+
+按回收或处置路线记录不合格份、开线物料、洒落物和换线残余。
+
+- 选定流：产品特定食品制造废物；Tiangong UUID 未解析
+- 流属性/单位：Mass / kg
+- 数量规则：按批次和去向计量废次品质量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_and_wastewater`
+- 来源：mass-balance-identity
 
 ### 过程：烹饪、冷却、冷藏、冷冻或干燥（`thermal_conditioning`）
 

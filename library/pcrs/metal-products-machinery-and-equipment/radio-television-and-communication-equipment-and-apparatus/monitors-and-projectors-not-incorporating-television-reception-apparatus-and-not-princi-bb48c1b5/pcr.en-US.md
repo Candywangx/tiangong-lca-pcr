@@ -128,25 +128,6 @@ Record metered electricity for site-controlled fabrication, soldering, joining, 
 - Collection protocol: `cp_process_energy`
 - Sources:
 
-##### Waste flows
-
-###### Subassembly manufacturing scrap and rejects (`subassembly_scrap`)
-
-Record rejected boards, panel or optical parts, metals, plastics, solder residues, filters and contaminated materials by measured mass and destination.
-
-- Selected flow: Route-specific manufacturing scrap by treatment route
-- Flow property / unit: Mass / kg
-- Amount rule: measured dispatched mass by waste code and treatment destination. Retain the process rate (per kg prepared subassemblies transferred to final assembly) and scale it to the finished reference flow under section 8.
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_dispatch`
-- Sources:
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -168,7 +149,20 @@ Record the measured mass of accepted panel/optical-engine, electronic-board, pow
 
 ##### Waste flows
 
-##### Elementary flows
+###### Subassembly manufacturing scrap and rejects (`subassembly_scrap`)
+
+Record rejected boards, panel or optical parts, metals, plastics, solder residues, filters and contaminated materials by measured mass and destination.
+
+- Selected flow: Route-specific manufacturing scrap by treatment route
+- Flow property / unit: Mass / kg
+- Amount rule: measured dispatched mass by waste code and treatment destination. Retain the process rate (per kg prepared subassemblies transferred to final assembly) and scale it to the finished reference flow under section 8.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_dispatch`
+- Sources:
 
 ### Process: Final equipment assembly (`final_assembly`)
 
@@ -281,25 +275,6 @@ Record metered electricity for mechanical joining, wiring, firmware loading perf
 - Collection protocol: `cp_process_energy`
 - Sources:
 
-##### Waste flows
-
-###### Assembly scrap and rejected components (`assembly_scrap`)
-
-Record damaged components, cut cables, fasteners, adhesives, protective films and other assembly waste by measured mass and destination; reusable returned components remain product flows.
-
-- Selected flow: Assembly waste by material and treatment route
-- Flow property / unit: Mass / kg
-- Amount rule: measured dispatched mass by waste code and treatment destination. Retain the process rate (per kg assembled equipment) and scale it to the finished reference flow under section 8.
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_dispatch`
-- Sources:
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -321,7 +296,20 @@ Record net assembled mass transferred to functional testing, separated by route 
 
 ##### Waste flows
 
-##### Elementary flows
+###### Assembly scrap and rejected components (`assembly_scrap`)
+
+Record damaged components, cut cables, fasteners, adhesives, protective films and other assembly waste by measured mass and destination; reusable returned components remain product flows.
+
+- Selected flow: Assembly waste by material and treatment route
+- Flow property / unit: Mass / kg
+- Amount rule: measured dispatched mass by waste code and treatment destination. Retain the process rate (per kg assembled equipment) and scale it to the finished reference flow under section 8.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_dispatch`
+- Sources:
 
 ### Process: Configuration, functional and power-state testing (`functional_testing`)
 
@@ -359,25 +347,6 @@ Record metered electricity consumed by warm-up, image tests, firmware/configurat
 - Collection protocol: `cp_process_energy`
 - Sources: `energy-star-displays-v8-2020`; `barco-ecoscore-objective-criteria`
 
-##### Waste flows
-
-###### Failed-test parts and unrecoverable units (`test_reject_waste`)
-
-Record only parts or units declared as waste after testing and rework. Units returned to assembly or repaired remain visible product flows and are not waste.
-
-- Selected flow: Failed-test waste by component and treatment route
-- Flow property / unit: Mass / kg
-- Amount rule: measured mass after final disposition decision. Retain the process rate (per kg accepted tested equipment) and scale it to the finished reference flow under section 8.
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_dispatch`
-- Sources:
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -414,7 +383,20 @@ Record the mass and reason of units or subassemblies returned to assembly, toget
 
 ##### Waste flows
 
-##### Elementary flows
+###### Failed-test parts and unrecoverable units (`test_reject_waste`)
+
+Record only parts or units declared as waste after testing and rework. Units returned to assembly or repaired remain visible product flows and are not waste.
+
+- Selected flow: Failed-test waste by component and treatment route
+- Flow property / unit: Mass / kg
+- Amount rule: measured mass after final disposition decision. Retain the process rate (per kg accepted tested equipment) and scale it to the finished reference flow under section 8.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_dispatch`
+- Sources:
 
 ### Process: Final packaging and factory-gate release (`packaging`)
 
@@ -452,25 +434,6 @@ Record corrugated board, molded fibre or foam, plastic films/bags, pallets inclu
 - Collection protocol: `cp_packaging_bom`
 - Sources: `ecma-370-2026`; `barco-ecoscore-objective-criteria`
 
-##### Waste flows
-
-###### Packaging-line waste (`packaging_waste`)
-
-Record damaged cartons, films, cushioning, labels and other packaging losses by measured mass and treatment destination.
-
-- Selected flow: Packaging waste by material and treatment route
-- Flow property / unit: Mass / kg
-- Amount rule: measured dispatched mass by material and destination
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_dispatch`
-- Sources:
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -491,7 +454,20 @@ The quantitative reference is the net mass of finished equipment; product packag
 
 ##### Waste flows
 
-##### Elementary flows
+###### Packaging-line waste (`packaging_waste`)
+
+Record damaged cartons, films, cushioning, labels and other packaging losses by measured mass and treatment destination.
+
+- Selected flow: Packaging waste by material and treatment route
+- Flow property / unit: Mass / kg
+- Amount rule: measured dispatched mass by material and destination
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_dispatch`
+- Sources:
 
 ## 7. Allocation and Co-product Handling
 

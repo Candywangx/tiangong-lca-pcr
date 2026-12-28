@@ -188,32 +188,6 @@ sync_with: pcr.en-US.md
   - 基准类型：过程输出（`process_output`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
-##### 废物流
-
-###### 育苗死亡物和生物污损残留（`hatchery_mortalities_and_biofouling_residue`）
-
-本行记录从场内育苗和中间培育系统移除的卵、幼体、幼鲍、生物污损、藻类残余、贝壳碎片或其他有机残留。
-
-原始记录基准　按投放幼鲍批次记录，并在归一化后换算为每 1,000 kg 市场化输出。
-
-- 选定流：Select route-specific organic aquaculture residue or mortality waste flow
-- 流属性/单位：Mass / kg
-- 数量规则：实测或估计残留和死亡物质量，并声明去向
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mortality_and_residue_records`
-- 数量范围：暂定育苗残留筛选估算
-  - 范围角色：默认估算（`default_estimate`）
-  - 下限：0
-  - 上限：1
-  - 单位：kg residue/kg stocked juvenile live mass
-  - 基准：残留或死亡物质量相对投放幼鲍活质量的宽泛首轮估计
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
-
 ##### 基本流
 
 苗种供应默认不指定基本流投入。当 Tiangong 身份和场址范围已选择时，加入场址特定海水取用、土地占用或海域占用流。
@@ -250,6 +224,30 @@ sync_with: pcr.en-US.md
 ##### 废物流
 
 除已记录的育苗死亡物和残留外，不指定额外默认废物输出。
+
+###### 育苗死亡物和生物污损残留（`hatchery_mortalities_and_biofouling_residue`）
+
+本行记录从场内育苗和中间培育系统移除的卵、幼体、幼鲍、生物污损、藻类残余、贝壳碎片或其他有机残留。
+
+原始记录基准　按投放幼鲍批次记录，并在归一化后换算为每 1,000 kg 市场化输出。
+
+- 选定流：Select route-specific organic aquaculture residue or mortality waste flow
+- 流属性/单位：Mass / kg
+- 数量规则：实测或估计残留和死亡物质量，并声明去向
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_mortality_and_residue_records`
+- 数量范围：暂定育苗残留筛选估算
+  - 范围角色：默认估算（`default_estimate`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg residue/kg stocked juvenile live mass
+  - 基准：残留或死亡物质量相对投放幼鲍活质量的宽泛首轮估计
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ##### 基本流
 
@@ -411,84 +409,6 @@ sync_with: pcr.en-US.md
   - 基准类型：燃料清单（`fuel_inventory`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
-##### 废物流
-
-###### 养成死亡物和贝壳残留（`growout_mortalities_and_shell_residue`）
-
-本行记录养成期间移除的死亡物、贝壳、破损产品、捕食者损伤个体和有机残留。
-
-原始记录基准　按养成批次记录，并在归一化后换算为每 1,000 kg 市场化输出。
-
-- 选定流：鲍鱼壳 `8caae24b-92f0-4ece-b1de-730bfbe4d9da`
-- 流属性/单位：Mass / kg
-- 数量规则：实测死亡数量、死亡质量、贝壳残留和处置或回收路径
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mortality_and_residue_records`
-- 来源：`asc-farm-standard-2025`
-- 数量范围：暂定死亡物和残留筛选估算
-  - 范围角色：默认估算（`default_estimate`）
-  - 下限：0
-  - 上限：2
-  - 单位：kg mortality or residue/kg marketable abalone
-  - 基准：死亡物和残留质量相对市场化输出的宽泛首轮估计
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
-
-###### 养成废水或排放养殖水（`growout_wastewater_or_discharge`）
-
-当养殖场存在点源排放或可控水处理过程时，本行记录排放水、污泥、沉降固体或废水处理输出。
-
-原始记录基准　每 1,000 kg 采收规格鲍鱼输出。
-
-- 选定流：废水 `bc2cd1d5-69d5-42d7-818f-38a69ebb18ef`
-- 流属性/单位：Volume or mass / m3 or kg
-- 数量规则：实测排放体积，或由取水量扣除循环量和留存水量计算
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：基于采集记录计算（`calculated_from_collection`）
-- 采集协议：`cp_water_intake_and_discharge_records`
-- 来源：`asc-farm-standard-2025`
-- 数量范围：暂定养成排放筛选估算
-  - 范围角色：默认估算（`default_estimate`）
-  - 下限：0
-  - 上限：100000
-  - 单位：m3/1,000 kg marketable abalone
-  - 基准：跨 RAS、流水槽和流水式系统的可控排放宽泛首轮估计
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
-
-##### 基本流
-
-###### 场内燃料燃烧直接二氧化碳（`direct_carbon_dioxide_from_fuel_combustion`）
-
-仅当前景养殖场直接燃烧燃料且过程数据集未已承载燃烧排放时纳入本行。
-
-原始记录基准　每 1,000 kg 采收规格鲍鱼输出。
-
-- 选定流：二氧化碳（化石源） `041f5d0e-6556-11dd-ad8b-0800200c9a66`
-- 流属性/单位：Mass / kg
-- 数量规则：当前景过程建模直接燃烧时，由计量燃料记录和选定排放因子计算
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：燃料清单（`fuel_inventory`）
-- 证据类型：基于采集记录计算（`calculated_from_collection`）
-- 采集协议：`cp_fuel_and_transport_records`
-- 数量范围：暂定直接 CO2 筛选估算
-  - 范围角色：默认估算（`default_estimate`）
-  - 下限：0
-  - 上限：3000
-  - 单位：kg CO2/1,000 kg marketable abalone
-  - 基准：每市场化输出的直接燃料燃烧 CO2 宽泛首轮估计
-  - 基准类型：燃料清单（`fuel_inventory`）
-  - 证据类型：推理估算（`reasoned_estimate`）
-
 #### 输出
 
 ##### 产品流
@@ -522,9 +442,94 @@ sync_with: pcr.en-US.md
 
 除养成死亡物、贝壳残留和可控水排放外，不指定额外默认废物输出。
 
+###### 养成清除残余物（`growout_discarded_biomass`）
+
+逐批按物料记录数量、原因及去向。仅计离开本工序的废物，排除内部回用及单独销售的产品。
+
+原始记录基准　按养成批次记录，并在归一化后换算为每 1,000 kg 市场化输出。
+
+- 选定流：养成清除残余物
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：分别称量收集的死亡物、残饵及其他清除的生物质。按适用情况保留贝壳、蜕壳、生物附着物、死亡数量及去向记录。逃逸及未收集损失与外送废物分开记录。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_mortality_and_residue_records`
+- 来源：`asc-farm-standard-2025`
+- 数量范围：暂定死亡物和残留筛选估算
+  - 范围角色：默认估算（`default_estimate`）
+  - 下限：0
+  - 上限：2
+  - 单位：kg mortality or residue/kg marketable abalone
+  - 基准：死亡物和残留质量相对市场化输出的宽泛首轮估计
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
+
+###### 转交处理的废水（`growout_wastewater_transfer`）
+
+逐批按物料记录数量、原因及去向。仅计离开本工序的废物，排除内部回用及单独销售的产品。
+
+暂定养成排放筛选估算（默认估算（`default_estimate`））仅用于整组核对，范围为 0 至 100000 m3/1,000 kg marketable abalone。适用基准为跨 RAS、流水槽和流水式系统的可控排放宽泛首轮估计（过程输出（`process_output`）），依据为推理估算（`reasoned_estimate`）。不同量纲分开核对，不得将整组范围重复套用于单项。
+
+原始记录基准　每 1,000 kg 采收规格鲍鱼输出。
+
+- 选定流：转交处理的废水
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：按计量体积或有凭证的水平衡计量，扣除回流、留存和已分流部分。放血水、融冰水及沥水仅在收集时计入。直接排放按物质和受纳区室另列。衔接质量流须有交接时的实测密度。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：技术特定（`technology_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_water_intake_and_discharge_records`
+- 来源：`asc-farm-standard-2025`
+
+###### 分离的处理污泥（`growout_removed_sludge`）
+
+仅用于本工序中有独立记录的交换。
+
+原始记录基准　每 1,000 kg 采收规格鲍鱼输出。
+
+- 选定流：污泥 `725c8f6e-7975-4155-a250-1f95ef70c508`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：仅称量实际分离并交接的半固态水处理污泥，注明含固率，扣除已计入废水或生物质的残余。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：技术特定（`technology_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_water_intake_and_discharge_records`
+- 来源：`asc-farm-standard-2025`
+
 ##### 基本流
 
 当实测或当地建模规则要求时，加入直接养分、化学品或栖息地相互作用基本流。
+
+###### 场内燃料燃烧直接二氧化碳（`direct_carbon_dioxide_from_fuel_combustion`）
+
+仅当前景养殖场直接燃烧燃料且过程数据集未已承载燃烧排放时纳入本行。
+
+原始记录基准　每 1,000 kg 采收规格鲍鱼输出。
+
+- 选定流：二氧化碳（化石源） `041f5d0e-6556-11dd-ad8b-0800200c9a66`
+- 流属性/单位：Mass / kg
+- 数量规则：当前景过程建模直接燃烧时，由计量燃料记录和选定排放因子计算
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：燃料清单（`fuel_inventory`）
+- 证据类型：基于采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_fuel_and_transport_records`
+- 数量范围：暂定直接 CO2 筛选估算
+  - 范围角色：默认估算（`default_estimate`）
+  - 下限：0
+  - 上限：3000
+  - 单位：kg CO2/1,000 kg marketable abalone
+  - 基准：每市场化输出的直接燃料燃烧 CO2 宽泛首轮估计
+  - 基准类型：燃料清单（`fuel_inventory`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ### 过程：采收、分级与活体暂养（`harvest_grading_and_live_holding`）
 
@@ -625,53 +630,6 @@ sync_with: pcr.en-US.md
   - 基准类型：参考流（`reference_flow`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
-##### 废物流
-
-###### 包装阶段不合格、损伤或死亡产品（`offgrade_damaged_or_dead_product_packout`）
-
-本行记录非市场化产品、包装阶段死亡物、破碎贝壳、适用时的去壳残留和拒收个体。
-
-- 选定流：鲍鱼壳 `8caae24b-92f0-4ece-b1de-730bfbe4d9da`
-- 流属性/单位：Mass / kg
-- 数量规则：按去向和原因实测拒收质量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_mortality_and_residue_records`
-- 数量范围：包装拒收 QA 校验
-  - 范围角色：QA 校验（`qa_guardrail`）
-  - 下限：0
-  - 上限：1
-  - 单位：kg/kg harvested abalone input
-  - 基准：进入包装的采收鲍鱼中被拒收或成为残留的比例
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：方法公式（`method_formula`）
-  - 来源：`mass-balance-identity`
-
-###### 包装出货废水（`packout_wastewater`）
-
-本行记录来自清洗、净化、暂养、冷藏或活体保持操作的排放水。
-
-- 选定流：废水 `bc2cd1d5-69d5-42d7-818f-38a69ebb18ef`
-- 流属性/单位：Volume or mass / m3 or kg
-- 数量规则：实测或计算排放体积和处理路径
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：基于采集记录计算（`calculated_from_collection`）
-- 采集协议：`cp_water_intake_and_discharge_records`
-- 数量范围：暂定包装废水筛选估算
-  - 范围角色：默认估算（`default_estimate`）
-  - 下限：0
-  - 上限：2000
-  - 单位：m3/1,000 kg reference product
-  - 基准：每参考产品的活体暂养、净化、清洗和冷藏废水宽泛首轮估计
-  - 基准类型：参考流（`reference_flow`）
-  - 证据类型：推理估算（`reasoned_estimate`）
-
 ##### 基本流
 
 包装出货默认不指定基本流输出。只有在实测或选定建模规则要求时，加入直接制冷剂泄漏、燃烧排放或水体排放。
@@ -732,6 +690,51 @@ sync_with: pcr.en-US.md
 ##### 废物流
 
 除包装拒收物和废水外，不指定额外废物输出。
+
+###### 处理工序废弃剔除物（`packout_discarded_biomass`）
+
+逐批按物料记录数量、原因及去向。仅计离开本工序的废物，排除内部回用及单独销售的产品。
+
+- 选定流：处理工序废弃剔除物
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按组分称量废弃生物质。按适用情况分列剔除物、死亡物、修整残余和壳料，保留数量，核对操作损失，扣除已销售副产品。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_mortality_and_residue_records`
+- 数量范围：包装拒收 QA 校验
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：1
+  - 单位：kg/kg harvested abalone input
+  - 基准：进入包装的采收鲍鱼中被拒收或成为残留的比例
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：方法公式（`method_formula`）
+  - 来源：`mass-balance-identity`
+
+###### 转交处理的废水（`packout_wastewater_transfer`）
+
+逐批按物料记录数量、原因及去向。仅计离开本工序的废物，排除内部回用及单独销售的产品。
+
+- 选定流：转交处理的废水
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：按计量体积或有凭证的水平衡计量，扣除回流、留存和已分流部分。放血水、融冰水及沥水仅在收集时计入。直接排放按物质和受纳区室另列。衔接质量流须有交接时的实测密度。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_water_intake_and_discharge_records`
+- 数量范围：暂定包装废水筛选估算
+  - 范围角色：默认估算（`default_estimate`）
+  - 下限：0
+  - 上限：2000
+  - 单位：m3/1,000 kg reference product
+  - 基准：每参考产品的活体暂养、净化、清洗和冷藏废水宽泛首轮估计
+  - 基准类型：参考流（`reference_flow`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ##### 基本流
 

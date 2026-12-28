@@ -316,50 +316,6 @@ Collect fuel and purchased heat by carrier for heat treatment, hot water, sanita
 - Collection protocol: `cp_facility_utilities`
 - Sources: `dairy-pefcr-2025`; `ifc-dairy-processing-ehs-2007`
 
-##### Waste flows
-
-###### Packaging scrap (`packaging_scrap`)
-
-Record rejected containers, lids, labels, cartons, and films by material and treatment route.
-
-Source basis — per 1 kg packaged net product.
-
-- Selected flow: Packaging waste, declared material
-- Flow property / unit: Mass / kg
-- Amount rule: measured scrap or packaging mass balance
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_packaging_records`
-- Sources: `dairy-pefcr-2025`
-- Range: Provisional packaging-scrap screening estimate
-  - Range role: QA guardrail (`qa_guardrail`)
-  - Lower: 0
-  - Upper: 0.10
-  - Unit: kg/kg packaging issued
-  - Basis: packaging scrap fraction before dispatch
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
-##### Elementary flows
-
-###### Refrigerant losses to air (`refrigerant_loss_air`)
-
-Record refrigerant substance and annual leakage from systems serving the foreground facility.
-
-- Selected flow: Declared refrigerant emission to air
-- Flow property / unit: Mass / kg
-- Amount rule: annual refrigerant additions plus opening charge minus closing charge and recovered quantity, allocated to product
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_facility_utilities`
-- Sources: `dairy-pefcr-2025`
-
 #### Outputs
 
 ##### Product flows
@@ -405,7 +361,47 @@ Record spills, start-up and changeover losses, rejected product, and expired on-
   - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
+###### Packaging scrap (`packaging_scrap`)
+
+Record rejected containers, lids, labels, cartons, and films by material and treatment route.
+
+Source basis — per 1 kg packaged net product.
+
+- Selected flow: Packaging waste, declared material
+- Flow property / unit: Mass / kg
+- Amount rule: measured scrap or packaging mass balance
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_packaging_records`
+- Sources: `dairy-pefcr-2025`
+- Range: Provisional packaging-scrap screening estimate
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 0.10
+  - Unit: kg/kg packaging issued
+  - Basis: packaging scrap fraction before dispatch
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
 ##### Elementary flows
+
+###### Refrigerant losses to air (`refrigerant_loss_air`)
+
+Record refrigerant substance and annual leakage from systems serving the foreground facility.
+
+- Selected flow: Declared refrigerant emission to air
+- Flow property / unit: Mass / kg
+- Amount rule: annual refrigerant additions plus opening charge minus closing charge and recovered quantity, allocated to product
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_facility_utilities`
+- Sources: `dairy-pefcr-2025`
 
 ### Process: Cleaning, product-loss control, and wastewater handling (`sanitation_and_wastewater`)
 

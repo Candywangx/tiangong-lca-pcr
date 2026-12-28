@@ -132,23 +132,6 @@ Cream, skim milk, milk retentate, milk permeate, or lactose is recorded separate
 - Collection protocol: `cp_standardisation_balance`
 - Sources: `codex-cxs-207-1999`
 
-##### Waste flows
-
-###### Rejected or spilled raw milk (`rejected_raw_milk`)
-
-Rejected deliveries, reception spills, and milk sent to waste treatment are recorded as waste; material returned to the supplier is disclosed separately.
-
-- Selected flow: Dataset-specific waste milk flow and treatment route
-- Flow property / unit: Mass / kg
-- Amount rule: measured or mass-balance-derived rejected and spilled milk
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_material_losses`
-- Sources: `fao-dairy-industry`
-
 ##### Elementary flows
 
 No elementary input is expected from this process unless water is abstracted directly from the environment; record such abstraction with a location-appropriate elementary flow.
@@ -177,6 +160,21 @@ Source basis — per kg standardised milk sent to heat treatment.
 ##### Waste flows
 
 Withdrawn milk fractions that leave the product system without sale as co-products are recorded with their actual waste treatment route.
+
+###### Rejected or spilled raw milk (`rejected_raw_milk`)
+
+Rejected deliveries, reception spills, and milk sent to waste treatment are recorded as waste; material returned to the supplier is disclosed separately.
+
+- Selected flow: Dataset-specific waste milk flow and treatment route
+- Flow property / unit: Mass / kg
+- Amount rule: measured or mass-balance-derived rejected and spilled milk
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_material_losses`
+- Sources: `fao-dairy-industry`
 
 ##### Elementary flows
 
@@ -239,23 +237,6 @@ Source basis — per kg concentrate output and per 1 kg net released whole milk 
 - Collection protocol: `cp_energy_and_utilities`
 - Sources: `idf-bulletin-445-2010`
 
-##### Waste flows
-
-###### Evaporator cleaning waste and product losses (`evaporator_product_loss`)
-
-Milk solids discharged during start-up, shutdown, fouling removal, or cleaning are recorded with the actual recovery or treatment route.
-
-- Selected flow: Dataset-specific dairy product loss or wastewater flow
-- Flow property / unit: Mass / kg
-- Amount rule: measured discharge or dry-matter balance difference assigned to this process
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_material_losses`
-- Sources: `fao-dairy-industry`
-
 ##### Elementary flows
 
 No elementary input is expected unless on-site water abstraction or direct fuel extraction is modelled; ordinary water and fuels supplied by utilities are product flows.
@@ -301,6 +282,21 @@ Source basis — per kg concentrate output.
 ##### Waste flows
 
 Condensate failing reuse or discharge requirements is transferred to wastewater management and not credited as recovered water.
+
+###### Evaporator cleaning waste and product losses (`evaporator_product_loss`)
+
+Milk solids discharged during start-up, shutdown, fouling removal, or cleaning are recorded with the actual recovery or treatment route.
+
+- Selected flow: Dataset-specific dairy product loss or wastewater flow
+- Flow property / unit: Mass / kg
+- Amount rule: measured discharge or dry-matter balance difference assigned to this process
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_material_losses`
+- Sources: `fao-dairy-industry`
 
 ##### Elementary flows
 
@@ -378,23 +374,6 @@ Source basis — per kg powder leaving drying and per 1 kg net released whole mi
 - Collection protocol: `cp_energy_and_utilities`
 - Sources: `tetra-pak-milk-powder-handbook`; `idf-bulletin-445-2010`
 
-##### Waste flows
-
-###### Off-specification powder and unrecovered fines (`dryer_powder_loss`)
-
-Separate internally recycled fines from powder sold as a lower-grade co-product and powder sent to animal feed, rework, wastewater, or disposal.
-
-- Selected flow: Dataset-specific off-specification dairy powder or waste flow by actual route
-- Flow property / unit: Mass / kg
-- Amount rule: measured collection and destination records reconciled with dryer mass balance
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_dryer_mass_balance`
-- Sources: `tetra-pak-milk-powder-handbook`
-
 ##### Elementary flows
 
 Drying air is not quantified as an elementary input unless the study explicitly inventories atmospheric resource flows; energy and direct emissions remain mandatory.
@@ -423,6 +402,21 @@ Source basis — per kg powder leaving drying.
 ##### Waste flows
 
 Collected powder dust that is not returned to product is recorded under `dryer_powder_loss` with its actual treatment or recovery route.
+
+###### Off-specification powder and unrecovered fines (`dryer_powder_loss`)
+
+Separate internally recycled fines from powder sold as a lower-grade co-product and powder sent to animal feed, rework, wastewater, or disposal.
+
+- Selected flow: Dataset-specific off-specification dairy powder or waste flow by actual route
+- Flow property / unit: Mass / kg
+- Amount rule: Measure waste transferred for treatment or recovery by destination and reconcile it with batch records. Exclude internal rework, reusable product returns and separately marketed co-products.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_dryer_mass_balance`
+- Sources: `tetra-pak-milk-powder-handbook`
 
 ##### Elementary flows
 
@@ -511,23 +505,6 @@ Record electricity for fluidisation or agglomeration, cooling, conveying, sievin
 - Collection protocol: `cp_energy_and_utilities`
 - Sources: `idf-bulletin-445-2010`
 
-##### Waste flows
-
-###### Packaging scrap and rejected finished powder (`finishing_waste`)
-
-Record packaging scrap, product retained for rework, and rejected powder separately by destination.
-
-- Selected flow: Material-specific packaging waste or off-specification powder flow
-- Flow property / unit: Mass / kg
-- Amount rule: measured waste and rework destination records
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_material_losses`
-- Sources: `idf-bulletin-445-2010`
-
 ##### Elementary flows
 
 No routine elementary input is expected.
@@ -556,6 +533,21 @@ Output measurement — exactly 1 kg net released product after quality acceptanc
 ##### Waste flows
 
 Rejected lots are not included in the reference output and remain under `finishing_waste` until reworked, sold as a declared co-product, or treated as waste.
+
+###### Packaging scrap and rejected finished powder (`finishing_waste`)
+
+Record packaging scrap, product retained for rework, and rejected powder separately by destination.
+
+- Selected flow: Material-specific packaging waste or off-specification powder flow
+- Flow property / unit: Mass / kg
+- Amount rule: Measure waste transferred for treatment or recovery by destination and reconcile it with batch records. Exclude internal rework, reusable product returns and separately marketed co-products.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_material_losses`
+- Sources: `idf-bulletin-445-2010`
 
 ##### Elementary flows
 

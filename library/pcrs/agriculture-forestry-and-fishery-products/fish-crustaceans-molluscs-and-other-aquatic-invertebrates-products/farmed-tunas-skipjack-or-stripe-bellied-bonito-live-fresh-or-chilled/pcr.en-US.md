@@ -140,15 +140,17 @@ Source basis — per 1,000 kg marketable reference product.
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-###### Transfer water, oxygen, fuel, and handling inputs (`transfer_water_oxygen_fuel_and_handling_inputs`)
+###### Treated process water supplied (`transfer_water`)
 
-This row records the selected exchange within the declared process and system boundary.
+Reconcile measured or allocated issues to this event. Keep supplies included by a service provider out of direct purchases.
+
+Provisional transfer input screening estimate (Default estimate (`default_estimate`)) applies to the group only. Check 0 to 10000 kg, m3, L, MJ, or kWh/1,000 kg marketable product on the following basis — broad first-pass transfer and stocking support input check (Process output (`process_output`)). Evidence comes from Reasoned estimate (`reasoned_estimate`). Keep unlike units separate and do not assign the group range to each exchange.
 
 Source basis — per stocking event and per 1,000 kg marketable reference product after normalization.
 
-- Selected flow: Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`; Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`; route-specific oxygen, towing, vessel service, anesthetic, or transfer material selected from site records
-- Flow property / unit: Mass, volume, fuel, or energy / kg, m3, L, MJ, or kWh
-- Amount rule: measured or allocated water, oxygen, vessel fuel, towing, transport, anesthetic, transfer equipment, and handling inputs by stocking event
+- Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Meter treated process water added and convert volume with density at the recorded temperature. Exclude recirculation. Record seawater and withdrawals separately.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -156,40 +158,74 @@ Source basis — per stocking event and per 1,000 kg marketable reference produc
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stock_origin_capture_transfer_and_stocking_records`
 - Sources: `fao-capture-based-aquaculture-guidelines-2011`, `asc-farm-standard-2025`
-- Range: Provisional transfer input screening estimate
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 10000
-  - Unit: kg, m3, L, MJ, or kWh/1,000 kg marketable product
-  - Basis: broad first-pass transfer and stocking support input check
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Waste flows
+###### Supplied gaseous oxygen (`transfer_oxygen`)
 
-###### Transfer mortalities and rejected stock (`transfer_mortalities_and_rejected_stock`)
-
-This row records the selected exchange within the declared process and system boundary.
+Use only for a separately documented exchange in this process.
 
 Source basis — per stocking event and per 1,000 kg marketable reference product after normalization.
 
-- Selected flow: Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`; route-specific mortality, rejected stock, and organic residue selected from site records
-- Flow property / unit: Mass or count / kg or item
-- Amount rule: measured mortality count, mortality mass where available, rejected stock, residue mass, disposal route, and recovery route
+- Selected flow: oxygen `f804eb52-65c3-4db0-9d2d-e463b29e6e4b`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- Amount rule: Meter gas at recorded temperature and pressure. Convert kg with documented density at those conditions. Exclude aeration electricity and oxygen included in services.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mortality_residue_and_escape_records`
-- Range: Provisional transfer mortality screening estimate
-  - Range role: QA guardrail (`qa_guardrail`)
-  - Lower: 0
-  - Upper: 1
-  - Unit: kg mortality/kg stock input
-  - Basis: broad mortality and rejection check during capture, transfer, acclimation, and stocking
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+- Collection protocol: `cp_stock_origin_capture_transfer_and_stocking_records`
+- Sources: `fao-capture-based-aquaculture-guidelines-2011`, `asc-farm-standard-2025`
+
+###### Diesel used for stock transfer (`transfer_diesel`)
+
+Use only for a separately documented exchange in this process.
+
+Source basis — per stocking event and per 1,000 kg marketable reference product after normalization.
+
+- Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Use actual petroleum diesel consumed for transfer. Convert L with documented lot density. Exclude fuel covered by a towing or transport service.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_stock_origin_capture_transfer_and_stocking_records`
+- Sources: `fao-capture-based-aquaculture-guidelines-2011`, `asc-farm-standard-2025`
+
+###### Contracted stock transfer (`transfer_service`)
+
+Use only for a separately documented exchange in this process.
+
+Source basis — per stocking event and per 1,000 kg marketable reference product after normalization.
+
+- Selected flow: Contracted stock transfer
+- Flow property / unit: Service / trip
+- Amount rule: Count documented towing or vessel trips allocated to the stock. Retain distance, load and provider coverage.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_stock_origin_capture_transfer_and_stocking_records`
+- Sources: `fao-capture-based-aquaculture-guidelines-2011`, `asc-farm-standard-2025`
+
+###### Stock transfer anaesthetic (`transfer_anesthetic`)
+
+Use only for a separately documented exchange in this process.
+
+Source basis — per stocking event and per 1,000 kg marketable reference product after normalization.
+
+- Selected flow: Stock transfer anaesthetic
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh the supplied formulation by active ingredient and concentration. Record other handling materials and equipment service separately when used.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_stock_origin_capture_transfer_and_stocking_records`
+- Sources: `fao-capture-based-aquaculture-guidelines-2011`, `asc-farm-standard-2025`
 
 #### Outputs
 
@@ -216,6 +252,32 @@ Source basis — accepted stock entering controlled grow-out or fattening.
   - Upper: 1
   - Unit: kg/kg biological stock input
   - Basis: accepted stock fraction after capture or receipt, transport, acclimation, grading, and transfer
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
+##### Waste flows
+
+###### Discarded stock on transfer (`transfer_discarded_biomass`)
+
+Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products.
+
+Source basis — per stocking event and per 1,000 kg marketable reference product after normalization.
+
+- Selected flow: Discarded stock on transfer
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh mortalities and discarded stock separately for each transfer. Retain counts, condition, handling residues and destination records.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_mortality_residue_and_escape_records`
+- Range: Provisional transfer mortality screening estimate
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg mortality/kg stock input
+  - Basis: broad mortality and rejection check during capture, transfer, acclimation, and stocking
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
@@ -250,15 +312,17 @@ Source basis — per 1,000 kg marketable reference product.
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-###### Feed, fresh bait, and feed additives (`feed_fresh_bait_and_feed_additives`)
+###### Formulated grow-out ration (`growout_feed`)
 
-This row records the selected exchange within the declared process and system boundary.
+Keep lot, species, life stage and issue records. Deduct returns and count each feed once. Document natural foraging, stock, culture unit, period and evidence for any zero-added-feed claim. Track feed losses separately.
+
+Provisional feed and bait screening estimate (Default estimate (`default_estimate`)) applies to the group only. Check 0 to 50 kg feed or bait/kg marketable product on the following basis — broad first-pass feed or bait input check for tuna hatchery, grow-out, ranching, and fattening routes (Process output (`process_output`)). Evidence comes from Reasoned estimate (`reasoned_estimate`). Keep unlike units separate and do not assign the group range to each exchange.
 
 Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization.
 
-- Selected flow: Fresh bait `40685ba7-0e7f-41bc-92b0-cec9e6696f19`; Fry feed `3b09065d-9675-4dad-8d0e-1035b5cca324`; route-specific grow-out feed, bait fish, live feed, medicines, supplements, or additives selected from foreground records
-- Flow property / unit: Mass, volume, active ingredient, or dose / kg, L, g active ingredient, or dose
-- Amount rule: measured formulated feed, fresh bait, frozen bait, live feed, medicated feed, additives, feeding losses, and supplier or bait species basis
+- Selected flow: Formulated grow-out ration
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh each purchased ration by formulation, moisture and stock batch. Exclude starter feed. Separate medicated feed and do not repeat ingredients in complete feed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -266,14 +330,40 @@ Source basis — per grow-out or fattening batch and per 1,000 kg marketable ref
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_bait_and_feed_composition_records`
 - Sources: `fao-atlantic-bluefin-tuna-culture`, `fao-capture-based-aquaculture-2008`, `asc-feed-standard-2026`, `asc-farm-standard-2025`
-- Range: Provisional feed and bait screening estimate
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 50
-  - Unit: kg feed or bait/kg marketable product
-  - Basis: broad first-pass feed or bait input check for tuna hatchery, grow-out, ranching, and fattening routes
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
+###### Fresh grow-out bait (`growout_bait`)
+
+Use only for a separately documented exchange in this process.
+
+Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization.
+
+- Selected flow: Fresh grow-out bait
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh fresh bait by species and supply state. Keep frozen and live bait separate. The hatchery bait record alone does not establish a grow-out match.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_feed_bait_and_feed_composition_records`
+- Sources: `fao-atlantic-bluefin-tuna-culture`, `fao-capture-based-aquaculture-2008`, `asc-feed-standard-2026`, `asc-farm-standard-2025`
+
+###### Separately supplied feed supplement (`growout_supplement`)
+
+Use only for a separately documented exchange in this process.
+
+Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization.
+
+- Selected flow: Separately supplied feed supplement
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh net supplements or additives by formulation and batch. Exclude components included by the feed supplier.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_feed_bait_and_feed_composition_records`
+- Sources: `fao-atlantic-bluefin-tuna-culture`, `fao-capture-based-aquaculture-2008`, `asc-feed-standard-2026`, `asc-farm-standard-2025`
 
 ###### Grow-out — metered AC electricity (`growout_electricity`)
 
@@ -395,33 +485,6 @@ Use only for separately leased cages. Sum occupied days per identified cage and 
 - Collection protocol: `cp_water_energy_vessel_cage_and_site_records`
 - Sources: `fao-capture-based-aquaculture-guidelines-2011`, `asc-farm-standard-2025`
 
-##### Waste flows
-
-###### Mortalities, uneaten feed, residues, and escaped fish (`mortalities_uneaten_feed_residues_and_escaped_fish`)
-
-This row records the selected exchange within the declared process and system boundary.
-
-Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization.
-
-- Selected flow: Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`; route-specific mortalities, uneaten feed, fish residue, net cleaning residue, escape organism, and waste-treatment flow selected from site records
-- Flow property / unit: Mass or count / kg or item
-- Amount rule: measured mortality count and mass, feed residue, sludge or organic residue, escape count where applicable, fate, disposal route, recovery route, and receiving environment
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mortality_residue_and_escape_records`
-- Sources: `asc-farm-standard-2025`
-- Range: Provisional grow-out residue screening estimate
-  - Range role: QA guardrail (`qa_guardrail`)
-  - Lower: 0
-  - Upper: 5
-  - Unit: kg residue/kg marketable product
-  - Basis: broad first-pass mortality, residue, and uneaten feed check
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
 #### Outputs
 
 ##### Product flows
@@ -449,6 +512,44 @@ Source basis — harvest-size biomass entering final handling.
   - Basis: broad growth, survival, and fattening mass-balance check
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
+##### Waste flows
+
+###### Removed culture residues (`growout_discarded_biomass`)
+
+Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products.
+
+Provisional grow-out residue screening estimate (QA guardrail (`qa_guardrail`)) applies to the group only. Check 0 to 5 kg residue/kg marketable product on the following basis — broad first-pass mortality, residue, and uneaten feed check (Process output (`process_output`)). Evidence comes from Reasoned estimate (`reasoned_estimate`). Keep unlike units separate and do not assign the group range to each exchange.
+
+Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization.
+
+- Selected flow: Removed culture residues
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh collected mortalities, feed residues and other removed biomass separately. Retain applicable shell, moult, biofouling, mortality count and fate records. Document escapes and uncollected losses separately from transferred waste.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_mortality_residue_and_escape_records`
+- Sources: `asc-farm-standard-2025`
+
+###### Separated treatment sludge (`growout_removed_sludge`)
+
+Use only for a separately documented exchange in this process.
+
+Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization.
+
+- Selected flow: Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh only removed semi-solid water treatment sludge as handed over. Document solids content and exclude residues already in wastewater or biomass.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_mortality_residue_and_escape_records`
+- Sources: `asc-farm-standard-2025`
 
 ### Process: Harvest, Live Holding, Chilling, and Pack-out (`harvest_live_holding_chilling_and_packout`)
 
@@ -601,32 +702,6 @@ Verify use on the actual route and retain the lot record.
 - Collection protocol: `cp_packaging_ice_chilling_and_dispatch_records`
 - Sources: `codex-cxc-52-2003`, `asc-farm-standard-2025`
 
-##### Waste flows
-
-###### Handling rejects, bleed water, packaging waste, and residues (`handling_rejects_bleed_water_packaging_waste_and_residues`)
-
-This row records the selected exchange within the declared process and system boundary.
-
-Source basis — per 1,000 kg marketable reference product.
-
-- Selected flow: Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`; route-specific rejects, bleed water, wastewater, packaging waste, viscera, and fish residue selected from site records
-- Flow property / unit: Mass or volume / kg or m3
-- Amount rule: measured rejected fish, handling losses, bleed water, wastewater, packaging waste, residue mass, disposal route, recovery route, and receiving environment
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mortality_residue_and_escape_records`
-- Range: Final handling residue QA guardrail
-  - Range role: QA guardrail (`qa_guardrail`)
-  - Lower: 0
-  - Upper: 1
-  - Unit: kg residue/kg marketable product
-  - Basis: broad reject, bleed-water solids, packaging waste, and residue check
-  - Basis kind: Reference flow (`reference_flow`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
 #### Outputs
 
 ##### Product flows
@@ -653,6 +728,42 @@ Output measurement — fixed reference output after declared grading, chilling, 
   - Basis: fixed reference flow output
   - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Identity reference (`identity_reference`)
+
+##### Waste flows
+
+###### Discarded processing rejects (`packout_discarded_biomass`)
+
+Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products.
+
+Final handling residue QA guardrail (QA guardrail (`qa_guardrail`)) applies to the group only. Check 0 to 1 kg residue/kg marketable product on the following basis — broad reject, bleed-water solids, packaging waste, and residue check (Reference flow (`reference_flow`)). Evidence comes from Reasoned estimate (`reasoned_estimate`). Keep unlike units separate and do not assign the group range to each exchange.
+
+Source basis — per 1,000 kg marketable reference product.
+
+- Selected flow: Discarded processing rejects
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh discarded biomass by fraction. Keep rejects, mortalities, trimmings and shell residues separate where applicable. Retain counts and reconcile handling losses without counting marketed by-products.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_mortality_residue_and_escape_records`
+
+###### Discarded packaging material (`packout_discarded_packaging`)
+
+Use only for a separately documented exchange in this process.
+
+Source basis — per 1,000 kg marketable reference product.
+
+- Selected flow: Discarded packaging material
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh discarded packaging by material and treatment at the point of discard. Deduct contents, returnable items and packaging already counted at an earlier stage.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_mortality_residue_and_escape_records`
 
 ### Process: Delivery to Declared Gate (`delivery_to_declared_gate`)
 

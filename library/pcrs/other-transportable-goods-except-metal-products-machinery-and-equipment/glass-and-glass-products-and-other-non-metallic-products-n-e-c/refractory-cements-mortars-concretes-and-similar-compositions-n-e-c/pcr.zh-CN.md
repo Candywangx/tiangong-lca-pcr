@@ -53,7 +53,7 @@ sync_with: pcr.en-US.md
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | reference_mass | 参考产品 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | cp_release 实测排除全部包装的实际含水干供料净质量，Q 含唯一放行期末成品一次。袋容量或实验烧后密度不证明净产品质量。 |
-| native_extensive | 所有清单行 | 逐行原生广延属性 | 声明行单位 | kg MJ m3 t*km 分开，参考质量 kg 不约束所有能源水运输输入。硅灰原生体积如需质量核对，须独立测粉体状态密度。 |
+| native_extensive | 所有清单行 | 逐行原生广延属性 | 声明行单位 | kg MJ m3 t*km 分开，参考质量 kg 不约束所有能源水运输输入。硅灰按 kg 记录，换算时保留实测体积和同状态堆积密度。 |
 | single_normalization | 所有清单行 | 本行属性 | 本行单位每参考流 | 协议保留未除原数量，原始换算真实归属在 normalize_once 前完成；卡片只读同次最终结果，原批次服务用 Qc 和 H，不用当期 Q。 |
 
 ## 5. 系统边界
@@ -175,11 +175,11 @@ sync_with: pcr.en-US.md
 
 ###### 致密化硅灰添加（`silica_fume`）
 
-采集真实供货体积，或称量干态与收货质量并依 cp_material 独立测量同状态堆积密度；物理质量账采用独立确定质量，归一清单保持原生体积。 原生硅灰为致密化 CAS69012-64-2，来自硅或硅铁制造副产物，标示干燥或煅烧、工厂生产混合，参考属性为体积 m3。只适用于相容的致密化供货粉体，不是气相二氧化硅、石英或硅溶胶。记录实际含水、致密化、装填及沉降状态；任何质量体积换算须独立测量同状态堆积密度。原生体积属性不允许套用水密度或编造粉体密度。
+仅当供应商确认致密化等级时，才使用硅或硅铁生产副产的非晶硅灰（CAS 69012-64-2）。排除气相二氧化硅、石英和硅溶胶。按声明的含水基准称量该批次。若按体积采集，须在相同含水、压实及沉降状态下独立测定堆积密度，不得套用水或通用粉体密度。
 
 - 选定流：硅灰 `cf0bbd10-aa7a-42eb-af87-fb8f0915fdaf`
-- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
-- 数量规则：采用第8节本行按所标制造 Q 或原服务 Qc 得到的唯一单位结果；cp_material。保留真实分子单位，不再次除。
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：采用 cp_material 中的称量质量，或以体积 V（m3）乘实测堆积密度（kg/m3）计算质量。按第 8 节的制造产量 Q 归一化一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -1563,7 +1563,7 @@ sync_with: pcr.en-US.md
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| raw_unit_conversion | 所有清单行 | 逐原广延分子先转为本行单位再归属。kWh*3.6 为 MJ；真实运段求 payload_t*distance_km。确需时以独立测得同物质同状态密度乘体积得质量；硅灰 m3 保留原生参考。仅真实速率按记录时间积分，积分体积不再乘时间。计件转千克须独立实测制品质量配置；item 与 Item(s) 仅因子1。 | raw_e; raw_units; independent_state; density; payload_t; distance_km; rate_e; time_e | U_e | `almatis-alumina-spinel-castables`; `idem-vesuvius-castable-line-2003`; `lancaster-refractory-mixing`; `ilcd-detailed-guidance-2010` |
+| raw_unit_conversion | 所有清单行 | 逐原广延分子先转为本行单位再归属。kWh*3.6 为 MJ；真实运段求 payload_t*distance_km。确需时以独立测得同物质同状态密度乘体积得质量。硅灰采用供货粉体的实测堆积密度。仅真实速率按记录时间积分，积分体积不再乘时间。计件转千克须独立实测制品质量配置；item 与 Item(s) 仅因子1。 | raw_e; raw_units; independent_state; density; payload_t; distance_km; rate_e; time_e | U_e | `almatis-alumina-spinel-castables`; `idem-vesuvius-castable-line-2003`; `lancaster-refractory-mixing`; `ilcd-detailed-guidance-2010` |
 | manufacturing_attribution | 制造负荷 | 逐交换向量以已转换真实当期负荷加期初原料在制品未分配继承，减期末未放行原料在制品真实未分配库存继承，依第7节归属形成 A_e。不扣已入 Q 的期末已放行成品。纳入失败 Q=0 试验待机清料真实重工；内部回收继承并抵消。 逐交换声明收货/发生量或已经扣过库存的实际消耗基准；净消耗原料不再次对同一库存加减，但实际耗用的期初材料仍承接真实上游历史，未放行WIP及非WIP向量用一致基准。普通废物外送/销售不能自动扣除原制造/处理负荷，只按第7节实际功能与归属处理。 | U_e; Bopen_e; Bclose_e; allocation_e; cp_material; cp_energy; cp_asset | A_e | `idem-vesuvius-castable-line-2003`; `ilcd-detailed-guidance-2010` |
 | service_attribution | 原批次服务 | S_e 仅含观测 H 内真实新增仓储搬运二次包装发运复验重工处理，依第7节归属原批次 Qc。继承制造向量附着保存，不重分移除或造产量。退件水分和废弃材料变化显式记实物流，不改成净交付分母或自动冲回。 | U_e; Qc; H; service_driver; cp_fg; cp_service; cp_pack | S_e | `trent-factory-castables`; `ilcd-detailed-guidance-2010` |
 | physical_reconciliation | 制造成品服务合并 | 独立保存未分配总实物账：制造期初原料在制品加真实接收，等于期末未放行原料在制品加首次放行料及真实废物排放转移，并显列独立水反应变化。成品期初加制造接收加实退 R，等于期末加实发 G 加实测损失等出口，并明确状态变化。各内部门相加后抵消相符移交，再合并逐 b_pack 包装和资产流体账，净料子平衡不含包装资产；完整制造、成品及合并门须加上各自核对的附着包装、资产流体移动和总大气载流。不按经济份额缩减实物总量。 FG实际状态质量桥须显式记录期初+首次放行收货+总退回+独立新增材料/水=期末+总发运+销毁+移除旧料+独立水损失+其他真实出口，所有项互斥，其他流已携水料只记一次；期末含新增量并不取消实际入流。干供参考量、原Qc和湿态实物变化分开。 | gross_receipts; gross_exits; physical_stocks; reaction_evidence; cp_release; cp_fg; cp_pack; cp_air; cp_asset | physical_gate_checks | `almatis-alumina-spinel-castables`; `idem-vesuvius-castable-line-2003`; `jrc-ceramic-bref-2007`; `ilcd-detailed-guidance-2010` |

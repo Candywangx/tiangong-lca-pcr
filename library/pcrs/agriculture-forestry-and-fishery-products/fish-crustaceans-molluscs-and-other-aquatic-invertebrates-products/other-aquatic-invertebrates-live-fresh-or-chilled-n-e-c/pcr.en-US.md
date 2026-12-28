@@ -187,32 +187,6 @@ Use only for separately contracted vessel time. Match trip and task logs to bill
 - Collection protocol: `cp_production_harvest_collection_and_receipt_records`
 - Sources: `fao-code-responsible-fisheries-1995`, `codex-cxc-52-2003`
 
-##### Waste flows
-
-###### Bycatch, mortalities, rejected biomass, and receipt residues (`bycatch_mortalities_rejected_biomass_and_receipt_residues`)
-
-This row records the selected exchange within the declared process and system boundary.
-
-Source basis — per production, harvest, collection, or receipt lot and per 1,000 kg marketable reference product after normalization.
-
-- Selected flow: Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`; route-specific bycatch, mortality, rejected organism, non-target material, wastewater, and residue flow selected from site records
-- Flow property / unit: Mass, volume, or count / kg, m3, or item
-- Amount rule: measured bycatch, mortalities, rejected organisms, non-target material, drainage or wastewater, residue mass, fate, disposal route, recovery route, and receiving environment
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_reject_residue_bycatch_mortality_and_discharge_records`
-- Range: Provisional receipt residue screening estimate
-  - Range role: QA guardrail (`qa_guardrail`)
-  - Lower: 0
-  - Upper: 10
-  - Unit: kg residue/kg accepted lot
-  - Basis: broad bycatch, mortality, rejection, drainage, and residue check at production or receipt
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
 #### Outputs
 
 ##### Product flows
@@ -240,6 +214,42 @@ Source basis — accepted lot entering live, fresh, or chilled handling.
   - Basis: broad lot-to-marketable mass-balance check before final sorting and drainage
   - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
+##### Waste flows
+
+###### Discarded landing residues (`landing_discarded_biomass`)
+
+Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products.
+
+Provisional receipt residue screening estimate (QA guardrail (`qa_guardrail`)) applies to the group only. Check 0 to 10 kg residue/kg accepted lot on the following basis — broad bycatch, mortality, rejection, drainage, and residue check at production or receipt (Process output (`process_output`)). Evidence comes from Reasoned estimate (`reasoned_estimate`). Keep unlike units separate and do not assign the group range to each exchange.
+
+Source basis — per production, harvest, collection, or receipt lot and per 1,000 kg marketable reference product after normalization.
+
+- Selected flow: Discarded landing residues
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh discarded non-target material and rejected biomass separately. Retain species, counts, bycatch fate and landing records. Exclude live returns and free drainage.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_reject_residue_bycatch_mortality_and_discharge_records`
+
+###### Wastewater transferred for treatment (`landing_wastewater_transfer`)
+
+Use only for a separately documented exchange in this process.
+
+Source basis — per production, harvest, collection, or receipt lot and per 1,000 kg marketable reference product after normalization.
+
+- Selected flow: Wastewater transferred for treatment
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- Amount rule: Use metered volume or a documented water balance excluding recirculation, retention and separately managed streams. Track bleed water, spent ice and drainage only where collected. Keep direct releases by substance and receiving compartment separate. A mass link requires measured stream density at handover.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_reject_residue_bycatch_mortality_and_discharge_records`
 
 ### Process: Sorting, Holding, Chilling, and Pack-out (`sorting_holding_chilling_and_packout`)
 
@@ -407,32 +417,6 @@ Count an independently billed refrigerant maintenance intervention from its work
 - Collection protocol: `cp_packaging_ice_chilling_and_dispatch_records`
 - Sources: `codex-cxc-52-2003`
 
-##### Waste flows
-
-###### Sorting rejects, mortalities, drainage, wastewater, and packaging waste (`sorting_rejects_mortalities_drainage_wastewater_and_packaging_waste`)
-
-This row records the selected exchange within the declared process and system boundary.
-
-Source basis — per 1,000 kg marketable reference product.
-
-- Selected flow: Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`; route-specific rejected organisms, mortalities, drainage, wastewater, spent ice, packaging waste, and organic residue selected from site records
-- Flow property / unit: Mass or volume / kg or m3
-- Amount rule: measured rejects, mortalities, drainage, wastewater, spent ice, packaging waste, residue mass, disposal route, recovery route, and receiving environment
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_reject_residue_bycatch_mortality_and_discharge_records`
-- Range: Final handling residue QA guardrail
-  - Range role: QA guardrail (`qa_guardrail`)
-  - Lower: 0
-  - Upper: 10
-  - Unit: kg or m3/kg marketable product
-  - Basis: broad reject, mortality, drainage, wastewater, spent ice, packaging waste, and residue check
-  - Basis kind: Reference flow (`reference_flow`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
 #### Outputs
 
 ##### Product flows
@@ -459,6 +443,58 @@ Output measurement — fixed reference output after declared sorting, drainage, 
   - Basis: fixed reference flow output
   - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Identity reference (`identity_reference`)
+
+##### Waste flows
+
+###### Discarded processing rejects (`packout_discarded_biomass`)
+
+Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products.
+
+Final handling residue QA guardrail (QA guardrail (`qa_guardrail`)) applies to the group only. Check 0 to 10 kg or m3/kg marketable product on the following basis — broad reject, mortality, drainage, wastewater, spent ice, packaging waste, and residue check (Reference flow (`reference_flow`)). Evidence comes from Reasoned estimate (`reasoned_estimate`). Keep unlike units separate and do not assign the group range to each exchange.
+
+Source basis — per 1,000 kg marketable reference product.
+
+- Selected flow: Discarded processing rejects
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh discarded biomass by fraction. Keep rejects, mortalities, trimmings and shell residues separate where applicable. Retain counts and reconcile handling losses without counting marketed by-products.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_reject_residue_bycatch_mortality_and_discharge_records`
+
+###### Wastewater transferred for treatment (`packout_wastewater_transfer`)
+
+Use only for a separately documented exchange in this process.
+
+Source basis — per 1,000 kg marketable reference product.
+
+- Selected flow: Wastewater transferred for treatment
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- Amount rule: Use metered volume or a documented water balance excluding recirculation, retention and separately managed streams. Track bleed water, spent ice and drainage only where collected. Keep direct releases by substance and receiving compartment separate. A mass link requires measured stream density at handover.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_reject_residue_bycatch_mortality_and_discharge_records`
+
+###### Discarded packaging material (`packout_discarded_packaging`)
+
+Use only for a separately documented exchange in this process.
+
+Source basis — per 1,000 kg marketable reference product.
+
+- Selected flow: Discarded packaging material
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh discarded packaging by material and treatment at the point of discard. Deduct contents, returnable items and packaging already counted at an earlier stage.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_reject_residue_bycatch_mortality_and_discharge_records`
 
 ### Process: Delivery to Declared Gate (`delivery_to_declared_gate`)
 

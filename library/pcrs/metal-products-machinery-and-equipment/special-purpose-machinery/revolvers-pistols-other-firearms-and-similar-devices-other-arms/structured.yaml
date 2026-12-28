@@ -93,7 +93,7 @@ measurement_rules:
       name: "Mass"
       uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
     required_unit: "kg"
-    rule: "Reconcile water on a mass basis. Keep the wastewater transfer in its native m3. For a volume V use measured stream density and, for contained water, the measured water mass fraction. Retain sampling conditions and uncertainty."
+    rule: "Reconcile water on a mass basis. Keep the metered m3 and report transferred wastewater in kg. For a volume V use measured stream density and, for contained water, the measured water mass fraction. Retain sampling conditions and uncertainty."
 process_map:
   - id: plant
     name: "Plant production and environmental accounts"
@@ -175,10 +175,10 @@ process_inventory:
           flow_type: "waste"
           flow_ref:
             uuid: "d2d44ce1-c0f4-461d-9413-f4b33e0d200f"
-          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Use for one metered transfer with generic wastewater identity at the plant. Document composition, receiver and treatment separately. Split distinct streams and direct environmental discharges."
           amount:
-            expression: "Attributed volume sent to the documented receiver divided by accepted net mass"
+            expression: "Sum attributed wastewater volumes (m3) multiplied by their measured stream densities (kg/m3) and divide by accepted net mass. Use the whole wastewater mass for the transfer."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -408,7 +408,7 @@ dataset_production:
       record_type: "water ledger"
       raw_fields: "intake by source, outfall volume, density, water fraction, receiver, stocks, reuse, vapour, sampling dates and medium"
       collection_method: "Match meters to sampled streams and receiver records. Check independent evaporation evidence and account for retained water."
-      unit: "kg for water, m3 for wastewater, kg/m3 for density"
+      unit: "kg for water and wastewater, m3 for metered volume, kg/m3 for density"
       frequency: "each interval and transfer"
       temporal_coverage: "matched production and monitoring periods"
       site_scope: "site water boundary"
@@ -544,18 +544,18 @@ data_sources:
     used_for: "Exact energy conversion only."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:fc3586a0531d3a2ca5eed3f37d80b08dafa5706cbc7372950aebbf249ccc3bda"
+  source_sha256: "sha256:dfc12b03833df7704561ffbd49b5e27b77abfa164d69f0b66e4d1cae76dc1420"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_4940"
+    - unit_id: "normative_4954"
       family: "system_boundary"
       span:
         start:
-          offset: 4940
+          offset: 4954
           line: 57
           column: 1
         end:
-          offset: 7645
+          offset: 7659
           line: 77
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Plant receipts and opening stocks of inputs and work in progress with their associated inventories |\n| starting_condition_role | Gate-to-gate foreground from receipt through first transfer to saleable stock |\n| product_classification_scope | Require independent CPC 3.0 44730 documentation for one family of new, complete own-account goods, first released at one plant in one period with measured net mass. Exclude other classes including 44720, separate parts, ammunition or energetic contents, mixed bundles, unfinished, used or reconditioned goods, resale, repacking and processing services. |\n| recursive_input_rule | Segregate finished purchases, returns and transfers from new output. Do not link this mix to itself. Trace outside work once at the supplier boundary and cancel matched internal transfers. |\n| upstream_dataset_requirement | For an extended system match each actual purchase, utility, transport leg, contracted service and waste destination to a reviewed provider inventory with compatible scope, place, period and units. Reconcile overlaps before linking. |\n| disclosure | Report gate, period cut-offs, inventory coverage, excluded stages, confidential evidence available for review, gaps and sensitivity to uncertain shares. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `eligible_lots` | production account | Match each coded lot to proof of ownership, declared delivery state and signed first release. Resolve incompatible headings or mixed sales records before inclusion. Separate current output, sales, returns and subcontract fees. | `unsd-cpc`, `prodcom` |\n| `plant_scope` | site inventory | Include actual input consumption, production losses, rejects, rework, direct releases, on-site treatment, attributable shared services and packaging applied before first release. Carry opening work into the matched lots and defer closing work with its burdens. | `ilcd` |\n| `external_scope` | outside the gate | Disclose capital goods, upstream supply, external treatment, post-release storage, subsequent packing, distribution, use and end of life outside this foreground. Preserve the exchanges crossing the gate. No cradle-to-gate claim follows from the foreground alone. | `ilcd` |\n| `complete_register` | inventory coverage | Populate a separate exchange for every actual material, fuel, utility, service, waste and emitted substance by medium, including exchanges absent from the cards below. Keep independently reviewable source inventories where public data must be aggregated. Withheld and unverified flows remain gaps. | `ilcd` |\n\n"
@@ -575,11 +575,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 4940
+              offset: 4954
               line: 57
               column: 1
             end:
-              offset: 4961
+              offset: 4975
               line: 57
               column: 22
           text: "## 5. System Boundary"
@@ -595,15 +595,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_15107"
+    - unit_id: "normative_15214"
       family: "allocation"
       span:
         start:
-          offset: 15107
+          offset: 15214
           line: 252
           column: 1
         end:
-          offset: 16308
+          offset: 16415
           line: 260
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `split_first` | shared accounts | Subtract each disjoint dedicated reading once from the same total. Reject a negative residual R. At R = 0 keep dedicated amounts only, without division. For R > 0 allocate R × dᵢ / Σd using documented nonnegative physical drivers for every user, including excluded lines. Require a positive sum, shares summing to one, reconciliation to R and a sensitivity check. Keep unsupported splits unresolved. | `ilcd` |\n| `rejects` | rejects and recirculation | Retain attributable loss and rework burdens with the eligible production. Cancel internal loops in the external balance while retaining their resource use. A returned or re-entered lot generates no new output. | `ilcd` |\n| `joint_outputs` | residual materials | Keep waste handling separate from co-product allocation. Require receiver evidence and a documented product function for co-product status. Subdivide first, justify remaining physical causality by exchange and test sensitivity. No automatic credit for recovery or resale. Allocation shares never replace physical quantities. | `ilcd` |\n\n"
@@ -623,11 +623,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 15107
+              offset: 15214
               line: 252
               column: 1
             end:
-              offset: 15147
+              offset: 15254
               line: 252
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -643,15 +643,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22828"
+    - unit_id: "normative_22954"
       family: "validation"
       span:
         start:
-          offset: 22828
+          offset: 22954
           line: 291
           column: 1
         end:
-          offset: 24314
+          offset: 24440
           line: 300
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `check_scope` | eligibility | Reject an unclassified, mixed-heading, service-only or unverified delivery population. Check that eligible unsold lots are included and dispatches from prior production, external purchases and returns do not increase D. | `unsd-cpc`, `prodcom` |\n| `check_mass` | finished_mix | Require a unique output link, positive measured D, documented tare or verified direct net weight, stock reconciliation and exactly 1 kg after normalization. Reject duplicate releases, nonfinite amounts and division by counts. | `ilcd` |\n| `check_register` | plant and packing | Verify complete atomic inputs, outputs, losses, waste receivers and direct emissions against site records. Check packaging outside net weight, water and material closure, meter overlap, allocation totals and carryover. An unsupported zero, unresolved discrepancy or inaccessible required inventory blocks a complete result. Reject negative residuals even if allocations sum to the meter total. Verify dedicated amounts alone at zero residual and driver coverage for positive residuals. | `ilcd` |\n| `check_links` | exchange records | Verify each flow's actual state, property, unit, destination and protocol. Check kWh conversion once and ensure a waste transfer is never repeated as a direct emission. Report excluded external stages and prevent double counting linked services. | `nist-si`, `ilcd` |\n\n"
@@ -671,11 +671,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22828
+              offset: 22954
               line: 291
               column: 1
             end:
-              offset: 22850
+              offset: 22976
               line: 291
               column: 23
           text: "## 9. Validation Rules"
@@ -695,193 +695,193 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "eligible_lots"
       identity_kind: "explicit"
-      unit_id: "normative_4940"
+      unit_id: "normative_4954"
       source_span:
         start:
-          offset: 6375
+          offset: 6389
           line: 72
           column: 1
         end:
-          offset: 6668
+          offset: 6682
           line: 72
           column: 294
     - pointer: "/system_boundary/rules/1"
       rule_id: "plant_scope"
       identity_kind: "explicit"
-      unit_id: "normative_4940"
+      unit_id: "normative_4954"
       source_span:
         start:
-          offset: 6669
+          offset: 6683
           line: 73
           column: 1
         end:
-          offset: 6975
+          offset: 6989
           line: 73
           column: 307
     - pointer: "/system_boundary/rules/2"
       rule_id: "external_scope"
       identity_kind: "explicit"
-      unit_id: "normative_4940"
+      unit_id: "normative_4954"
       source_span:
         start:
-          offset: 6976
+          offset: 6990
           line: 74
           column: 1
         end:
-          offset: 7289
+          offset: 7303
           line: 74
           column: 314
     - pointer: "/system_boundary/rules/3"
       rule_id: "complete_register"
       identity_kind: "explicit"
-      unit_id: "normative_4940"
+      unit_id: "normative_4954"
       source_span:
         start:
-          offset: 7290
+          offset: 7304
           line: 75
           column: 1
         end:
-          offset: 7643
+          offset: 7657
           line: 75
           column: 354
     - pointer: "/allocation_rules/0"
       rule_id: "split_first"
       identity_kind: "explicit"
-      unit_id: "normative_15107"
+      unit_id: "normative_15214"
       source_span:
         start:
-          offset: 15220
+          offset: 15327
           line: 256
           column: 1
         end:
-          offset: 15666
+          offset: 15773
           line: 256
           column: 447
     - pointer: "/allocation_rules/1"
       rule_id: "rejects"
       identity_kind: "explicit"
-      unit_id: "normative_15107"
+      unit_id: "normative_15214"
       source_span:
         start:
-          offset: 15667
+          offset: 15774
           line: 257
           column: 1
         end:
-          offset: 15929
+          offset: 16036
           line: 257
           column: 263
     - pointer: "/allocation_rules/2"
       rule_id: "joint_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_15107"
+      unit_id: "normative_15214"
       source_span:
         start:
-          offset: 15930
+          offset: 16037
           line: 258
           column: 1
         end:
-          offset: 16306
+          offset: 16413
           line: 258
           column: 377
     - pointer: "/validation_rules/0"
       rule_id: "check_scope"
       identity_kind: "explicit"
-      unit_id: "normative_22828"
+      unit_id: "normative_22954"
       source_span:
         start:
-          offset: 22923
+          offset: 23049
           line: 295
           column: 1
         end:
-          offset: 23200
+          offset: 23326
           line: 295
           column: 278
     - pointer: "/validation_rules/1"
       rule_id: "check_mass"
       identity_kind: "explicit"
-      unit_id: "normative_22828"
+      unit_id: "normative_22954"
       source_span:
         start:
-          offset: 23201
+          offset: 23327
           line: 296
           column: 1
         end:
-          offset: 23469
+          offset: 23595
           line: 296
           column: 269
     - pointer: "/validation_rules/2"
       rule_id: "check_register"
       identity_kind: "explicit"
-      unit_id: "normative_22828"
+      unit_id: "normative_22954"
       source_span:
         start:
-          offset: 23470
+          offset: 23596
           line: 297
           column: 1
         end:
-          offset: 24007
+          offset: 24133
           line: 297
           column: 538
     - pointer: "/validation_rules/3"
       rule_id: "check_links"
       identity_kind: "explicit"
-      unit_id: "normative_22828"
+      unit_id: "normative_22954"
       source_span:
         start:
-          offset: 24008
+          offset: 24134
           line: 298
           column: 1
         end:
-          offset: 24312
+          offset: 24438
           line: 298
           column: 305
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_4940"
+      unit_id: "normative_4954"
       source_span:
         start:
-          offset: 4940
+          offset: 4954
           line: 57
           column: 1
         end:
-          offset: 4961
+          offset: 4975
           line: 57
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_4940"
+      unit_id: "normative_4954"
       source_span:
         start:
-          offset: 4989
+          offset: 5003
           line: 61
           column: 1
         end:
-          offset: 6302
+          offset: 6316
           line: 68
           column: 170
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_15107"
+      unit_id: "normative_15214"
       source_span:
         start:
-          offset: 15107
+          offset: 15214
           line: 252
           column: 1
         end:
-          offset: 15147
+          offset: 15254
           line: 252
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22828"
+      unit_id: "normative_22954"
       source_span:
         start:
-          offset: 22828
+          offset: 22954
           line: 291
           column: 1
         end:
-          offset: 22850
+          offset: 22976
           line: 291
           column: 23
 projection_metadata:
@@ -891,5 +891,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:fc3586a0531d3a2ca5eed3f37d80b08dafa5706cbc7372950aebbf249ccc3bda"
-  generated_content_sha256: "sha256:2a66e5000c97c4ff1928b453c92ac63035276efc782bb05fdc1285ee9971c92b"
+    sha256: "sha256:dfc12b03833df7704561ffbd49b5e27b77abfa164d69f0b66e4d1cae76dc1420"
+  generated_content_sha256: "sha256:f32ac3eb7fac1373070662a7485c4e35b334c170db0fd58182291ddc4ab564eb"

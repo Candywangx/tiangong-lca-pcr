@@ -161,33 +161,6 @@ Raw collection or process basis: per 1 kg saleable reference product
 
 Use this product identity only when the actual formulation and grade are compatible. Retain supplier composition and mass records; do not substitute nutrient mass, dilute solution mass or service activity for the product mass. The UUID alone supplies neither a dose nor an emission factor.
 
-##### Waste flows
-
-###### Uncollected or rejected source biomass (`rejected_source_biomass`)
-
-Rejected bark, leaves, twigs, shrub material, or contaminated raw gum is recorded when it leaves the foreground system as waste or is returned to the source area.
-
-- Selected flow: Biogenic plant residue
-- Flow property / unit: Mass / kg dry matter
-- Amount rule: measured or calculated rejected biomass after source collection
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-Raw collection or process basis: per 1 kg saleable reference product
-
-- Normalization basis: per declared reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_residue_records`
-- Sources:
-- Range: Initial rejected biomass screen
-  - Range role: QA guardrail (`qa_guardrail`)
-  - Lower: 0
-  - Upper: 50
-  - Unit: kg dry matter
-  - Basis: per 1 kg saleable reference product
-  - Basis kind: Reference flow (`reference_flow`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
 ##### Elementary flows
 
 ###### Source-area land occupation disclosure (`source_area_occupation`)
@@ -246,7 +219,30 @@ Raw collection or process basis: per source collection or receipt process output
 
 ##### Waste flows
 
-##### Elementary flows
+###### Uncollected or rejected source biomass (`rejected_source_biomass`)
+
+Rejected bark, leaves, twigs, shrub material, or contaminated raw gum is recorded when it leaves the foreground system as waste or is returned to the source area.
+
+- Selected flow: Biogenic plant residue
+- Flow property / unit: Mass / kg dry matter
+- Amount rule: measured or calculated rejected biomass after source collection
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+Raw collection or process basis: per 1 kg saleable reference product
+
+- Normalization basis: per declared reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_residue_records`
+- Sources:
+- Range: Initial rejected biomass screen
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 50
+  - Unit: kg dry matter
+  - Basis: per 1 kg saleable reference product
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: Primary concentration, coagulation, boiling, or extraction (`primary_concentration_or_extraction`)
 

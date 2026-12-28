@@ -366,9 +366,9 @@ Record this exchange separately so one row identifies one physical or chemical f
 Source basis — per kg of measured made tea output from this process.
 
 - Applicability: Include only when gaseous natural gas is consumed for the declared process.
-- Selected flow: Natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
+- Selected flow: Natural gas, gaseous `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- Amount rule: Use metered pipeline gas at the declared handover conditions. For mass records, divide kg by the measured gas density (kg/m3) at the same temperature, absolute pressure and composition. Apply the kg screen only to mass records or mass reconstructed at those conditions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -1632,9 +1632,9 @@ Record this exchange separately so one row identifies one physical or chemical f
 Source basis — per kg of measured finished tea output from this process.
 
 - Applicability: Include only when gaseous natural gas is consumed for the declared process.
-- Selected flow: Natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
+- Selected flow: Natural gas, gaseous `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- Amount rule: Use metered pipeline gas at the declared handover conditions. For mass records, divide kg by the measured gas density (kg/m3) at the same temperature, absolute pressure and composition. Apply the kg screen only to mass records or mass reconstructed at those conditions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -2952,9 +2952,9 @@ Record this exchange separately so one row identifies one physical or chemical f
 Source basis — per 1 kg net conforming packaged tea output.
 
 - Applicability: Include only when gaseous natural gas is consumed for the declared process.
-- Selected flow: Natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
+- Selected flow: Natural gas, gaseous `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- Amount rule: Use metered pipeline gas at the declared handover conditions. For mass records, divide kg by the measured gas density (kg/m3) at the same temperature, absolute pressure and composition. Apply the kg screen only to mass records or mass reconstructed at those conditions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -3650,7 +3650,7 @@ Source basis — per 1 kg net conforming packaged tea output.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_recipe_and_route_records` | `tea_primary_manufacture`; `tea_finishing_blending` | Tea identity, recipe, and route | Batch route sheet and approved product specification | batch_id; tea_type; material_form; oxidation_or_fermentation_state; process_steps; ingredient_ids; ingredient_quantities; treatment; moisture_basis | Reconcile approved recipe and executed batch route; retain deviations and release decision. Mass-weight route records by conforming net output; do not combine undeclared tea forms | kg and declared route fields | Every batch | Same period as foreground inventory | Every represented site and product route | per 1 kg reference flow | Signed route sheet; approved specification; batch release record |
 | `cp_tea_material_receipts` | `tea_primary_manufacture`; `tea_finishing_blending` | Fresh leaf, made tea, and ingredients received | Calibrated scale ticket, goods receipt, supplier lot record | date; supplier; lot_id; material_identity; origin; gross_mass; tare; net_mass; moisture; accepted_mass; rejected_mass; upstream_dataset_id | Reconcile scale tickets to goods receipts and lot inventory. Sum accepted mass by material identity and route; preserve supplier coverage | kg as received; moisture in declared basis | Every receipt or batch | Same period as foreground inventory | All suppliers and sites represented | per 1 kg reference flow | Scale calibration; receipt reconciliation; supplier certificate where applicable |
-| `cp_energy_and_fuel_records` | `tea_primary_manufacture`; `tea_finishing_blending`; `tea_immediate_packaging` | Electricity, fuel, and purchased heat | Submeter, main meter, fuel receipt, run-time allocation record | meter_id; opening; closing; unit; fuel_identity; purchased_quantity; stock_change; process_time; allocation_key; conversion_factor | Prefer process submetering; reconcile allocated values to site meters and purchases. Sum by energy carrier; allocate only residual shared use under section 7 | Raw meter or purchase unit; converted kWh or MJ when needed | Per batch, shift, or meter interval | At least one representative year or the full shorter campaign | Every represented site | per 1 kg reference flow | Meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_energy_and_fuel_records` | `tea_primary_manufacture`; `tea_finishing_blending`; `tea_immediate_packaging` | Electricity, fuel, and purchased heat | Submeter, main meter, fuel receipt, run-time allocation record | meter_id; opening; closing; unit; fuel_identity; purchased_quantity; stock_change; process_time; allocation_key; conversion_factor, pipeline gas volume or mass, handover temperature, absolute pressure, composition and measured density for conversion | Prefer process submetering; reconcile allocated values to site meters and purchases. Sum by energy carrier; allocate only residual shared use under section 7 | Raw meter or purchase unit; converted kWh or MJ when needed, gas in m3 or kg, density in kg/m3 | Per batch, shift, or meter interval | At least one representative year or the full shorter campaign | Every represented site | per 1 kg reference flow | Meter calibration; invoice reconciliation; allocation worksheet |
 | `cp_water_records` | `tea_primary_manufacture`; `tea_finishing_blending` | Supplied water and wastewater | Water meter, discharge meter, cleaning log, treatment record | source; opening; closing; use_area; discharge_volume; stock_or_evaporation_basis; destination; treatment | Meter process and cleaning water where possible; otherwise reconcile a documented water balance. Sum supply and discharge by source and destination; normalize to process output | m3 or kg | Per meter interval and cleaning event | Same period as foreground inventory | Every represented site | per 1 kg reference flow | Meter calibration; water balance; treatment invoice or log |
 | `cp_packaging_bom_records` | `tea_immediate_packaging` | Immediate, secondary, and tertiary packaging | Approved BOM, component specification, unit-mass test, issue and return record | sku; package_net_content; component_id; material; unit_mass; units_issued; units_returned; conforming_packs; rejects; shipment_allocation | Verify component unit mass and reconcile BOM issues, returns, output, and waste. Calculate component mass per net kg output; keep components and materials separate | g or kg per component; package content in kg | Every SKU and production campaign | Same period as foreground inventory | All packaging formats represented | per 1 kg reference flow | Approved BOM; calibrated unit-mass test; inventory reconciliation; label record |
 | `cp_output_and_inventory_records` | `tea_primary_manufacture`; `tea_finishing_blending`; `tea_immediate_packaging` | Intermediate and final product output | Calibrated scale, production count, stock and release record | batch_id; product_identity; gross_mass; tare; net_tea_mass; packaging_mass; pack_count; net_content_per_pack; moisture; stock_change; disposition | Reconcile weighed output and pack count to released stock and declared net content. Sum conforming net output; keep packaging mass and nonconforming dispositions separate | kg net tea; kg packaging; count | Every batch | Same period as foreground inventory | Every represented product and site | per 1 kg reference flow | Scale calibration; legal metrology or label check; release and stock reconciliation |

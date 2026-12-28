@@ -436,14 +436,14 @@ process_inventory:
             ranges: []
         - row_id: processing_natural_gas_input
           role: "Natural gas for on-site heat"
-          name: "Natural gas in the gaseous state"
+          name: "Natural gas, gaseous"
           flow_type: "product"
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
           description: "Record pipeline natural gas combusted on site for cooking, evaporation, or drying."
           amount:
-            expression: "Metered mass or volume converted with measured density and declared net calorific value"
+            expression: "Use metered pipeline gas at the declared handover conditions. For mass records, divide kg by the measured gas density (kg/m3) at the same temperature, absolute pressure and composition. Use the declared net calorific value separately for energy accounting."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
@@ -1427,14 +1427,14 @@ process_inventory:
             ranges: []
         - row_id: treatment_natural_gas_input
           role: "Natural gas for treatment"
-          name: "Natural gas in the gaseous state"
+          name: "Natural gas, gaseous"
           flow_type: "product"
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
           description: "Record natural gas combusted by on-site treatment equipment. Source basis — per kg wastewater or residual handled."
           amount:
-            expression: "Metered mass or volume converted with measured density and declared net calorific value"
+            expression: "Use metered pipeline gas at the declared handover conditions. For mass records, divide kg by the measured gas density (kg/m3) at the same temperature, absolute pressure and composition. Use the declared net calorific value separately for energy accounting."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -1801,9 +1801,9 @@ dataset_production:
       process_id: "stabilization_drying_milling_finishing_wastewater_residuals"
       flow_role: "Water, electricity, fuel, steam, and heat"
       record_type: "Meter, invoice, fuel stock, and operating-hour records"
-      raw_fields: "meter_id; opening; closing; unit; carrier; lot_or_period; allocation_driver; conversion_factor"
+      raw_fields: "meter_id; opening; closing; unit; carrier; lot_or_period; allocation_driver; conversion_factor, pipeline gas volume or mass, handover temperature, absolute pressure, composition and measured density for conversion"
       collection_method: "Prefer submetering; otherwise document a physical allocation driver. Carrier-specific total divided by reconciled output; retain conversions"
-      unit: "kg or m3; kWh; MJ; carrier unit"
+      unit: "kg or m3; kWh; MJ; carrier unit, gas in m3 or kg, density in kg/m3"
       frequency: "Meter interval or monthly, matched to production"
       temporal_coverage: "Representative continuous 12-month period or declared campaign"
       site_scope: "All foreground equipment and shared utilities"
@@ -1849,9 +1849,9 @@ dataset_production:
       process_id: "all_applicable_processes"
       flow_role: "Wastewater, residuals, treatment inputs, recovered outputs, and dispatched waste"
       record_type: "Meter, manifest, scale, laboratory, and destination records"
-      raw_fields: "stream_id; mass_or_volume; moisture; destination; classification; treatment; recovered_product_status"
+      raw_fields: "stream_id; mass_or_volume; moisture; destination; classification; treatment; recovered_product_status, pipeline gas volume or mass, handover temperature, absolute pressure, composition and measured density for conversion"
       collection_method: "Measure by stream; document density conversion and product/waste decision. Aggregate by stream and destination; normalize to reference flow or treatment output as specified"
-      unit: "kg; m3; mass fraction"
+      unit: "kg; m3; mass fraction, gas in m3 or kg, density in kg/m3"
       frequency: "Each transfer or meter interval"
       temporal_coverage: "Representative continuous 12-month period or declared campaign"
       site_scope: "All foreground waste and recovery routes"
@@ -2021,7 +2021,7 @@ data_sources:
     used_for: "Functional-unit completeness, lifecycle boundary, allocation hierarchy, inventory completeness, data-quality representativeness, and disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:66b67d1aad2881a28b7ae9aff663d47de5376d7e5abf4e7ae2f1202c6987ad30"
+  source_sha256: "sha256:6b2bbcccda05e1d2cb793842dd3dfd44a494929997473b026205a658fe8044ab"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5487"
@@ -2072,15 +2072,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_69710"
+    - unit_id: "normative_70028"
       family: "allocation"
       span:
         start:
-          offset: 69710
+          offset: 70028
           line: 1460
           column: 1
         end:
-          offset: 71054
+          offset: 71372
           line: 1469
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | Sources |\n| --- | --- | --- | --- |\n| `allocation_avoidance` | Shared foreground operations | First avoid allocation by process subdivision, separate metering, or expanding separately controllable unit operations. | `eu-pef-2021-2279` |\n| `allocation_direct_assignment` | Meal, recovered oil, soluble fractions, saleable residuals, and waste streams | Directly assign inputs, emissions, and treatment burdens when causal records identify the receiving output. Materials classified as waste receive no co-product share before the selected waste-treatment boundary. | `eu-pef-2021-2279` |\n| `allocation_physical_then_economic` | Unavoidable multifunctional processes | If direct assignment is not possible, use a documented physical relation that reflects the causal production relationship. If no defensible physical relation exists, allocate by economic value using representative annual quantities and prices; disclose the method and test a reasonable alternative. | `eu-pef-2021-2279` |\n| `allocation_mass_balance` | Internal transfers and rework | Do not allocate burdens to internal recirculation. Reconcile fish material, water incorporated or removed, meal, saleable co-products, wastewater, and residuals before allocating shared burdens. | `eu-pef-2021-2279` |\n\n"
@@ -2100,11 +2100,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 69710
+              offset: 70028
               line: 1460
               column: 1
             end:
-              offset: 69750
+              offset: 70068
               line: 1460
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -2120,15 +2120,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_80759"
+    - unit_id: "normative_81385"
       family: "validation"
       span:
         start:
-          offset: 80759
+          offset: 81385
           line: 1506
           column: 1
         end:
-          offset: 82690
+          offset: 83316
           line: 1519
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | Sources |\n| --- | --- | --- | --- |\n| `validate_identity` | Reference product and dataset metadata | Fail completeness when the product-flow UUID, 1 kg Mass reference, CPC mapping context, or any required qualifier is missing or inconsistent. | `unsd-cpc-3-2025` |\n| `validate_reference_output` | `reference_product_output` | Require exactly 1 kg net released edible fish meal and report packaging separately; the product output shall use the declared Mass property and kg unit. |  |\n| `validate_process_coverage` | Process map | Require every `required` process and each `conditional` process whose condition applies; disclose outsourced steps and link their datasets. | `codex-cxc-52-2003`; `eu-pef-2021-2279` |\n| `validate_mass_balance` | Material flows | Require wet-mass and dry-matter reconciliation within a declared tolerance; unresolved differences, unclassified saleable outputs, and missing destinations are findings. |  |\n| `validate_allocation` | Multifunctional operations | Require fractions to sum to 1, prohibit allocation to internal recirculation, and retain direct-assignment/physical/economic method rationale and sensitivity where economic allocation is used. | `eu-pef-2021-2279` |\n| `validate_food_safety_records` | Food-grade route | Require applicable hazard-control, sanitation, process monitoring, reject, and release records; this validates inventory evidence and does not certify regulatory compliance. | `codex-cxc-52-2003` |\n| `validate_provisional_ranges` | `reasoned_estimate` ranges | Flag values outside a provisional range for review, but do not replace measured values or treat the range as a conformance limit. |  |\n| `validate_data_quality` | Foreground package | Require temporal, geographical, technological, measurement, and completeness disclosures plus the evidence named by each data-collection protocol. | `eu-pef-2021-2279` |\n\n"
@@ -2148,11 +2148,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 80759
+              offset: 81385
               line: 1506
               column: 1
             end:
-              offset: 80781
+              offset: 81407
               line: 1506
               column: 23
           text: "## 9. Validation Rules"
@@ -2211,157 +2211,157 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoidance"
       identity_kind: "explicit"
-      unit_id: "normative_69710"
+      unit_id: "normative_70028"
       source_span:
         start:
-          offset: 69820
+          offset: 70138
           line: 1464
           column: 1
         end:
-          offset: 70020
+          offset: 70338
           line: 1464
           column: 201
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_direct_assignment"
       identity_kind: "explicit"
-      unit_id: "normative_69710"
+      unit_id: "normative_70028"
       source_span:
         start:
-          offset: 70021
+          offset: 70339
           line: 1465
           column: 1
         end:
-          offset: 70370
+          offset: 70688
           line: 1465
           column: 350
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_physical_then_economic"
       identity_kind: "explicit"
-      unit_id: "normative_69710"
+      unit_id: "normative_70028"
       source_span:
         start:
-          offset: 70371
+          offset: 70689
           line: 1466
           column: 1
         end:
-          offset: 70772
+          offset: 71090
           line: 1466
           column: 402
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_69710"
+      unit_id: "normative_70028"
       source_span:
         start:
-          offset: 70773
+          offset: 71091
           line: 1467
           column: 1
         end:
-          offset: 71052
+          offset: 71370
           line: 1467
           column: 280
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_80759"
+      unit_id: "normative_81385"
       source_span:
         start:
-          offset: 80851
+          offset: 81477
           line: 1510
           column: 1
         end:
-          offset: 81079
+          offset: 81705
           line: 1510
           column: 229
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_output"
       identity_kind: "explicit"
-      unit_id: "normative_80759"
+      unit_id: "normative_81385"
       source_span:
         start:
-          offset: 81080
+          offset: 81706
           line: 1511
           column: 1
         end:
-          offset: 81298
+          offset: 81924
           line: 1511
           column: 219
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_80759"
+      unit_id: "normative_81385"
       source_span:
         start:
-          offset: 81299
+          offset: 81925
           line: 1512
           column: 1
         end:
-          offset: 81528
+          offset: 82154
           line: 1512
           column: 230
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_80759"
+      unit_id: "normative_81385"
       source_span:
         start:
-          offset: 81529
+          offset: 82155
           line: 1513
           column: 1
         end:
-          offset: 81748
+          offset: 82374
           line: 1513
           column: 220
     - pointer: "/validation_rules/4"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_80759"
+      unit_id: "normative_81385"
       source_span:
         start:
-          offset: 81749
+          offset: 82375
           line: 1514
           column: 1
         end:
-          offset: 82019
+          offset: 82645
           line: 1514
           column: 271
     - pointer: "/validation_rules/5"
       rule_id: "validate_food_safety_records"
       identity_kind: "explicit"
-      unit_id: "normative_80759"
+      unit_id: "normative_81385"
       source_span:
         start:
-          offset: 82020
+          offset: 82646
           line: 1515
           column: 1
         end:
-          offset: 82271
+          offset: 82897
           line: 1515
           column: 252
     - pointer: "/validation_rules/6"
       rule_id: "validate_provisional_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_80759"
+      unit_id: "normative_81385"
       source_span:
         start:
-          offset: 82272
+          offset: 82898
           line: 1516
           column: 1
         end:
-          offset: 82469
+          offset: 83095
           line: 1516
           column: 198
     - pointer: "/validation_rules/7"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_80759"
+      unit_id: "normative_81385"
       source_span:
         start:
-          offset: 82470
+          offset: 83096
           line: 1517
           column: 1
         end:
-          offset: 82688
+          offset: 83314
           line: 1517
           column: 219
   diagnostics:
@@ -2391,26 +2391,26 @@ normative_context:
           column: 209
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_69710"
+      unit_id: "normative_70028"
       source_span:
         start:
-          offset: 69710
+          offset: 70028
           line: 1460
           column: 1
         end:
-          offset: 69750
+          offset: 70068
           line: 1460
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_80759"
+      unit_id: "normative_81385"
       source_span:
         start:
-          offset: 80759
+          offset: 81385
           line: 1506
           column: 1
         end:
-          offset: 80781
+          offset: 81407
           line: 1506
           column: 23
 projection_metadata:
@@ -2420,5 +2420,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:66b67d1aad2881a28b7ae9aff663d47de5376d7e5abf4e7ae2f1202c6987ad30"
-  generated_content_sha256: "sha256:386051cd847026104529304cdbed9aad35ff40194d76f1e2f86338a3bab5559c"
+    sha256: "sha256:6b2bbcccda05e1d2cb793842dd3dfd44a494929997473b026205a658fe8044ab"
+  generated_content_sha256: "sha256:b9db29db544729ca5427aa31f41669dbf57e4a19dca71ecd95df738871d0163a"

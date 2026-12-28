@@ -208,25 +208,7 @@ process_inventory:
                 - energy-star-computers-9-2025
             ranges: []
       waste:
-        - row_id: incoming_component_waste
-          role: "Incoming packaging and rejected component waste"
-          name: "Material- and treatment-specific waste flows selected in the concrete dataset"
-          flow_type: "waste"
-          property_unit: "Mass / kg"
-          description: "Record incoming packaging and rejected components by material, hazard status, and treatment route. Source basis — per accepted component kit output."
-          amount:
-            expression: "Measured waste leaving receiving and kitting, net of documented return to supplier"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_waste_rework_and_yield
-              source_ids:
-                - itu-l1410-2024
-            ranges: []
+        []
       elementary:
         []
     outputs:
@@ -251,7 +233,25 @@ process_inventory:
                 - itu-l1410-2024
             ranges: []
       waste:
-        []
+        - row_id: incoming_component_waste
+          role: "Incoming packaging and rejected component waste"
+          name: "Material- and treatment-specific waste flows selected in the concrete dataset"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record incoming packaging and rejected components by material, hazard status, and treatment route. Source basis — per accepted component kit output."
+          amount:
+            expression: "Measured waste leaving receiving and kitting, net of documented return to supplier"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste_rework_and_yield
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
       elementary:
         []
   - id: board_and_system_integration
@@ -316,6 +316,31 @@ process_inventory:
                 - itu-l1410-2024
             ranges: []
       waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: assembled_machine
+          role: "Assembled machine"
+          name: "Internal assembled automatic data processing machine"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Transfer each assembled unit with its architecture, housing-unit combination, configuration identifier, and measured or reconciled mass. Source basis — per assembled machine output."
+          amount:
+            expression: "Measured assembled output mass transferred to configuration and testing"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_output_transfer_and_mass
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
         - row_id: assembly_waste
           role: "Assembly scrap and residues"
           name: "Material-, hazard-, and treatment-specific waste flows selected in the concrete dataset"
@@ -323,7 +348,7 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Record electronic scrap, offcuts, spent consumables, wastewater, and rejected assemblies by material and route. Source basis — per assembled machine output mass."
           amount:
-            expression: "Measured waste transferred to internal recovery, supplier return, or external treatment"
+            expression: "Measure waste transferred for treatment or recovery by destination and reconcile it with batch records. Exclude internal rework, reusable product returns and separately marketed co-products."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -355,31 +380,6 @@ process_inventory:
               source_ids:
                 - itu-l1410-2024
             ranges: []
-    outputs:
-      product:
-        - row_id: assembled_machine
-          role: "Assembled machine"
-          name: "Internal assembled automatic data processing machine"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Transfer each assembled unit with its architecture, housing-unit combination, configuration identifier, and measured or reconciled mass. Source basis — per assembled machine output."
-          amount:
-            expression: "Measured assembled output mass transferred to configuration and testing"
-            value_mode: "foreground_record"
-            specificity: "product_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_output_transfer_and_mass
-              source_ids:
-                - itu-l1410-2024
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
   - id: configuration_and_testing
     label: "Firmware or software loading, configuration, testing, burn-in, and rework"
     inputs:
@@ -443,25 +443,7 @@ process_inventory:
                 - itu-l1410-2024
             ranges: []
       waste:
-        - row_id: test_and_rework_waste
-          role: "Failed units, replaced parts, and test waste"
-          name: "Material-, hazard-, and treatment-specific waste flows selected in the concrete dataset"
-          flow_type: "waste"
-          property_unit: "Mass / kg"
-          description: "Record failed units, unrecovered replaced parts, spent test consumables, and other test wastes by material, hazard status, and route. Source basis — per tested conforming machine output mass."
-          amount:
-            expression: "Measured mass removed from the batch and transferred to recovery, supplier return, or treatment"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_waste_rework_and_yield
-              source_ids:
-                - itu-l1410-2024
-            ranges: []
+        []
       elementary:
         []
     outputs:
@@ -487,7 +469,25 @@ process_inventory:
                 - ecma-383-2010
             ranges: []
       waste:
-        []
+        - row_id: test_and_rework_waste
+          role: "Failed units, replaced parts, and test waste"
+          name: "Material-, hazard-, and treatment-specific waste flows selected in the concrete dataset"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record failed units, unrecovered replaced parts, spent test consumables, and other test wastes by material, hazard status, and route. Source basis — per tested conforming machine output mass."
+          amount:
+            expression: "Measure waste transferred for treatment or recovery by destination and reconcile it with batch records. Exclude internal rework, reusable product returns and separately marketed co-products."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste_rework_and_yield
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
       elementary:
         []
   - id: finishing_and_gate_release
@@ -552,25 +552,7 @@ process_inventory:
                 - itu-l1410-2024
             ranges: []
       waste:
-        - row_id: packaging_waste
-          role: "Finishing and packaging waste"
-          name: "Material- and treatment-specific waste flows selected in the concrete dataset"
-          flow_type: "waste"
-          property_unit: "Mass / kg"
-          description: "Record damaged packaging, label liner, protective film, cleaning waste, and final rejected accessories by material and treatment route. Source basis — per finished machine output mass."
-          amount:
-            expression: "Measured waste from finishing and packaging, net of documented reuse or return"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_packaging_and_gate_records
-              source_ids:
-                - itu-l1410-2024
-            ranges: []
+        []
       elementary:
         []
     outputs:
@@ -596,7 +578,25 @@ process_inventory:
                 - un-cpc-3-2025
             ranges: []
       waste:
-        []
+        - row_id: packaging_waste
+          role: "Finishing and packaging waste"
+          name: "Material- and treatment-specific waste flows selected in the concrete dataset"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record damaged packaging, label liner, protective film, cleaning waste, and final rejected accessories by material and treatment route. Source basis — per finished machine output mass."
+          amount:
+            expression: "Measured waste from finishing and packaging, net of documented reuse or return"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_packaging_and_gate_records
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
       elementary:
         []
 allocation_rules:
@@ -906,7 +906,7 @@ data_sources:
     used_for: "General lifecycle data quality, verifiability, completeness, multifunctionality, allocation, and disclosure rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c8363964051b9516486485f077ff2fc68344ee253ca91e6d170c2a4da31c814a"
+  source_sha256: "sha256:9ac7716433e8f3e304b5db6fb7e3e01ccfe5302c527688f422bf514e27bfa408"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8166"
@@ -957,16 +957,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32814"
+    - unit_id: "normative_32768"
       family: "allocation"
       span:
         start:
-          offset: 32814
-          line: 527
+          offset: 32768
+          line: 505
           column: 1
         end:
-          offset: 34655
-          line: 537
+          offset: 34609
+          line: 515
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_by_subdivision` | All shared manufacturing operations | First subdivide by line, work order, configuration, test profile, and process time and use direct measurements. Allocate only residual shared inputs or releases. | ec-pef-method-2021; itu-l1410-2024 |\n| `allocation_shared_utilities` | Shared facility electricity and utilities | Use configuration-specific sub-metering where available; otherwise allocate by a documented causal driver such as equipment runtime multiplied by measured power, machine time, or occupied test-cell time. Use output mass only when no better causal driver exists and disclose the limitation. | itu-l1410-2024; ec-pef-method-2021 |\n| `allocation_rework_and_rejects` | Rework and nonconforming output | Retain initial processing burdens, added rework inputs, and final disposal or recovery burdens in the production batch that generated the conforming output; do not remove reject burdens by treating scrap revenue as a co-product without an explicit reviewed method. | ec-pef-method-2021 |\n| `allocation_configuration_family` | Multi-configuration dataset | Calculate each configuration separately, then combine only with audited production mass for the declared site and period. Report included configurations, weights, dispersion, and exclusions; never substitute one server or embedded-device profile for the CPC leaf. | energy-star-computers-9-2025 |\n| `allocation_recovered_material` | Recovered manufacturing material | Report recovered material quantity and treatment route separately. Apply substitution or recycling credit only in a downstream lifecycle model with the method, quality, and avoided product explicitly declared. | ec-pef-method-2021; itu-l1410-2024 |\n\n"
       headings:
@@ -985,12 +985,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32814
-              line: 527
+              offset: 32768
+              line: 505
               column: 1
             end:
-              offset: 32854
-              line: 527
+              offset: 32808
+              line: 505
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1005,16 +1005,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46709"
+    - unit_id: "normative_46663"
       family: "validation"
       span:
         start:
-          offset: 46709
-          line: 576
+          offset: 46663
+          line: 554
           column: 1
         end:
-          offset: 50335
-          line: 592
+          offset: 50289
+          line: 570
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_product_identity` | Reference product | Fail conformance when architecture, processor arrangement, housing form, exact in-housing storage/input/output combination including explicit absence, configuration id, intended use, included accessories, or net unit mass is missing. | un-cpc-3-2025; energy-star-computers-9-2025 |\n| `validate_residual_class_scope` | CPC classification | Reject portable machines, machines containing CPU plus input and output in the same housing, machines presented as systems, separately supplied input/output or storage units, other ADP units, parts, and more specifically classified telecommunications, consumer-electronics, or industrial-control products. | un-cpc-3-2025 |\n| `validate_no_leaf_extrapolation` | Dataset representativeness | Reject an unqualified CPC-leaf result derived from one server, workstation, thin client, appliance, embedded device, or other narrow design. A family result requires separate configuration results and audited production-mass weights. | energy-star-computers-9-2025 |\n| `validate_reference_flow` | Quantitative reference | Require exactly 1 kg net finished product using flow `ea5779a6-4214-400c-b380-155efbd5b98e`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg; require corresponding measured machine count and exclude packaging and separately supplied accessories from net mass. |  |\n| `validate_process_coverage` | Foreground inventory | Require component receipt and kitting, board and system integration, configuration and testing, and finishing and gate-release inventories, with explicit non-applicability only for conditional board mounting, burn-in, rework, and direct-release rows. | itu-l1410-2024 |\n| `validate_housing_unit_combination` | Configuration BOM | Require separate storage, input, and output unit fields with installed count, specification, mass, and explicit absence; reject a generic statement that does not identify the same-housing combination. | un-cpc-3-2025 |\n| `validate_transfer_and_mass_balance` | Foreground processes | Require configuration-specific unit-transfer reconciliation and material mass balance within documented uncertainty; investigate and disclose every residual and stock change. | itu-l1410-2024 |\n| `validate_test_records` | Configuration and testing | Require version-controlled test profile, firmware or operating environment, test duration, energy method, pass/fail result, failures, and rework. ENERGY STAR or ECMA procedures may support only products within their stated scope and shall not be treated as leaf-wide energy factors. | energy-star-computers-9-2025; ecma-383-2010 |\n| `validate_allocation` | Shared operations | Require direct subdivision or a documented causal allocation driver; require separate configuration calculations before family aggregation and reject unexplained mass or economic allocation. | ec-pef-method-2021; itu-l1410-2024 |\n| `validate_source_and_proxy_traceability` | Upstream and calculated rows | Require every non-default method, factor, or scenario to reference a listed source id; require every calculated foreground row to link to a collection protocol; disclose each proxy and mismatch. | ec-pef-method-2021; itu-l1410-2024 |\n| `validate_data_quality` | Dataset profile | Require temporal, site, configuration, technology, geography, measurement, completeness, uncertainty, and production-mass coverage disclosures sufficient for independent verification. | ec-pef-method-2021; itu-l1410-2024 |\n\n"
       headings:
@@ -1033,12 +1033,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46709
-              line: 576
+              offset: 46663
+              line: 554
               column: 1
             end:
-              offset: 46731
-              line: 576
+              offset: 46685
+              line: 554
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1148,210 +1148,210 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_by_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_32814"
+      unit_id: "normative_32768"
       source_span:
         start:
-          offset: 32927
-          line: 531
+          offset: 32881
+          line: 509
           column: 1
         end:
-          offset: 33203
-          line: 531
+          offset: 33157
+          line: 509
           column: 277
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_32814"
+      unit_id: "normative_32768"
       source_span:
         start:
-          offset: 33204
-          line: 532
+          offset: 33158
+          line: 510
           column: 1
         end:
-          offset: 33610
-          line: 532
+          offset: 33564
+          line: 510
           column: 407
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rework_and_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_32814"
+      unit_id: "normative_32768"
       source_span:
         start:
-          offset: 33611
-          line: 533
+          offset: 33565
+          line: 511
           column: 1
         end:
-          offset: 33968
-          line: 533
+          offset: 33922
+          line: 511
           column: 358
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_configuration_family"
       identity_kind: "explicit"
-      unit_id: "normative_32814"
+      unit_id: "normative_32768"
       source_span:
         start:
-          offset: 33969
-          line: 534
+          offset: 33923
+          line: 512
           column: 1
         end:
-          offset: 34333
-          line: 534
+          offset: 34287
+          line: 512
           column: 365
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_recovered_material"
       identity_kind: "explicit"
-      unit_id: "normative_32814"
+      unit_id: "normative_32768"
       source_span:
         start:
-          offset: 34334
-          line: 535
+          offset: 34288
+          line: 513
           column: 1
         end:
-          offset: 34653
-          line: 535
+          offset: 34607
+          line: 513
           column: 320
     - pointer: "/validation_rules/0"
       rule_id: "validate_product_identity"
       identity_kind: "explicit"
-      unit_id: "normative_46709"
+      unit_id: "normative_46663"
       source_span:
         start:
-          offset: 46804
-          line: 580
+          offset: 46758
+          line: 558
           column: 1
         end:
-          offset: 47137
-          line: 580
+          offset: 47091
+          line: 558
           column: 334
     - pointer: "/validation_rules/1"
       rule_id: "validate_residual_class_scope"
       identity_kind: "explicit"
-      unit_id: "normative_46709"
+      unit_id: "normative_46663"
       source_span:
         start:
-          offset: 47138
-          line: 581
+          offset: 47092
+          line: 559
           column: 1
         end:
-          offset: 47518
-          line: 581
+          offset: 47472
+          line: 559
           column: 381
     - pointer: "/validation_rules/2"
       rule_id: "validate_no_leaf_extrapolation"
       identity_kind: "explicit"
-      unit_id: "normative_46709"
+      unit_id: "normative_46663"
       source_span:
         start:
-          offset: 47519
-          line: 582
+          offset: 47473
+          line: 560
           column: 1
         end:
-          offset: 47851
-          line: 582
+          offset: 47805
+          line: 560
           column: 333
     - pointer: "/validation_rules/3"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_46709"
+      unit_id: "normative_46663"
       source_span:
         start:
-          offset: 47852
-          line: 583
+          offset: 47806
+          line: 561
           column: 1
         end:
-          offset: 48229
-          line: 583
+          offset: 48183
+          line: 561
           column: 378
     - pointer: "/validation_rules/4"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_46709"
+      unit_id: "normative_46663"
       source_span:
         start:
-          offset: 48230
-          line: 584
+          offset: 48184
+          line: 562
           column: 1
         end:
-          offset: 48554
-          line: 584
+          offset: 48508
+          line: 562
           column: 325
     - pointer: "/validation_rules/5"
       rule_id: "validate_housing_unit_combination"
       identity_kind: "explicit"
-      unit_id: "normative_46709"
+      unit_id: "normative_46663"
       source_span:
         start:
-          offset: 48555
-          line: 585
+          offset: 48509
+          line: 563
           column: 1
         end:
-          offset: 48833
-          line: 585
+          offset: 48787
+          line: 563
           column: 279
     - pointer: "/validation_rules/6"
       rule_id: "validate_transfer_and_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_46709"
+      unit_id: "normative_46663"
       source_span:
         start:
-          offset: 48834
-          line: 586
+          offset: 48788
+          line: 564
           column: 1
         end:
-          offset: 49091
-          line: 586
+          offset: 49045
+          line: 564
           column: 258
     - pointer: "/validation_rules/7"
       rule_id: "validate_test_records"
       identity_kind: "explicit"
-      unit_id: "normative_46709"
+      unit_id: "normative_46663"
       source_span:
         start:
-          offset: 49092
-          line: 587
+          offset: 49046
+          line: 565
           column: 1
         end:
-          offset: 49478
-          line: 587
+          offset: 49432
+          line: 565
           column: 387
     - pointer: "/validation_rules/8"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_46709"
+      unit_id: "normative_46663"
       source_span:
         start:
-          offset: 49479
-          line: 588
+          offset: 49433
+          line: 566
           column: 1
         end:
-          offset: 49754
-          line: 588
+          offset: 49708
+          line: 566
           column: 276
     - pointer: "/validation_rules/9"
       rule_id: "validate_source_and_proxy_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_46709"
+      unit_id: "normative_46663"
       source_span:
         start:
-          offset: 49755
-          line: 589
+          offset: 49709
+          line: 567
           column: 1
         end:
-          offset: 50064
-          line: 589
+          offset: 50018
+          line: 567
           column: 310
     - pointer: "/validation_rules/10"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_46709"
+      unit_id: "normative_46663"
       source_span:
         start:
-          offset: 50065
-          line: 590
+          offset: 50019
+          line: 568
           column: 1
         end:
-          offset: 50333
-          line: 590
+          offset: 50287
+          line: 568
           column: 269
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1380,27 +1380,27 @@ normative_context:
           column: 333
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32814"
+      unit_id: "normative_32768"
       source_span:
         start:
-          offset: 32814
-          line: 527
+          offset: 32768
+          line: 505
           column: 1
         end:
-          offset: 32854
-          line: 527
+          offset: 32808
+          line: 505
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46709"
+      unit_id: "normative_46663"
       source_span:
         start:
-          offset: 46709
-          line: 576
+          offset: 46663
+          line: 554
           column: 1
         end:
-          offset: 46731
-          line: 576
+          offset: 46685
+          line: 554
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1409,5 +1409,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c8363964051b9516486485f077ff2fc68344ee253ca91e6d170c2a4da31c814a"
-  generated_content_sha256: "sha256:cfdaf3afadb1c7634c468ddc3b4cbd208fe50c0c890bdab0900cdf857463bfe5"
+    sha256: "sha256:9ac7716433e8f3e304b5db6fb7e3e01ccfe5302c527688f422bf514e27bfa408"
+  generated_content_sha256: "sha256:d33774ada1d48e9f01516e99dc764c17e50e51501f965de1fbc10c67e88094c1"

@@ -186,32 +186,6 @@ Use the AC input at the point of use. Record the actual supply, voltage and loss
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Waste flows
-
-###### Hatchery mortalities and biofouling residue (`hatchery_mortalities_and_biofouling_residue`)
-
-This row records eggs, larvae, juveniles, biofouling, algal residue, shell fragments, or other organic residue removed from on-site hatchery and nursery systems.
-
-Source basis — per stocked juvenile batch and per 1,000 kg marketable output after normalization.
-
-- Selected flow: Select route-specific organic aquaculture residue or mortality waste flow
-- Flow property / unit: Mass / kg
-- Amount rule: measured or estimated residue and mortality mass with declared fate
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mortality_and_residue_records`
-- Range: Provisional hatchery residue screening estimate
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 1
-  - Unit: kg residue/kg stocked juvenile live mass
-  - Basis: broad first-pass residue or mortality mass relative to stocked juvenile live mass
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
 ##### Elementary flows
 
 No default elementary input is specified for seed supply. Add site-specific seawater withdrawal, land occupation, or marine area occupation flows when the Tiangong identity and site scope are selected.
@@ -248,6 +222,30 @@ Source basis — stocked juvenile batch entering grow-out.
 ##### Waste flows
 
 No additional default waste output is specified beyond recorded hatchery mortalities and residues.
+
+###### Hatchery mortalities and biofouling residue (`hatchery_mortalities_and_biofouling_residue`)
+
+This row records eggs, larvae, juveniles, biofouling, algal residue, shell fragments, or other organic residue removed from on-site hatchery and nursery systems.
+
+Source basis — per stocked juvenile batch and per 1,000 kg marketable output after normalization.
+
+- Selected flow: Select route-specific organic aquaculture residue or mortality waste flow
+- Flow property / unit: Mass / kg
+- Amount rule: measured or estimated residue and mortality mass with declared fate
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_mortality_and_residue_records`
+- Range: Provisional hatchery residue screening estimate
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg residue/kg stocked juvenile live mass
+  - Basis: broad first-pass residue or mortality mass relative to stocked juvenile live mass
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ##### Elementary flows
 
@@ -409,84 +407,6 @@ Source basis — per 1,000 kg harvest-size abalone output.
   - Basis kind: Fuel inventory (`fuel_inventory`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Waste flows
-
-###### Grow-out mortalities and shell residue (`growout_mortalities_and_shell_residue`)
-
-This row records mortalities, shells, broken product, predator-damaged animals, and organic residues removed during grow-out.
-
-Source basis — per grow-out batch and per 1,000 kg marketable output after normalization.
-
-- Selected flow: Abalone shells `8caae24b-92f0-4ece-b1de-730bfbe4d9da`
-- Flow property / unit: Mass / kg
-- Amount rule: measured mortality count, mortality mass, shell residue, and disposal or recovery route
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mortality_and_residue_records`
-- Sources: `asc-farm-standard-2025`
-- Range: Provisional mortality and residue screening estimate
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 2
-  - Unit: kg mortality or residue/kg marketable abalone
-  - Basis: broad first-pass mortality and residue mass relative to marketable output
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
-###### Grow-out wastewater or discharged culture water (`growout_wastewater_or_discharge`)
-
-This row records discharged water, sludge, settled solids, or wastewater treatment outputs when the farm has a point-source discharge or controlled water treatment process.
-
-Source basis — per 1,000 kg harvest-size abalone output.
-
-- Selected flow: Wastewater `bc2cd1d5-69d5-42d7-818f-38a69ebb18ef`
-- Flow property / unit: Volume or mass / m3 or kg
-- Amount rule: measured discharge volume or calculated from intake minus recirculation and retained water
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_water_intake_and_discharge_records`
-- Sources: `asc-farm-standard-2025`
-- Range: Provisional grow-out discharge screening estimate
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 100000
-  - Unit: m3/1,000 kg marketable abalone
-  - Basis: broad first-pass controlled discharge across RAS, raceway, and flow-through systems
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
-##### Elementary flows
-
-###### Direct carbon dioxide from on-site fuel combustion (`direct_carbon_dioxide_from_fuel_combustion`)
-
-This row is included only when the foreground farm directly burns fuel and the process dataset does not already carry combustion emissions.
-
-Source basis — per 1,000 kg harvest-size abalone output.
-
-- Selected flow: carbon dioxide (fossil) `041f5d0e-6556-11dd-ad8b-0800200c9a66`
-- Flow property / unit: Mass / kg
-- Amount rule: calculated from metered fuel records and selected emission factor when direct combustion is modelled in the foreground process
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Fuel inventory (`fuel_inventory`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_fuel_and_transport_records`
-- Range: Provisional direct CO2 screening estimate
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 3000
-  - Unit: kg CO2/1,000 kg marketable abalone
-  - Basis: broad first-pass direct fuel combustion CO2 per marketable output
-  - Basis kind: Fuel inventory (`fuel_inventory`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
 #### Outputs
 
 ##### Product flows
@@ -520,9 +440,94 @@ Source basis — grow-out process quantitative reference.
 
 No additional default waste output is specified beyond grow-out mortalities, shell residue, and controlled water discharge.
 
+###### Removed culture residues (`growout_discarded_biomass`)
+
+Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products.
+
+Source basis — per grow-out batch and per 1,000 kg marketable output after normalization.
+
+- Selected flow: Removed culture residues
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh collected mortalities, feed residues and other removed biomass separately. Retain applicable shell, moult, biofouling, mortality count and fate records. Document escapes and uncollected losses separately from transferred waste.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_mortality_and_residue_records`
+- Sources: `asc-farm-standard-2025`
+- Range: Provisional mortality and residue screening estimate
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0
+  - Upper: 2
+  - Unit: kg mortality or residue/kg marketable abalone
+  - Basis: broad first-pass mortality and residue mass relative to marketable output
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
+###### Wastewater transferred for treatment (`growout_wastewater_transfer`)
+
+Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products.
+
+Provisional grow-out discharge screening estimate (Default estimate (`default_estimate`)) applies to the group only. Check 0 to 100000 m3/1,000 kg marketable abalone on the following basis — broad first-pass controlled discharge across RAS, raceway, and flow-through systems (Process output (`process_output`)). Evidence comes from Reasoned estimate (`reasoned_estimate`). Keep unlike units separate and do not assign the group range to each exchange.
+
+Source basis — per 1,000 kg harvest-size abalone output.
+
+- Selected flow: Wastewater transferred for treatment
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- Amount rule: Use metered volume or a documented water balance excluding recirculation, retention and separately managed streams. Track bleed water, spent ice and drainage only where collected. Keep direct releases by substance and receiving compartment separate. A mass link requires measured stream density at handover.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Technology-specific (`technology_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_water_intake_and_discharge_records`
+- Sources: `asc-farm-standard-2025`
+
+###### Separated treatment sludge (`growout_removed_sludge`)
+
+Use only for a separately documented exchange in this process.
+
+Source basis — per 1,000 kg harvest-size abalone output.
+
+- Selected flow: Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh only removed semi-solid water treatment sludge as handed over. Document solids content and exclude residues already in wastewater or biomass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Technology-specific (`technology_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_water_intake_and_discharge_records`
+- Sources: `asc-farm-standard-2025`
+
 ##### Elementary flows
 
 Add direct nutrient, chemical, or habitat-interaction elementary flows when measured or required by local modelling rules.
+
+###### Direct carbon dioxide from on-site fuel combustion (`direct_carbon_dioxide_from_fuel_combustion`)
+
+This row is included only when the foreground farm directly burns fuel and the process dataset does not already carry combustion emissions.
+
+Source basis — per 1,000 kg harvest-size abalone output.
+
+- Selected flow: carbon dioxide (fossil) `041f5d0e-6556-11dd-ad8b-0800200c9a66`
+- Flow property / unit: Mass / kg
+- Amount rule: calculated from metered fuel records and selected emission factor when direct combustion is modelled in the foreground process
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Fuel inventory (`fuel_inventory`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_fuel_and_transport_records`
+- Range: Provisional direct CO2 screening estimate
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0
+  - Upper: 3000
+  - Unit: kg CO2/1,000 kg marketable abalone
+  - Basis: broad first-pass direct fuel combustion CO2 per marketable output
+  - Basis kind: Fuel inventory (`fuel_inventory`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: Harvest, Grading, and Live Holding (`harvest_grading_and_live_holding`)
 
@@ -623,53 +628,6 @@ This row records bags, boxes, liners, insulated containers, gel ice packs, label
   - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Waste flows
-
-###### Off-grade, damaged, or dead product at pack-out (`offgrade_damaged_or_dead_product_packout`)
-
-This row records non-marketable product, pack-out mortalities, broken shells, shucking residues when applicable, and rejected animals.
-
-- Selected flow: Abalone shells `8caae24b-92f0-4ece-b1de-730bfbe4d9da`
-- Flow property / unit: Mass / kg
-- Amount rule: measured reject mass by fate and reason
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mortality_and_residue_records`
-- Range: Pack-out reject QA guardrail
-  - Range role: QA guardrail (`qa_guardrail`)
-  - Lower: 0
-  - Upper: 1
-  - Unit: kg/kg harvested abalone input
-  - Basis: rejected or residue fraction of harvested abalone entering pack-out
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Method formula (`method_formula`)
-  - Sources: `mass-balance-identity`
-
-###### Pack-out wastewater (`packout_wastewater`)
-
-This row records cleaning, purging, depuration, chilling, or holding water discharged from pack-out operations.
-
-- Selected flow: Wastewater `bc2cd1d5-69d5-42d7-818f-38a69ebb18ef`
-- Flow property / unit: Volume or mass / m3 or kg
-- Amount rule: measured or calculated discharge volume and treatment route
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_water_intake_and_discharge_records`
-- Range: Provisional pack-out wastewater screening estimate
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 2000
-  - Unit: m3/1,000 kg reference product
-  - Basis: broad first-pass wastewater from live holding, purging, cleaning, and chilling per reference product
-  - Basis kind: Reference flow (`reference_flow`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
 ##### Elementary flows
 
 No default elementary output is specified for pack-out. Add direct refrigerant losses, combustion emissions, or waterborne emissions only when measured or required by the selected modelling rule.
@@ -730,6 +688,51 @@ Source basis — per pack-out batch and per reference product after allocation o
 ##### Waste flows
 
 No additional waste output is specified beyond pack-out rejects and wastewater.
+
+###### Discarded processing rejects (`packout_discarded_biomass`)
+
+Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products.
+
+- Selected flow: Discarded processing rejects
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh discarded biomass by fraction. Keep rejects, mortalities, trimmings and shell residues separate where applicable. Retain counts and reconcile handling losses without counting marketed by-products.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_mortality_and_residue_records`
+- Range: Pack-out reject QA guardrail
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg harvested abalone input
+  - Basis: rejected or residue fraction of harvested abalone entering pack-out
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `mass-balance-identity`
+
+###### Wastewater transferred for treatment (`packout_wastewater_transfer`)
+
+Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products.
+
+- Selected flow: Wastewater transferred for treatment
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- Amount rule: Use metered volume or a documented water balance excluding recirculation, retention and separately managed streams. Track bleed water, spent ice and drainage only where collected. Keep direct releases by substance and receiving compartment separate. A mass link requires measured stream density at handover.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_water_intake_and_discharge_records`
+- Range: Provisional pack-out wastewater screening estimate
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0
+  - Upper: 2000
+  - Unit: m3/1,000 kg reference product
+  - Basis: broad first-pass wastewater from live holding, purging, cleaning, and chilling per reference product
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ##### Elementary flows
 

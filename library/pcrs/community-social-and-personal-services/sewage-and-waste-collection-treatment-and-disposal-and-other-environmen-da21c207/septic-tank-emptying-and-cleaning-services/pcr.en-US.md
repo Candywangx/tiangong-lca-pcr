@@ -166,6 +166,21 @@ Record this operating consumable when actually used on the covered route.
 - Evidence kind: `source_rule`
 - Sources: `michigan-egle-septage`
 
+###### Diesel supplied to a separate tanker pump engine (`independent_pump_diesel`)
+
+Use only for a documented independent diesel engine delivering pumping duty included in the same tanker service. Verify actual grade, distinct fuel and duty records and which provider covers it. The truck engine driving a power-take-off pump remains in road diesel and does not create independent pump fuel. This row represents the actual fuel supplied once for independent burn and documented attributable noncombustion losses.
+
+- Selected flow: Diesel fuel of the verified grade for the independent tanker pump engine
+- Flow property / unit: Volume / L
+- Amount rule: Attributed upstream-only independent pump diesel L divided by D
+- Value mode: `foreground_record`
+- Specificity: `site_specific`
+- Normalization basis: per 1 m3 reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `source_rule`
+- Collection protocol: `cp_vehicle`
+- Sources: `epa-moves-onroad`; `epa-nonroad-ci-exhaust-2021`
+
 ##### Waste flows
 
 ###### Original residential septage taken into custody (`collected_septage`)
@@ -181,21 +196,6 @@ The material exists before the service and crosses the boundary at documented co
 - Basis kind: `reference_flow`
 - Evidence kind: `source_rule`
 - Sources: `epa-septage-guide-1994`
-
-###### Diesel supplied to a separate tanker pump engine (`independent_pump_diesel`)
-
-Use only for a documented independent diesel engine delivering pumping duty included in the same tanker service. Verify actual grade, distinct fuel and duty records and which provider covers it. The truck engine driving a power-take-off pump remains in road diesel and does not create independent pump fuel. This row represents the actual fuel supplied once for independent burn and documented attributable noncombustion losses.
-
-- Selected flow: Diesel fuel of the verified grade for the independent tanker pump engine
-- Flow property / unit: Volume / L
-- Amount rule: Attributed upstream-only independent pump diesel L divided by D
-- Value mode: `foreground_record`
-- Specificity: `site_specific`
-- Normalization basis: per 1 m3 reference flow
-- Basis kind: `reference_flow`
-- Evidence kind: `source_rule`
-- Collection protocol: `cp_vehicle`
-- Sources: `epa-moves-onroad`; `epa-nonroad-ci-exhaust-2021`
 
 #### Outputs
 

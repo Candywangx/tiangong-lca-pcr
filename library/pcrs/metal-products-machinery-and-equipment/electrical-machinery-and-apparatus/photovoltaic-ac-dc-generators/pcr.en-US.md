@@ -146,23 +146,6 @@ Record inverter, optimiser, control, protection, transformer or other electronic
 - Collection protocol: `cp_component_bom`
 - Sources: `iec-62109-2-2011`; `iec-62109-3-2020`
 
-##### Waste flows
-
-###### Rejected incoming components and transport packaging (`incoming_rejects`)
-
-Record rejected or damaged components and incoming packaging by treatment route; returned supplier property is disclosed separately from waste crossing the facility boundary.
-
-- Selected flow: Route-specific rejected component and packaging waste flows
-- Flow property / unit: Mass / kg
-- Amount rule: measured waste dispatched by treatment route
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_records`
-- Sources:
-
 ##### Elementary flows
 
 No generic elementary input is prescribed for receipt and kitting. Record any direct withdrawal that crosses the environment boundary with a route-specific Tiangong elementary flow.
@@ -189,6 +172,21 @@ This internal intermediate preserves the item-level component configuration issu
 ##### Waste flows
 
 No additional generic waste output is prescribed beyond `incoming_rejects`; avoid duplicate recording.
+
+###### Rejected incoming components and transport packaging (`incoming_rejects`)
+
+Record rejected or damaged components and incoming packaging by treatment route; returned supplier property is disclosed separately from waste crossing the facility boundary.
+
+- Selected flow: Route-specific rejected component and packaging waste flows
+- Flow property / unit: Mass / kg
+- Amount rule: measured waste dispatched by treatment route
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_records`
+- Sources:
 
 ##### Elementary flows
 

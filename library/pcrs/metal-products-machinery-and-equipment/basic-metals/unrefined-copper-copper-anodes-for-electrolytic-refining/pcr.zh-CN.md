@@ -214,10 +214,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_electricity`
 - 来源：`ec-jrc-nfm-bref-2017`
 
-##### 废物流
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -239,17 +235,34 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_refining_outputs`
 - 来源：`ec-jrc-nfm-bref-2017`; `us-epa-ap42-primary-copper-smelting-1986`
 
-##### 废物流
+###### 供金属回收的阳极炉渣（`fr_anode_furnace_slag_recovery`）
 
-###### 含铜阳极炉渣（`fr_anode_furnace_slag`）
-
-记录氧化阶段移出的炉渣，并声明内部返回、外部回收或处理去向。
+按交接去向拆分，每一部分只计一次。
 
 原始记录基准　每 1,000 kg 合格产品净产出。
 
-- 选定流：含铜渣 `199d719c-1505-4223-886f-cfef1f9c6392`
+- 选定流：含铜精炼炉渣，供回收 `199d719c-1505-4223-886f-cfef1f9c6392`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：外部处理前离开精炼工序的炉渣计量质量
+- 数量规则：按重熔前交付回收的整份干渣计量，保留含水证据，排除内部回炉量，不抵扣所含金属。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_refining_outputs`
+- 来源：`ec-jrc-nfm-bref-2017`; `us-epa-ap42-primary-copper-smelting-1986`
+
+##### 废物流
+
+###### 送处理的阳极炉废渣（`fr_anode_furnace_slag`）
+
+按交接去向拆分，每一部分只计一次。
+
+原始记录基准　每 1,000 kg 合格产品净产出。
+
+- 选定流：送处理的阳极炉废渣
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：称量精炼出厂时送废物处理的部分并声明含水基准，扣除内部回炉量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1000 kg 参考流

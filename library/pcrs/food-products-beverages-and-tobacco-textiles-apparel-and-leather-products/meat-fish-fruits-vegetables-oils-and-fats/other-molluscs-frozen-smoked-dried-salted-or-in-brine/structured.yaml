@@ -364,32 +364,7 @@ process_inventory:
       waste:
         []
       elementary:
-        - row_id: refrigerant_release
-          role: "Refrigerant released"
-          name: "Refrigerant emission, substance-specific"
-          flow_type: "elementary"
-          property_unit: "Mass / kg"
-          description: "Include attributable refrigerant leakage when mechanical refrigeration is within the foreground."
-          amount:
-            expression: "service-log mass balance allocated by documented operating driver"
-            value_mode: "calculated_value"
-            specificity: "technology_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "calculated_from_collection"
-              collection_protocol_id: cp_frozen_route_records
-              source_ids: []
-            ranges:
-              - role: default_estimate
-                lower: "0"
-                upper: "0.01"
-                unit: "kg/kg qualifying frozen product"
-                basis: "substance-specific foreground refrigerant release"
-                basis_kind: "reference_flow"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+        []
     outputs:
       product:
         - row_id: frozen_product
@@ -416,7 +391,32 @@ process_inventory:
       waste:
         []
       elementary:
-        []
+        - row_id: refrigerant_release
+          role: "Refrigerant released"
+          name: "Refrigerant emission, substance-specific"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include attributable refrigerant leakage when mechanical refrigeration is within the foreground."
+          amount:
+            expression: "service-log mass balance allocated by documented operating driver"
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_frozen_route_records
+              source_ids: []
+            ranges:
+              - role: default_estimate
+                lower: "0"
+                upper: "0.01"
+                unit: "kg/kg qualifying frozen product"
+                basis: "substance-specific foreground refrigerant release"
+                basis_kind: "reference_flow"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
   - id: smoke_or_dry_product
     label: "Smoke or dry and finish product"
     inputs:
@@ -956,7 +956,7 @@ data_sources:
     used_for: "Reference-unit normalization, boundary completeness, allocation hierarchy, representativeness, data quality, and reporting rules; no product-specific inventory default amounts"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f18cb14834923c1ae7390be471504a14b51742f27fe4ebb6051bdf18ab2a4783"
+  source_sha256: "sha256:5f6ece0b8a9b86448da6b51cfdfc4ab9c14d1a57b439d4b895846ccbfac6c2a8"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6600"
@@ -1007,16 +1007,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33390"
+    - unit_id: "normative_33366"
       family: "allocation"
       span:
         start:
-          offset: 33390
-          line: 641
+          offset: 33366
+          line: 639
           column: 1
         end:
-          offset: 34425
-          line: 647
+          offset: 34401
+          line: 645
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n- `allocation_subdivide_first`: Keep preparation and the selected preservation route at lot or line level and subdivide shared utilities whenever records permit. Do not average inactive routes into the reference product.\n- `allocation_physical_then_economic`: Where subdivision or system expansion is not feasible, use a physical relationship that reflects the process causality. Mass allocation is allowed only when mass is a defensible causal relationship and the same declared mass basis is used. If no defensible physical relationship exists, use economic allocation with representative prices, period, geography, and sensitivity disclosed, following the PEF hierarchy.\n- `allocation_non_food_outputs`: Food rejects, inedible fractions, spent brine, and wastes receive no edible reference product. If an output is sold or used as a non-food co-product, document its quantity, destination, substituted function if any, allocation treatment, and the effect of treating it as waste instead.\n\n"
       headings:
@@ -1035,12 +1035,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33390
-              line: 641
+              offset: 33366
+              line: 639
               column: 1
             end:
-              offset: 33430
-              line: 641
+              offset: 33406
+              line: 639
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1055,16 +1055,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42478"
+    - unit_id: "normative_42454"
       family: "validation"
       span:
         start:
-          offset: 42478
-          line: 681
+          offset: 42454
+          line: 679
           column: 1
         end:
-          offset: 44139
-          line: 691
+          offset: 44115
+          line: 689
           column: 1
       markdown: "## 9. Validation Rules\n\n- `validate_scope`: Confirm the product is an edible mollusc in one declared covered market state and is not a non-food product, fish, crustacean, or an undeclared fresh-only product.\n- `validate_reference_identity`: If product flow `f8506281-c8fe-4960-b1eb-331d5d75811f` is used, confirm the product is a cephalopod and disclose that the flow is narrower than CPC 21268; otherwise require a verified taxon-appropriate flow.\n- `validate_route`: Require `prepare_molluscs` and exactly one finishing route family. Reject datasets that combine two route outputs or average inactive routes without an explicit combined-product specification and allocation model.\n- `validate_reference_basis`: Require 1 kg qualifying output and all applicable net-mass, moisture, salt/salinity, glaze, drained-mass, packaging, geography, and period qualifiers. Recalculate the normalization from raw records.\n- `validate_inventory`: Confirm that selected-process inputs, utilities, packaging, direct emissions, rejects, wastewater or spent brine, and output destinations are present or explicitly justified as not applicable; require traceable upstream datasets for purchased inputs.\n- `validate_balance_and_allocation`: Reperform mass and route-transfer reconciliations and verify subdivision/allocation choices and non-food output treatment; unresolved differences or undocumented allocation make validation inconclusive.\n- `validate_estimates`: Identify every `reasoned_estimate`; fail reviewed use when replacement evidence is available but not applied, or when an estimate is used as a mandatory conformance limit without explicit reviewer acceptance.\n\n"
       headings:
@@ -1083,12 +1083,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42478
-              line: 681
+              offset: 42454
+              line: 679
               column: 1
             end:
-              offset: 42500
-              line: 681
+              offset: 42476
+              line: 679
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1172,132 +1172,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_33390"
+      unit_id: "normative_33366"
       source_span:
         start:
-          offset: 33432
-          line: 643
+          offset: 33408
+          line: 641
           column: 1
         end:
-          offset: 33652
-          line: 643
+          offset: 33628
+          line: 641
           column: 221
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_33390"
+      unit_id: "normative_33366"
       source_span:
         start:
-          offset: 33653
-          line: 644
+          offset: 33629
+          line: 642
           column: 1
         end:
-          offset: 34105
-          line: 644
+          offset: 34081
+          line: 642
           column: 453
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_33390"
+      unit_id: "normative_33366"
       source_span:
         start:
-          offset: 34106
-          line: 645
+          offset: 34082
+          line: 643
           column: 1
         end:
-          offset: 34423
-          line: 645
+          offset: 34399
+          line: 643
           column: 318
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_42478"
+      unit_id: "normative_42454"
       source_span:
         start:
-          offset: 42502
-          line: 683
+          offset: 42478
+          line: 681
           column: 1
         end:
-          offset: 42685
-          line: 683
+          offset: 42661
+          line: 681
           column: 184
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_42478"
+      unit_id: "normative_42454"
       source_span:
         start:
-          offset: 42686
-          line: 684
+          offset: 42662
+          line: 682
           column: 1
         end:
-          offset: 42926
-          line: 684
+          offset: 42902
+          line: 682
           column: 241
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_42478"
+      unit_id: "normative_42454"
       source_span:
         start:
-          offset: 42927
-          line: 685
+          offset: 42903
+          line: 683
           column: 1
         end:
-          offset: 43160
-          line: 685
+          offset: 43136
+          line: 683
           column: 234
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_42478"
+      unit_id: "normative_42454"
       source_span:
         start:
-          offset: 43161
-          line: 686
+          offset: 43137
+          line: 684
           column: 1
         end:
-          offset: 43389
-          line: 686
+          offset: 43365
+          line: 684
           column: 229
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_42478"
+      unit_id: "normative_42454"
       source_span:
         start:
-          offset: 43390
-          line: 687
+          offset: 43366
+          line: 685
           column: 1
         end:
-          offset: 43664
-          line: 687
+          offset: 43640
+          line: 685
           column: 275
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_42478"
+      unit_id: "normative_42454"
       source_span:
         start:
-          offset: 43665
-          line: 688
+          offset: 43641
+          line: 686
           column: 1
         end:
-          offset: 43904
-          line: 688
+          offset: 43880
+          line: 686
           column: 240
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_42478"
+      unit_id: "normative_42454"
       source_span:
         start:
-          offset: 43905
-          line: 689
+          offset: 43881
+          line: 687
           column: 1
         end:
-          offset: 44137
-          line: 689
+          offset: 44113
+          line: 687
           column: 233
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1326,27 +1326,27 @@ normative_context:
           column: 184
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33390"
+      unit_id: "normative_33366"
       source_span:
         start:
-          offset: 33390
-          line: 641
+          offset: 33366
+          line: 639
           column: 1
         end:
-          offset: 33430
-          line: 641
+          offset: 33406
+          line: 639
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42478"
+      unit_id: "normative_42454"
       source_span:
         start:
-          offset: 42478
-          line: 681
+          offset: 42454
+          line: 679
           column: 1
         end:
-          offset: 42500
-          line: 681
+          offset: 42476
+          line: 679
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1355,5 +1355,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f18cb14834923c1ae7390be471504a14b51742f27fe4ebb6051bdf18ab2a4783"
-  generated_content_sha256: "sha256:1b8012931e5f7474d5bb424c39f2dabdee8211f75b23e5db81e1b45e6db468a9"
+    sha256: "sha256:5f6ece0b8a9b86448da6b51cfdfc4ab9c14d1a57b439d4b895846ccbfac6c2a8"
+  generated_content_sha256: "sha256:094a2aa21bd7eb9f8857a41cdf93d699d6771d9c872230f66a7b633935406e02"

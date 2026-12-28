@@ -151,25 +151,6 @@ Record metered electricity and delivered fuels, steam, heat, cooling, or compres
 - Collection protocol: `cp_energy_utility_records`
 - Sources: `eu-fdm-bat-2019`
 
-##### Waste flows
-
-###### Rejected milk or reception residues (`rejected_milk`)
-
-Record rejected, spilled, or discarded milk-derived material by fate; do not net it against accepted input.
-
-- Selected flow: Rejected milk or applicable organic waste flow matched to actual fate
-- Flow property / unit: Mass / kg
-- Amount rule: measured rejected or lost mass by lot and destination
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_records`
-- Sources: `eu-fdm-bat-2019`
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -193,7 +174,20 @@ Source basis — per batch transferred to cheesemaking.
 
 ##### Waste flows
 
-##### Elementary flows
+###### Rejected milk or reception residues (`rejected_milk`)
+
+Record rejected, spilled, or discarded milk-derived material by fate; do not net it against accepted input.
+
+- Selected flow: Rejected milk or applicable organic waste flow matched to actual fate
+- Flow property / unit: Mass / kg
+- Amount rule: measured rejected or lost mass by lot and destination
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_records`
+- Sources: `eu-fdm-bat-2019`
 
 ### Process: Cheesemaking and whey separation (`cheesemaking_separation`)
 
@@ -247,25 +241,6 @@ Record process water, electricity, heat, steam, cooling, and compressed air cons
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_energy_records`
 - Sources: `eu-fdm-bat-2019`
-
-##### Waste flows
-
-###### Cheesemaking losses and off-specification material (`cheesemaking_waste`)
-
-Record curd fines, spilled material, filters, and off-specification cheese separately by treatment or recovery route.
-
-- Selected flow: Waste flow matched to material and actual management route
-- Flow property / unit: Mass / kg
-- Amount rule: measured or mass-balance-reconciled waste by batch or reporting period
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_records`
-- Sources: `eu-fdm-bat-2019`
-
-##### Elementary flows
 
 #### Outputs
 
@@ -324,7 +299,20 @@ Source basis — per cheesemaking batch.
 - Collection protocol: `cp_coproduct_records`
 - Sources:
 
-##### Elementary flows
+###### Cheesemaking losses and off-specification material (`cheesemaking_waste`)
+
+Record curd fines, spilled material, filters, and off-specification cheese separately by treatment or recovery route.
+
+- Selected flow: Waste flow matched to material and actual management route
+- Flow property / unit: Mass / kg
+- Amount rule: measured or mass-balance-reconciled waste by batch or reporting period
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_records`
+- Sources: `eu-fdm-bat-2019`
 
 ### Process: Ripening and brining (`ripening_brining`)
 
@@ -530,6 +518,29 @@ Record electricity, heat, cooling, compressed air, and other utilities used befo
 - Collection protocol: `cp_energy_utility_records`
 - Sources: `eu-fdm-bat-2019`
 
+#### Outputs
+
+##### Product flows
+
+###### Factory-gate reference cheese (`reference_cheese_output`)
+
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
+This is the declared fresh/unripened, ripened, or processed buffalo-milk cheese released at the factory gate on the net cheese mass basis.
+
+Output measurement — measured net released product mass; normalize all inventory to 1 kg.
+
+- Selected flow: Cheese from milk of buffalo, fresh or processed `4b760369-5f64-47c7-b922-9dbe4b8abf98`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: 1 kg
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Product-specific (`product_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_product_release_records`
+- Sources:
+
 ##### Waste flows
 
 ###### Packaging waste and damaged product (`packaging_waste`)
@@ -563,33 +574,6 @@ Calculate direct refrigerant emissions from verified additions, recoveries, stoc
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
 - Sources: `eu-pef-2021`
-
-#### Outputs
-
-##### Product flows
-
-###### Factory-gate reference cheese (`reference_cheese_output`)
-
-
-Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
-This is the declared fresh/unripened, ripened, or processed buffalo-milk cheese released at the factory gate on the net cheese mass basis.
-
-Output measurement — measured net released product mass; normalize all inventory to 1 kg.
-
-- Selected flow: Cheese from milk of buffalo, fresh or processed `4b760369-5f64-47c7-b922-9dbe4b8abf98`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_product_release_records`
-- Sources:
-
-##### Waste flows
-
-##### Elementary flows
 
 ### Process: Cleaning and on-site wastewater or waste handling (`cleaning_wastewater`)
 

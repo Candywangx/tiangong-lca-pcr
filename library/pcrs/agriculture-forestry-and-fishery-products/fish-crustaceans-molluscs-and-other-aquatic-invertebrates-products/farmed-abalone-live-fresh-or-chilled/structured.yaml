@@ -237,32 +237,7 @@ process_inventory:
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
       waste:
-        - row_id: hatchery_mortalities_and_biofouling_residue
-          role: "Hatchery mortalities and biofouling residue"
-          name: "Select route-specific organic aquaculture residue or mortality waste flow"
-          flow_type: "waste"
-          property_unit: "Mass / kg"
-          description: "This row records eggs, larvae, juveniles, biofouling, algal residue, shell fragments, or other organic residue removed from on-site hatchery and nursery systems. Source basis — per stocked juvenile batch and per 1,000 kg marketable output after normalization."
-          amount:
-            expression: "measured or estimated residue and mortality mass with declared fate"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_mortality_and_residue_records
-              source_ids: []
-            ranges:
-              - role: default_estimate
-                lower: "0"
-                upper: "1"
-                unit: "kg residue/kg stocked juvenile live mass"
-                basis: "broad first-pass residue or mortality mass relative to stocked juvenile live mass"
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+        []
       elementary:
         []
     outputs:
@@ -297,7 +272,32 @@ process_inventory:
                 source_ids:
                   - mass-balance-identity
       waste:
-        []
+        - row_id: hatchery_mortalities_and_biofouling_residue
+          role: "Hatchery mortalities and biofouling residue"
+          name: "Select route-specific organic aquaculture residue or mortality waste flow"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This row records eggs, larvae, juveniles, biofouling, algal residue, shell fragments, or other organic residue removed from on-site hatchery and nursery systems. Source basis — per stocked juvenile batch and per 1,000 kg marketable output after normalization."
+          amount:
+            expression: "measured or estimated residue and mortality mass with declared fate"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_and_residue_records
+              source_ids: []
+            ranges:
+              - role: default_estimate
+                lower: "0"
+                upper: "1"
+                unit: "kg residue/kg stocked juvenile live mass"
+                basis: "broad first-pass residue or mortality mass relative to stocked juvenile live mass"
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       elementary:
         []
   - id: growout_husbandry
@@ -480,93 +480,9 @@ process_inventory:
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
       waste:
-        - row_id: growout_mortalities_and_shell_residue
-          role: "Grow-out mortalities and shell residue"
-          name: "Abalone shells"
-          flow_type: "waste"
-          flow_ref:
-            uuid: "8caae24b-92f0-4ece-b1de-730bfbe4d9da"
-          property_unit: "Mass / kg"
-          description: "This row records mortalities, shells, broken product, predator-damaged animals, and organic residues removed during grow-out. Source basis — per grow-out batch and per 1,000 kg marketable output after normalization."
-          amount:
-            expression: "measured mortality count, mortality mass, shell residue, and disposal or recovery route"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_mortality_and_residue_records
-              source_ids:
-                - asc-farm-standard-2025
-            ranges:
-              - role: default_estimate
-                lower: "0"
-                upper: "2"
-                unit: "kg mortality or residue/kg marketable abalone"
-                basis: "broad first-pass mortality and residue mass relative to marketable output"
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
-        - row_id: growout_wastewater_or_discharge
-          role: "Grow-out wastewater or discharged culture water"
-          name: "Wastewater"
-          flow_type: "waste"
-          flow_ref:
-            uuid: "bc2cd1d5-69d5-42d7-818f-38a69ebb18ef"
-          property_unit: "Volume or mass / m3 or kg"
-          description: "This row records discharged water, sludge, settled solids, or wastewater treatment outputs when the farm has a point-source discharge or controlled water treatment process. Source basis — per 1,000 kg harvest-size abalone output."
-          amount:
-            expression: "measured discharge volume or calculated from intake minus recirculation and retained water"
-            value_mode: "calculated_value"
-            specificity: "technology_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "calculated_from_collection"
-              collection_protocol_id: cp_water_intake_and_discharge_records
-              source_ids:
-                - asc-farm-standard-2025
-            ranges:
-              - role: default_estimate
-                lower: "0"
-                upper: "100000"
-                unit: "m3/1,000 kg marketable abalone"
-                basis: "broad first-pass controlled discharge across RAS, raceway, and flow-through systems"
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+        []
       elementary:
-        - row_id: direct_carbon_dioxide_from_fuel_combustion
-          role: "Direct carbon dioxide from on-site fuel combustion"
-          name: "carbon dioxide (fossil)"
-          flow_type: "elementary"
-          flow_ref:
-            uuid: "041f5d0e-6556-11dd-ad8b-0800200c9a66"
-          property_unit: "Mass / kg"
-          description: "This row is included only when the foreground farm directly burns fuel and the process dataset does not already carry combustion emissions. Source basis — per 1,000 kg harvest-size abalone output."
-          amount:
-            expression: "calculated from metered fuel records and selected emission factor when direct combustion is modelled in the foreground process"
-            value_mode: "calculated_value"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "fuel_inventory"
-            evidence:
-              kind: "calculated_from_collection"
-              collection_protocol_id: cp_fuel_and_transport_records
-              source_ids: []
-            ranges:
-              - role: default_estimate
-                lower: "0"
-                upper: "3000"
-                unit: "kg CO2/1,000 kg marketable abalone"
-                basis: "broad first-pass direct fuel combustion CO2 per marketable output"
-                basis_kind: "fuel_inventory"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+        []
     outputs:
       product:
         - row_id: harvest_size_farmed_abalone
@@ -599,9 +515,102 @@ process_inventory:
                 source_ids:
                   - mass-balance-identity
       waste:
-        []
+        - row_id: growout_discarded_biomass
+          role: "Removed culture residues"
+          name: "Removed culture residues"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products. Source basis — per grow-out batch and per 1,000 kg marketable output after normalization."
+          amount:
+            expression: "Weigh collected mortalities, feed residues and other removed biomass separately. Retain applicable shell, moult, biofouling, mortality count and fate records. Document escapes and uncollected losses separately from transferred waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_and_residue_records
+              source_ids:
+                - asc-farm-standard-2025
+            ranges:
+              - role: default_estimate
+                lower: "0"
+                upper: "2"
+                unit: "kg mortality or residue/kg marketable abalone"
+                basis: "broad first-pass mortality and residue mass relative to marketable output"
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
+        - row_id: growout_wastewater_transfer
+          role: "Wastewater transferred for treatment"
+          name: "Wastewater transferred for treatment"
+          flow_type: "waste"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          description: "Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products. Provisional grow-out discharge screening estimate (Default estimate (default_estimate)) applies to the group only. Check 0 to 100000 m3/1,000 kg marketable abalone on the following basis — broad first-pass controlled discharge across RAS, raceway, and flow-through systems (Process output (process_output)). Evidence comes from Reasoned estimate (reasoned_estimate). Keep unlike units separate and do not assign the group range to each exchange. Source basis — per 1,000 kg harvest-size abalone output."
+          amount:
+            expression: "Use metered volume or a documented water balance excluding recirculation, retention and separately managed streams. Track bleed water, spent ice and drainage only where collected. Keep direct releases by substance and receiving compartment separate. A mass link requires measured stream density at handover."
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water_intake_and_discharge_records
+              source_ids:
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: growout_removed_sludge
+          role: "Separated treatment sludge"
+          name: "Sludge"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per 1,000 kg harvest-size abalone output."
+          amount:
+            expression: "Weigh only removed semi-solid water treatment sludge as handed over. Document solids content and exclude residues already in wastewater or biomass."
+            value_mode: "calculated_value"
+            specificity: "technology_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water_intake_and_discharge_records
+              source_ids:
+                - asc-farm-standard-2025
+            ranges: []
       elementary:
-        []
+        - row_id: direct_carbon_dioxide_from_fuel_combustion
+          role: "Direct carbon dioxide from on-site fuel combustion"
+          name: "carbon dioxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "041f5d0e-6556-11dd-ad8b-0800200c9a66"
+          property_unit: "Mass / kg"
+          description: "This row is included only when the foreground farm directly burns fuel and the process dataset does not already carry combustion emissions. Source basis — per 1,000 kg harvest-size abalone output."
+          amount:
+            expression: "calculated from metered fuel records and selected emission factor when direct combustion is modelled in the foreground process"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "fuel_inventory"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fuel_and_transport_records
+              source_ids: []
+            ranges:
+              - role: default_estimate
+                lower: "0"
+                upper: "3000"
+                unit: "kg CO2/1,000 kg marketable abalone"
+                basis: "broad first-pass direct fuel combustion CO2 per marketable output"
+                basis_kind: "fuel_inventory"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
   - id: harvest_grading_and_live_holding
     label: "Harvest, Grading, and Live Holding"
     inputs:
@@ -720,63 +729,7 @@ process_inventory:
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
       waste:
-        - row_id: offgrade_damaged_or_dead_product_packout
-          role: "Off-grade, damaged, or dead product at pack-out"
-          name: "Abalone shells"
-          flow_type: "waste"
-          flow_ref:
-            uuid: "8caae24b-92f0-4ece-b1de-730bfbe4d9da"
-          property_unit: "Mass / kg"
-          description: "This row records non-marketable product, pack-out mortalities, broken shells, shucking residues when applicable, and rejected animals."
-          amount:
-            expression: "measured reject mass by fate and reason"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_mortality_and_residue_records
-              source_ids: []
-            ranges:
-              - role: qa_guardrail
-                lower: "0"
-                upper: "1"
-                unit: "kg/kg harvested abalone input"
-                basis: "rejected or residue fraction of harvested abalone entering pack-out"
-                basis_kind: "process_output"
-                evidence_kind: "method_formula"
-                source_ids:
-                  - mass-balance-identity
-        - row_id: packout_wastewater
-          role: "Pack-out wastewater"
-          name: "Wastewater"
-          flow_type: "waste"
-          flow_ref:
-            uuid: "bc2cd1d5-69d5-42d7-818f-38a69ebb18ef"
-          property_unit: "Volume or mass / m3 or kg"
-          description: "This row records cleaning, purging, depuration, chilling, or holding water discharged from pack-out operations."
-          amount:
-            expression: "measured or calculated discharge volume and treatment route"
-            value_mode: "calculated_value"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "calculated_from_collection"
-              collection_protocol_id: cp_water_intake_and_discharge_records
-              source_ids: []
-            ranges:
-              - role: default_estimate
-                lower: "0"
-                upper: "2000"
-                unit: "m3/1,000 kg reference product"
-                basis: "broad first-pass wastewater from live holding, purging, cleaning, and chilling per reference product"
-                basis_kind: "reference_flow"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+        []
       elementary:
         []
     outputs:
@@ -839,7 +792,59 @@ process_inventory:
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
       waste:
-        []
+        - row_id: packout_discarded_biomass
+          role: "Discarded processing rejects"
+          name: "Discarded processing rejects"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products."
+          amount:
+            expression: "Weigh discarded biomass by fraction. Keep rejects, mortalities, trimmings and shell residues separate where applicable. Retain counts and reconcile handling losses without counting marketed by-products."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_and_residue_records
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg/kg harvested abalone input"
+                basis: "rejected or residue fraction of harvested abalone entering pack-out"
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - mass-balance-identity
+        - row_id: packout_wastewater_transfer
+          role: "Wastewater transferred for treatment"
+          name: "Wastewater transferred for treatment"
+          flow_type: "waste"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          description: "Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products."
+          amount:
+            expression: "Use metered volume or a documented water balance excluding recirculation, retention and separately managed streams. Track bleed water, spent ice and drainage only where collected. Keep direct releases by substance and receiving compartment separate. A mass link requires measured stream density at handover."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water_intake_and_discharge_records
+              source_ids: []
+            ranges:
+              - role: default_estimate
+                lower: "0"
+                upper: "2000"
+                unit: "m3/1,000 kg reference product"
+                basis: "broad first-pass wastewater from live holding, purging, cleaning, and chilling per reference product"
+                basis_kind: "reference_flow"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       elementary:
         []
 allocation_rules:
@@ -1125,7 +1130,7 @@ data_sources:
     used_for: "QA guardrails, survival, yield, pack-out reconciliation, and normalization rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3e3261700360b0c086994e83ac0cc5bdbe2c894bc5bdd75c2d837143e6111615"
+  source_sha256: "sha256:fe6c66634e7454f3ab2582f86566792678d629d1e1c23076585a8fa3749b816c"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6611"
@@ -1176,16 +1181,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39575"
+    - unit_id: "normative_41289"
       family: "allocation"
       span:
         start:
-          offset: 39575
-          line: 738
+          offset: 41289
+          line: 741
           column: 1
         end:
-          offset: 40586
-          line: 746
+          offset: 42300
+          line: 749
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nAvoid allocation where batch records can partition burdens by culture unit, harvest lot, grade, product form, or destination. Separate live, fresh, chilled, shell-on, shucked, size-grade, and off-grade products by measured mass before applying allocation.\n\nWhen a single foreground batch produces several saleable abalone grades within CPC 04412, allocate shared grow-out, harvest, holding, and pack-out burdens by declared product mass unless a reviewed market-value rule is documented. Shells, mortalities, wastewater, sludge, biofouling residue, and broken or dead product are waste or treatment outputs unless they are sold with a separate product dataset and reference flow.\n\nIf the same site grows other species or co-products in the same system, allocate shared energy, water, feed preparation, and maintenance records by measured culture-unit service, biomass-time, or product mass in that order of preference. The selected allocation basis must be disclosed.\n\n"
       headings:
@@ -1204,12 +1209,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39575
-              line: 738
+              offset: 41289
+              line: 741
               column: 1
             end:
-              offset: 39615
-              line: 738
+              offset: 41329
+              line: 741
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1224,16 +1229,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50910"
+    - unit_id: "normative_52624"
       family: "validation"
       span:
         start:
-          offset: 50910
-          line: 785
+          offset: 52624
+          line: 788
           column: 1
         end:
-          offset: 52017
-          line: 798
+          offset: 53731
+          line: 801
           column: 1
       markdown: "## 9. Validation Rules\n\nA foreground data package conforms to this PCR only when:\n\n- the reference product is normalized to 1 kg farmed abalone in a declared live, fresh, or chilled product form;\n- species or hybrid, culture system, seed or juvenile source, product state, product form, size grade, geography, declared gate, holding duration, and feed regime are declared;\n- seed or juvenile input, feed, water, energy, fuel, mortality or residue, harvest, pack-out, and packaging records are either present or explicitly marked not applicable with a reason;\n- count records include mean individual mass or another transparent conversion to kg;\n- feed records distinguish macroalgae, formulated feed, and mixed feed, and keep wet, dry, and as-fed bases separate;\n- water rows distinguish pumped or supplied water from ambient open-water exchange;\n- pack-out mass balance reconciles harvested input, reference product, saleable off-grade product, rejects, and holding losses;\n- same-site multi-species or multi-grade allocation is documented before the dataset is used as a background or secondary dataset.\n\n"
       headings:
@@ -1252,12 +1257,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 50910
-              line: 785
+              offset: 52624
+              line: 788
               column: 1
             end:
-              offset: 50932
-              line: 785
+              offset: 52646
+              line: 788
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1341,145 +1346,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_39575"
+      unit_id: "normative_41289"
       source_span:
         start:
-          offset: 39617
-          line: 740
+          offset: 41331
+          line: 743
           column: 1
         end:
-          offset: 39872
-          line: 740
+          offset: 41586
+          line: 743
           column: 256
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_39575"
+      unit_id: "normative_41289"
       source_span:
         start:
-          offset: 39874
-          line: 742
+          offset: 41588
+          line: 745
           column: 1
         end:
-          offset: 40296
-          line: 742
+          offset: 42010
+          line: 745
           column: 423
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_39575"
+      unit_id: "normative_41289"
       source_span:
         start:
-          offset: 40298
-          line: 744
+          offset: 42012
+          line: 747
           column: 1
         end:
-          offset: 40584
-          line: 744
+          offset: 42298
+          line: 747
           column: 287
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50910"
+      unit_id: "normative_52624"
       source_span:
         start:
-          offset: 50993
-          line: 789
+          offset: 52707
+          line: 792
           column: 1
         end:
-          offset: 51105
-          line: 789
+          offset: 52819
+          line: 792
           column: 113
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50910"
+      unit_id: "normative_52624"
       source_span:
         start:
-          offset: 51106
-          line: 790
+          offset: 52820
+          line: 793
           column: 1
         end:
-          offset: 51282
-          line: 790
+          offset: 52996
+          line: 793
           column: 177
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50910"
+      unit_id: "normative_52624"
       source_span:
         start:
-          offset: 51283
-          line: 791
+          offset: 52997
+          line: 794
           column: 1
         end:
-          offset: 51468
-          line: 791
+          offset: 53182
+          line: 794
           column: 186
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50910"
+      unit_id: "normative_52624"
       source_span:
         start:
-          offset: 51469
-          line: 792
+          offset: 53183
+          line: 795
           column: 1
         end:
-          offset: 51554
-          line: 792
+          offset: 53268
+          line: 795
           column: 86
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50910"
+      unit_id: "normative_52624"
       source_span:
         start:
-          offset: 51555
-          line: 793
+          offset: 53269
+          line: 796
           column: 1
         end:
-          offset: 51672
-          line: 793
+          offset: 53386
+          line: 796
           column: 118
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50910"
+      unit_id: "normative_52624"
       source_span:
         start:
-          offset: 51673
-          line: 794
+          offset: 53387
+          line: 797
           column: 1
         end:
-          offset: 51756
-          line: 794
+          offset: 53470
+          line: 797
           column: 84
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50910"
+      unit_id: "normative_52624"
       source_span:
         start:
-          offset: 51757
-          line: 795
+          offset: 53471
+          line: 798
           column: 1
         end:
-          offset: 51884
-          line: 795
+          offset: 53598
+          line: 798
           column: 128
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50910"
+      unit_id: "normative_52624"
       source_span:
         start:
-          offset: 51885
-          line: 796
+          offset: 53599
+          line: 799
           column: 1
         end:
-          offset: 52015
-          line: 796
+          offset: 53729
+          line: 799
           column: 131
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1508,27 +1513,27 @@ normative_context:
           column: 262
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39575"
+      unit_id: "normative_41289"
       source_span:
         start:
-          offset: 39575
-          line: 738
+          offset: 41289
+          line: 741
           column: 1
         end:
-          offset: 39615
-          line: 738
+          offset: 41329
+          line: 741
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50910"
+      unit_id: "normative_52624"
       source_span:
         start:
-          offset: 50910
-          line: 785
+          offset: 52624
+          line: 788
           column: 1
         end:
-          offset: 50932
-          line: 785
+          offset: 52646
+          line: 788
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1537,5 +1542,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3e3261700360b0c086994e83ac0cc5bdbe2c894bc5bdd75c2d837143e6111615"
-  generated_content_sha256: "sha256:ef177d85957f22248ed4184f45b64829bbc12602ffafebe485d0e21cd9a0b775"
+    sha256: "sha256:fe6c66634e7454f3ab2582f86566792678d629d1e1c23076585a8fa3749b816c"
+  generated_content_sha256: "sha256:fecb122f73c0f2d134dfe9a4162f7cd237300f1e03a82ca80bd2662389fcb9ea"

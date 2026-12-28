@@ -132,23 +132,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_standardisation_balance`
 - 来源：`codex-cxs-207-1999`
 
-##### 废物流
-
-###### 拒收或洒漏原奶（`rejected_raw_milk`）
-
-拒收批次、接收洒漏和送往废物处理的乳作为废物记录；退回供应商的物料另行披露。
-
-- 选定流：数据集特定废乳流和处理路线
-- 流属性/单位：Mass / kg
-- 数量规则：实测或由质量平衡推导的拒收及洒漏乳
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_material_losses`
-- 来源：`fao-dairy-industry`
-
 ##### 基本流
 
 除非直接从环境取水，本过程不预期有基本流投入；此类取水应使用与地点匹配的基本流记录。
@@ -177,6 +160,21 @@ sync_with: pcr.en-US.md
 ##### 废物流
 
 离开产品系统且不作为共产品销售的移出乳组分，按其实际废物处理路线记录。
+
+###### 拒收或洒漏原奶（`rejected_raw_milk`）
+
+拒收批次、接收洒漏和送往废物处理的乳作为废物记录；退回供应商的物料另行披露。
+
+- 选定流：数据集特定废乳流和处理路线
+- 流属性/单位：Mass / kg
+- 数量规则：实测或由质量平衡推导的拒收及洒漏乳
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_material_losses`
+- 来源：`fao-dairy-industry`
 
 ##### 基本流
 
@@ -239,23 +237,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_energy_and_utilities`
 - 来源：`idf-bulletin-445-2010`
 
-##### 废物流
-
-###### 蒸发器清洗废物和产品损失（`evaporator_product_loss`）
-
-开机、停机、除垢或清洗期间排出的乳固体按实际回收或处理路线记录。
-
-- 选定流：数据集特定乳品损失或废水流
-- 流属性/单位：Mass / kg
-- 数量规则：实测排放或分配至本过程的干物质平衡差
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：由采集数据计算（`calculated_from_collection`）
-- 采集协议：`cp_material_losses`
-- 来源：`fao-dairy-industry`
-
 ##### 基本流
 
 除非对现场取水或直接燃料开采建模，否则不预期有基本流投入；公用工程供应的普通水和燃料属于产品流。
@@ -301,6 +282,21 @@ sync_with: pcr.en-US.md
 ##### 废物流
 
 不满足回用或排放要求的冷凝水转入废水管理，不计作回收水信用。
+
+###### 蒸发器清洗废物和产品损失（`evaporator_product_loss`）
+
+开机、停机、除垢或清洗期间排出的乳固体按实际回收或处理路线记录。
+
+- 选定流：数据集特定乳品损失或废水流
+- 流属性/单位：Mass / kg
+- 数量规则：实测排放或分配至本过程的干物质平衡差
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集数据计算（`calculated_from_collection`）
+- 采集协议：`cp_material_losses`
+- 来源：`fao-dairy-industry`
 
 ##### 基本流
 
@@ -378,23 +374,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_energy_and_utilities`
 - 来源：`tetra-pak-milk-powder-handbook`; `idf-bulletin-445-2010`
 
-##### 废物流
-
-###### 不合格乳粉和未回收细粉（`dryer_powder_loss`）
-
-区分内部循环细粉、作为低等级共产品销售的乳粉，以及送往动物饲料、返工、废水或处置的乳粉。
-
-- 选定流：按实际路线选择数据集特定不合格乳粉或废物流
-- 流属性/单位：Mass / kg
-- 数量规则：实测收集和去向记录，并与干燥器质量平衡核对
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_dryer_mass_balance`
-- 来源：`tetra-pak-milk-powder-handbook`
-
 ##### 基本流
 
 除非研究明确清查大气资源流，否则不对干燥空气作为基本流投入进行定量；能源和直接排放仍为必需项。
@@ -423,6 +402,21 @@ sync_with: pcr.en-US.md
 ##### 废物流
 
 未返回产品的收集粉尘在 `dryer_powder_loss` 下按实际处理或回收路线记录。
+
+###### 不合格乳粉和未回收细粉（`dryer_powder_loss`）
+
+区分内部循环细粉、作为低等级共产品销售的乳粉，以及送往动物饲料、返工、废水或处置的乳粉。
+
+- 选定流：按实际路线选择数据集特定不合格乳粉或废物流
+- 流属性/单位：Mass / kg
+- 数量规则：按去向计量交付处理或回收的废物，并与批次记录核对。扣除内部返工、可复用的退回产品以及单独销售的共产品。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_dryer_mass_balance`
+- 来源：`tetra-pak-milk-powder-handbook`
 
 ##### 基本流
 
@@ -511,23 +505,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_energy_and_utilities`
 - 来源：`idf-bulletin-445-2010`
 
-##### 废物流
-
-###### 包装废料和拒收成品粉（`finishing_waste`）
-
-按去向分别记录包装废料、留待返工的产品和拒收乳粉。
-
-- 选定流：材料特定包装废物或不合格乳粉流
-- 流属性/单位：Mass / kg
-- 数量规则：实测废物和返工去向记录
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_material_losses`
-- 来源：`idf-bulletin-445-2010`
-
 ##### 基本流
 
 不预期有常规基本流投入。
@@ -556,6 +533,21 @@ sync_with: pcr.en-US.md
 ##### 废物流
 
 拒收批次不计入参考输出，并在 `finishing_waste` 下保留，直至返工、作为已声明共产品销售或作为废物处理。
+
+###### 包装废料和拒收成品粉（`finishing_waste`）
+
+按去向分别记录包装废料、留待返工的产品和拒收乳粉。
+
+- 选定流：材料特定包装废物或不合格乳粉流
+- 流属性/单位：Mass / kg
+- 数量规则：按去向计量交付处理或回收的废物，并与批次记录核对。扣除内部返工、可复用的退回产品以及单独销售的共产品。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_material_losses`
+- 来源：`idf-bulletin-445-2010`
 
 ##### 基本流
 

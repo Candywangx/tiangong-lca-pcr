@@ -201,13 +201,13 @@ sync_with: pcr.en-US.md
 
 ##### 基本流
 
-###### 直接采集相互作用或释放（`collection_direct_releases`）
+###### 采集过程的自然资源开采（`collection_resource_extraction`）
 
-仅对受控采集造成且有实测或许可证报告的资源开采、生境相互作用或直接排放实例化本行。
+仅计经核实的开采。单独记录生境相互作用，仅在数据支持时另建基本流。
 
-- 选定流：为实测资源或排放选择适用的 Tiangong 基本流。
+- 选定流：来源环境区室中的实际自然资源
 - 流属性/单位：使用所选 Tiangong 流属性和单位。
-- 数量规则：使用直接监测、许可证记录或依据所采集活动数据的批准计算。
+- 数量规则：按资源种类及来源区室使用实测或许可报告的开采量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -252,6 +252,20 @@ sync_with: pcr.en-US.md
 ##### 基本流
 
 直接释放记录在 `collection_direct_releases` 中；不得重复计入已由燃料燃烧或运输过程表示的排放。
+
+###### 采集过程的直接排放（`collection_direct_releases`）
+
+仅在实际路线和场址记录支持时计入本项交换。
+
+- 选定流：进入受纳环境区室的实际排放物质
+- 流属性/单位：使用所选 Tiangong 流属性和单位。
+- 数量规则：按排放物和受纳区室，采用监测、许可报告或基于活动数据的批准计算结果。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：路线特定（`route_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_direct_releases`
 
 ### 过程：清洗、干燥和分选（`cleaning_drying_and_sorting`）
 

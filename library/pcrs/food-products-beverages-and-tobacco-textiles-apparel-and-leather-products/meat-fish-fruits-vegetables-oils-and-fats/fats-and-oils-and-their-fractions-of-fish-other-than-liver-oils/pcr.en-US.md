@@ -221,25 +221,6 @@ Source basis — per kg crude oil output and normalized to 1 kg reference produc
 
 ##### Waste flows
 
-##### Elementary flows
-
-###### Direct recovery emissions (`recovery_direct_emissions`)
-
-Record actual direct air and water emissions attributable to recovery, including combustion emissions where the foreground system operates the combustion source.
-
-Source basis — per kg crude oil output and normalized to 1 kg reference product.
-
-- Selected flow: Site-specific elementary emissions to air or water
-- Flow property / unit: Mass / kg
-- Amount rule: measured or permit-method calculated emission by substance
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_emissions_and_discharges`
-- Sources: `eu-pef-2021`
-
 #### Outputs
 
 ##### Product flows
@@ -298,6 +279,23 @@ Source basis — per kg crude oil output and normalized to 1 kg reference produc
 - Sources:
 
 ##### Elementary flows
+
+###### Direct recovery emissions (`recovery_direct_emissions`)
+
+Record actual direct air and water emissions attributable to recovery, including combustion emissions where the foreground system operates the combustion source.
+
+Source basis — per kg crude oil output and normalized to 1 kg reference product.
+
+- Selected flow: Site-specific elementary emissions to air or water
+- Flow property / unit: Mass / kg
+- Amount rule: measured or permit-method calculated emission by substance
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_emissions_and_discharges`
+- Sources: `eu-pef-2021`
 
 ### Process: Refining and purification (`refining_and_purification`)
 
@@ -358,25 +356,6 @@ Source basis — per kg refined oil output and normalized to 1 kg reference prod
 
 ##### Waste flows
 
-##### Elementary flows
-
-###### Direct refining emissions (`refining_direct_emissions`)
-
-Record site-specific air and water emissions from refining, solvent handling when applicable, and on-site combustion.
-
-Source basis — per kg refined oil output and normalized to 1 kg reference product.
-
-- Selected flow: Site-specific elementary emissions to air or water
-- Flow property / unit: Mass / kg
-- Amount rule: measured or permit-method calculated emission by substance
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_emissions_and_discharges`
-- Sources: `eu-pef-2021`
-
 #### Outputs
 
 ##### Product flows
@@ -418,6 +397,23 @@ Source basis — per kg refined oil output and normalized to 1 kg reference prod
 - Sources: `codex-cxs-329-2017`
 
 ##### Elementary flows
+
+###### Direct refining emissions (`refining_direct_emissions`)
+
+Record site-specific air and water emissions from refining, solvent handling when applicable, and on-site combustion.
+
+Source basis — per kg refined oil output and normalized to 1 kg reference product.
+
+- Selected flow: Site-specific elementary emissions to air or water
+- Flow property / unit: Mass / kg
+- Amount rule: measured or permit-method calculated emission by substance
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_emissions_and_discharges`
+- Sources: `eu-pef-2021`
 
 ### Process: Physical fractionation or concentration (`physical_fractionation`)
 

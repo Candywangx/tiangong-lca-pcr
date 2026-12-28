@@ -216,32 +216,6 @@ Use the AC input at the point of use. Record the actual supply, voltage and loss
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Waste flows
-
-###### Hatchery mortalities, settlement residue, and rejected spat (`hatchery_mortalities_settlement_residue_and_rejected_spat`)
-
-This row records eggs, larvae, spat, settlement substrate residue, organic residues, shell fragments, and rejected or dead seed from on-site seed production or nursery operations.
-
-Source basis — per seed or spat batch and per 1,000 kg marketable reference product after normalization.
-
-- Selected flow: Route-specific bivalve mortality or organic aquaculture residue
-- Flow property / unit: Mass or count / kg or item
-- Amount rule: measured or estimated mortality count, residue mass, rejected seed, and disposal or recovery route
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mortality_residue_and_gear_records`
-- Range: Provisional hatchery residue screening estimate
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 1
-  - Unit: kg residue/kg accepted spat or seed
-  - Basis: broad first-pass residue or mortality mass relative to accepted spat or seed
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
 ##### Elementary flows
 
 No default elementary input is specified for spat supply. Add site-specific seawater withdrawal, waterborne emissions, or land or marine area occupation flows when the Tiangong identity and site scope are selected.
@@ -278,6 +252,30 @@ Source basis — accepted spat or seed entering grow-out.
 ##### Waste flows
 
 No additional default waste output is specified beyond recorded hatchery mortalities, residues, and rejected spat.
+
+###### Hatchery mortalities, settlement residue, and rejected spat (`hatchery_mortalities_settlement_residue_and_rejected_spat`)
+
+This row records eggs, larvae, spat, settlement substrate residue, organic residues, shell fragments, and rejected or dead seed from on-site seed production or nursery operations.
+
+Source basis — per seed or spat batch and per 1,000 kg marketable reference product after normalization.
+
+- Selected flow: Route-specific bivalve mortality or organic aquaculture residue
+- Flow property / unit: Mass or count / kg or item
+- Amount rule: measured or estimated mortality count, residue mass, rejected seed, and disposal or recovery route
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_mortality_residue_and_gear_records`
+- Range: Provisional hatchery residue screening estimate
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg residue/kg accepted spat or seed
+  - Basis: broad first-pass residue or mortality mass relative to accepted spat or seed
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ##### Elementary flows
 
@@ -415,58 +413,6 @@ Source basis — per grow-out area, batch, and 1,000 kg marketable product after
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Waste flows
-
-###### Grow-out mortalities, shell residue, biofouling, and predator-damaged mussels (`growout_mortalities_shell_residue_biofouling_and_predator_damaged_mussels`)
-
-This row records mortalities, fallen mussels, broken shells, predator-damaged animals, biofouling residue, sorting losses, and organic residues removed during grow-out.
-
-Source basis — per grow-out batch and per 1,000 kg marketable output after normalization.
-
-- Selected flow: Bivalve shell and organic aquaculture residue
-- Flow property / unit: Mass or count / kg or item
-- Amount rule: measured mortality count, mortality mass, shell residue, biofouling residue, and disposal, composting, recovery, or return route
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mortality_residue_and_gear_records`
-- Sources: `asc-farm-standard-2025`
-- Range: Provisional mortality and residue screening estimate
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 2
-  - Unit: kg mortality or residue/kg marketable product
-  - Basis: broad first-pass mortality and residue mass relative to marketable output
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
-###### Recovered or lost grow-out gear waste (`recovered_or_lost_growout_gear_waste`)
-
-This row records discarded ropes, socks, nets, floats, buoys, anchors, poles, clips, ties, broken gear, and documented gear losses.
-
-Source basis — per 1,000 kg harvest-size product output.
-
-- Selected flow: Plastic, rope, netting, or mixed aquaculture gear waste selected from site records
-- Flow property / unit: Mass or item count / kg or item
-- Amount rule: measured discarded, recovered, recycled, reused, disposed, or lost gear material with fate
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mortality_residue_and_gear_records`
-- Sources: `asc-farm-standard-2025`
-- Range: Provisional gear waste screening estimate
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 500
-  - Unit: kg gear waste/1,000 kg marketable product
-  - Basis: broad first-pass discarded or lost gear material per marketable output
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
 ##### Elementary flows
 
 ###### Marine area occupation (`marine_area_occupation`)
@@ -518,6 +464,56 @@ Source basis — grow-out process quantitative reference.
 ##### Waste flows
 
 No additional default waste output is specified beyond recorded grow-out mortalities, residue, and gear waste.
+
+###### Grow-out mortalities, shell residue, biofouling, and predator-damaged mussels (`growout_mortalities_shell_residue_biofouling_and_predator_damaged_mussels`)
+
+This row records mortalities, fallen mussels, broken shells, predator-damaged animals, biofouling residue, sorting losses, and organic residues removed during grow-out.
+
+Source basis — per grow-out batch and per 1,000 kg marketable output after normalization.
+
+- Selected flow: Bivalve shell and organic aquaculture residue
+- Flow property / unit: Mass or count / kg or item
+- Amount rule: measured mortality count, mortality mass, shell residue, biofouling residue, and disposal, composting, recovery, or return route
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_mortality_residue_and_gear_records`
+- Sources: `asc-farm-standard-2025`
+- Range: Provisional mortality and residue screening estimate
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0
+  - Upper: 2
+  - Unit: kg mortality or residue/kg marketable product
+  - Basis: broad first-pass mortality and residue mass relative to marketable output
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
+###### Recovered or lost grow-out gear waste (`recovered_or_lost_growout_gear_waste`)
+
+This row records discarded ropes, socks, nets, floats, buoys, anchors, poles, clips, ties, broken gear, and documented gear losses.
+
+Source basis — per 1,000 kg harvest-size product output.
+
+- Selected flow: Plastic, rope, netting, or mixed aquaculture gear waste selected from site records
+- Flow property / unit: Mass or item count / kg or item
+- Amount rule: Weigh recovered gear discarded for treatment by material. Reconcile reuse, recycling and losses separately. Gear lost at sea is a loss record, never a transfer to treatment.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_mortality_residue_and_gear_records`
+- Sources: `asc-farm-standard-2025`
+- Range: Provisional gear waste screening estimate
+  - Range role: Default estimate (`default_estimate`)
+  - Lower: 0
+  - Upper: 500
+  - Unit: kg gear waste/1,000 kg marketable product
+  - Basis: broad first-pass discarded or lost gear material per marketable output
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ##### Elementary flows
 
@@ -626,55 +622,6 @@ This row records sacks, mesh bags, boxes, liners, insulated containers, labels, 
   - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Waste flows
-
-###### Off-grade, damaged, dead, or broken mussels at pack-out (`offgrade_damaged_dead_or_broken_mussels_packout`)
-
-This row records non-marketable mussels, pack-out mortalities, broken shells, sorting rejects, foreign matter, sediment, and residues removed during washing, depuration, grading, or packing.
-
-- Selected flow: Bivalve shell and organic aquaculture residue
-- Flow property / unit: Mass or count / kg or item
-- Amount rule: measured reject mass or count by fate and reason
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_mortality_residue_and_gear_records`
-- Sources: `codex-cxs-292-2008`, `fao-bivalve-depuration-2008`
-- Range: Pack-out reject QA guardrail
-  - Range role: QA guardrail (`qa_guardrail`)
-  - Lower: 0
-  - Upper: 1
-  - Unit: kg/kg harvested product input
-  - Basis: rejected or residue fraction of harvested product entering pack-out
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Method formula (`method_formula`)
-  - Sources: `mass-balance-identity`
-
-###### Pack-out wastewater and sludge (`packout_wastewater_and_sludge`)
-
-This row records cleaning, washing, depuration, relaying support, chilling, or live holding water and sludge discharged from post-harvest operations.
-
-- Selected flow: Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`
-- Flow property / unit: Volume or mass / m3 or kg
-- Amount rule: measured or calculated discharge volume, sludge mass, and treatment route
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_water_quality_and_discharge_records`
-- Sources: `fao-bivalve-depuration-2008`, `who-fao-growing-area-guidance-2018`
-- Range: Provisional pack-out wastewater and sludge screening estimate
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 5000
-  - Unit: m3 wastewater or kg sludge/1,000 kg reference product
-  - Basis: broad first-pass wastewater and sludge from washing, depuration, cleaning, holding, and chilling per reference product
-  - Basis kind: Reference flow (`reference_flow`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
 ##### Elementary flows
 
 No default elementary output is specified for pack-out. Add direct refrigerant losses, combustion emissions, disinfectant emissions, or waterborne emissions only when measured or required by the selected modelling rule.
@@ -737,6 +684,62 @@ Source basis — per pack-out batch and per reference product after allocation o
 
 No additional waste output is specified beyond pack-out rejects, wastewater, and sludge.
 
+###### Off-grade, damaged, dead, or broken mussels at pack-out (`offgrade_damaged_dead_or_broken_mussels_packout`)
+
+This row records non-marketable mussels, pack-out mortalities, broken shells, sorting rejects, foreign matter, sediment, and residues removed during washing, depuration, grading, or packing.
+
+- Selected flow: Bivalve shell and organic aquaculture residue
+- Flow property / unit: Mass or count / kg or item
+- Amount rule: measured reject mass or count by fate and reason
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_mortality_residue_and_gear_records`
+- Sources: `codex-cxs-292-2008`, `fao-bivalve-depuration-2008`
+- Range: Pack-out reject QA guardrail
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg harvested product input
+  - Basis: rejected or residue fraction of harvested product entering pack-out
+  - Basis kind: Process output (`process_output`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `mass-balance-identity`
+
+###### Wastewater transferred for treatment (`packout_wastewater_transfer`)
+
+Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products.
+
+Provisional pack-out wastewater and sludge screening estimate (Default estimate (`default_estimate`)) applies to the group only. Check 0 to 5000 m3 wastewater or kg sludge/1,000 kg reference product on the following basis — broad first-pass wastewater and sludge from washing, depuration, cleaning, holding, and chilling per reference product (Reference flow (`reference_flow`)). Evidence comes from Reasoned estimate (`reasoned_estimate`). Keep unlike units separate and do not assign the group range to each exchange.
+
+- Selected flow: Wastewater transferred for treatment
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- Amount rule: Use metered volume or a documented water balance excluding recirculation, retention and separately managed streams. Track bleed water, spent ice and drainage only where collected. Keep direct releases by substance and receiving compartment separate. A mass link requires measured stream density at handover.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_water_quality_and_discharge_records`
+- Sources: `fao-bivalve-depuration-2008`, `who-fao-growing-area-guidance-2018`
+
+###### Separated treatment sludge (`packout_removed_sludge`)
+
+Use only for a separately documented exchange in this process.
+
+- Selected flow: Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh only removed semi-solid water treatment sludge as handed over. Document solids content and exclude residues already in wastewater or biomass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_water_quality_and_discharge_records`
+- Sources: `fao-bivalve-depuration-2008`, `who-fao-growing-area-guidance-2018`
+
 ##### Elementary flows
 
 No default elementary output is specified for the reference pack-out process.
@@ -794,33 +797,6 @@ Source basis — per 1,000 kg delivered reference product.
   - Basis kind: Transport service (`transport_service`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-##### Waste flows
-
-###### Delivery rejects or mortalities (`delivery_rejects_or_mortalities`)
-
-This row records product mortalities, damaged packages, leaking containers, or rejected product during controlled delivery.
-
-Source basis — per 1,000 kg delivered reference product.
-
-- Selected flow: Bivalve shell and organic aquaculture residue
-- Flow property / unit: Mass or count / kg or item
-- Amount rule: measured delivery reject mass or count by reason and fate
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_delivery_and_route_records`
-- Range: Delivery reject QA guardrail
-  - Range role: QA guardrail (`qa_guardrail`)
-  - Lower: 0
-  - Upper: 1
-  - Unit: kg/kg loaded product
-  - Basis: rejected or dead product fraction of product loaded for delivery
-  - Basis kind: Reference flow (`reference_flow`)
-  - Evidence kind: Method formula (`method_formula`)
-  - Sources: `mass-balance-identity`
-
 ##### Elementary flows
 
 Add direct delivery combustion emissions only when the foreground delivery process does not already use a fuel dataset that carries combustion emissions.
@@ -855,6 +831,31 @@ This output is used only when the declared gate is beyond the farm, harvest area
 ##### Waste flows
 
 No additional waste output is specified beyond delivery rejects or mortalities.
+
+###### Delivery rejects or mortalities (`delivery_rejects_or_mortalities`)
+
+This row records product mortalities, damaged packages, leaking containers, or rejected product during controlled delivery.
+
+Source basis — per 1,000 kg delivered reference product.
+
+- Selected flow: Bivalve shell and organic aquaculture residue
+- Flow property / unit: Mass or count / kg or item
+- Amount rule: measured delivery reject mass or count by reason and fate
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Route-specific (`route_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_delivery_and_route_records`
+- Range: Delivery reject QA guardrail
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 1
+  - Unit: kg/kg loaded product
+  - Basis: rejected or dead product fraction of product loaded for delivery
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Method formula (`method_formula`)
+  - Sources: `mass-balance-identity`
 
 ##### Elementary flows
 

@@ -204,6 +204,8 @@ Record segregated rejected dressing sent for treatment or disposal. Track accept
 
 ### Process: Attributable line and vessel cleaning (`line_cleaning`)
 
+Add one distinct exchange for each other recipe input and each verified additional utility, consumable or direct release. Keep container count and lifecycle responsibility separate from net food mass. If in-scope provisioning consumes a reusable vessel's service life, document its verified actual reuse allocation and link that burden once. The cited sources establish commercial scope and types of activity and loss. They provide no comparable measurements for this exact route. Use actual records for amounts, yield and emissions.
+
 #### Inputs
 
 ##### Product flows
@@ -239,6 +241,8 @@ This row covers end-use AC below 1 kV. Bind this UUID only for a verified Chines
 - Collection protocol: `collect_clean_energy`
 - Sources: `jrc-fdm-bref-2019`
 
+#### Outputs
+
 ##### Waste flows
 
 ###### Oil-and-vinegar dressing first-rinse wastewater (`dressing_first_rinse`)
@@ -268,8 +272,6 @@ Model the actual transfer volume to the identified treatment route. Include the 
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `epa-specialty-food-effluent`, `jrc-fdm-bref-2019`
-
-Add one distinct exchange for each other recipe input and each verified additional utility, consumable or direct release. Keep container count and lifecycle responsibility separate from net food mass. If in-scope provisioning consumes a reusable vessel's service life, document its verified actual reuse allocation and link that burden once. The cited sources establish commercial scope and types of activity and loss. They provide no comparable measurements for this exact route. Use actual records for amounts, yield and emissions.
 
 ## 7. Allocation and Co-product Handling
 

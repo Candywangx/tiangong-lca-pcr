@@ -313,27 +313,7 @@ process_inventory:
       waste:
         []
       elementary:
-        - row_id: weaving_dust_air
-          role: "PM2.5 released from weaving"
-          name: "Particulate matter, less than 2.5 µm, to air, unspecified"
-          flow_type: "elementary"
-          flow_ref:
-            uuid: "08a91e70-3ddc-11dd-9293-0050c2490048"
-          property_unit: "Mass / kg"
-          description: "Record measured PM2.5 released after abatement when it crosses the environment boundary. Other measured particle-size fractions are separate elementary-flow rows; do not duplicate captured dust reported as waste. Source basis — per kg greige fabric output."
-          amount:
-            expression: "measured mass flow integrated over operating time or documented site emission calculation"
-            value_mode: "calculated_value"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "calculated_from_collection"
-              collection_protocol_id: cp_emissions_monitoring
-              source_ids:
-                - eu-textiles-bat-2022
-            ranges: []
+        []
     outputs:
       product:
         - row_id: greige_fabric
@@ -375,7 +355,27 @@ process_inventory:
                 - eu-textiles-bat-2022
             ranges: []
       elementary:
-        []
+        - row_id: weaving_dust_air
+          role: "PM2.5 released from weaving"
+          name: "Particulate matter, less than 2.5 µm, to air, unspecified"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9293-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "Record measured PM2.5 released after abatement when it crosses the environment boundary. Other measured particle-size fractions are separate elementary-flow rows; do not duplicate captured dust reported as waste. Source basis — per kg greige fabric output."
+          amount:
+            expression: "measured mass flow integrated over operating time or documented site emission calculation"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emissions_monitoring
+              source_ids:
+                - eu-textiles-bat-2022
+            ranges: []
   - id: wet_finishing
     label: "Wet pretreatment, coloration, and finishing"
     inputs:
@@ -1084,7 +1084,7 @@ data_sources:
     used_for: "Life-cycle dataset modelling, upstream linkage, allocation hierarchy, data quality, disclosure, and verification context"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:27007bbc7708768809b39b160282b1d750027e262bc18cbdd730ae4cca3737e2"
+  source_sha256: "sha256:d6d0f8a7e76308859c964d9fde80c37e376239c08faed080564982b0a5228cc9"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5597"
@@ -1135,16 +1135,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37100"
+    - unit_id: "normative_37076"
       family: "allocation"
       span:
         start:
-          offset: 37100
-          line: 726
+          offset: 37076
+          line: 724
           column: 1
         end:
-          offset: 38561
-          line: 735
+          offset: 38537
+          line: 733
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `avoid_allocation_by_subdivision` | independently_meterable_lines_and_batches | First subdivide processes and use line-, machine-, batch-, or product-specific measurements so shared burdens are avoided where practicable. | `eu-pef-recommendation-2021` |\n| `shared_utility_causal_allocation` | shared_energy_water_air_and_treatment | Allocate shared utilities and treatment burdens using a documented causal driver such as metered consumption, machine operating time and rated load, compressed-air demand, or wastewater volume and pollutant load. | `eu-textiles-bat-2022`; `eu-pef-recommendation-2021` |\n| `mass_allocation_fallback` | inseparable_fabric_outputs | If causal subdivision is not feasible and multiple fabric grades are jointly produced, allocate remaining burdens by net dry output mass and disclose why physical mass is an appropriate fallback; do not allocate burdens to internal scrap that is immediately returned to the same process. | `eu-pef-recommendation-2021` |\n| `recovered_material_disclosure` | exported_scrap_recovered_size_and_heat | Report recovered yarn, fabric scrap, sizing agent, water, solvent, or heat separately and disclose the selected downstream recycling or substitution method; do not claim an avoided burden without the downstream modelling rule. | `eu-textiles-bat-2022`; `eu-pef-recommendation-2021` |\n\n"
       headings:
@@ -1163,12 +1163,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37100
-              line: 726
+              offset: 37076
+              line: 724
               column: 1
             end:
-              offset: 37140
-              line: 726
+              offset: 37116
+              line: 724
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1183,16 +1183,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47662"
+    - unit_id: "normative_47638"
       family: "validation"
       span:
         start:
-          offset: 47662
-          line: 771
+          offset: 47638
+          line: 769
           column: 1
         end:
-          offset: 50042
-          line: 784
+          offset: 50018
+          line: 782
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_category_composition` | reference_product | Confirm that synthetic staple fibres comprise at least 85% by mass and that the product is woven rather than knitted, tufted, or primarily filament-based. | `un-cpc-3.0-2025` |\n| `validate_reference_identity` | reference_flow | Confirm product-flow UUID `b72e06e9-57a4-4e56-8c34-10fa61220193`, Mass flow-property UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, mass unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and 1 kg net dry reference amount. |  |\n| `validate_route_coverage` | foreground_process_map | Confirm yarn preparation, weaving, inspection, and roll preparation are included and each wet, thermal, coating, printing, lamination, or finishing operation used to reach the declared product state is included or explicitly linked as off-site. | `eu-textiles-bat-2022` |\n| `validate_material_balance` | process_inventory | Require a documented material-balance reconciliation for each process and investigate material gaps before publication. | `eu-textiles-bat-2022` |\n| `validate_wet_process_performance` | conditional_wet_processing | When applicable, compare yearly-average water intensity on the matching process basis with 5–20 m3/t for synthetic-material washing, 10–150 m3/t for fabric batch dyeing, or 2–16 m3/t for continuous dyeing; values outside the relevant screen require explanation and are not automatically invalid. | `eu-textiles-bat-2022` |\n| `validate_thermal_energy` | conditional_thermal_treatment | When thermal treatment is included, compare net yearly-average specific energy with 0.5–4.4 MWh/t of textile material thermally treated; values outside the screen require explanation and are not automatically invalid. | `eu-textiles-bat-2022` |\n| `validate_emission_routing` | waste_and_elementary_outputs | Confirm wastewater to external treatment is a waste flow, direct releases are elementary flows, captured residues are waste flows, and no pollutant mass is double counted. | `eu-textiles-bat-2022` |\n| `validate_allocation_and_quality` | published_foreground_package | Confirm shared burdens use a disclosed causal driver or justified mass fallback and that temporal, technological, geographical, completeness, and traceability evidence is retained. | `eu-pef-recommendation-2021` |\n\n"
       headings:
@@ -1211,12 +1211,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47662
-              line: 771
+              offset: 47638
+              line: 769
               column: 1
             end:
-              offset: 47684
-              line: 771
+              offset: 47660
+              line: 769
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1287,158 +1287,158 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "avoid_allocation_by_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_37100"
+      unit_id: "normative_37076"
       source_span:
         start:
-          offset: 37213
-          line: 730
+          offset: 37189
+          line: 728
           column: 1
         end:
-          offset: 37468
-          line: 730
+          offset: 37444
+          line: 728
           column: 256
     - pointer: "/allocation_rules/1"
       rule_id: "shared_utility_causal_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_37100"
+      unit_id: "normative_37076"
       source_span:
         start:
-          offset: 37469
-          line: 731
+          offset: 37445
+          line: 729
           column: 1
         end:
-          offset: 37817
-          line: 731
+          offset: 37793
+          line: 729
           column: 349
     - pointer: "/allocation_rules/2"
       rule_id: "mass_allocation_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_37100"
+      unit_id: "normative_37076"
       source_span:
         start:
-          offset: 37818
-          line: 732
+          offset: 37794
+          line: 730
           column: 1
         end:
-          offset: 38198
-          line: 732
+          offset: 38174
+          line: 730
           column: 381
     - pointer: "/allocation_rules/3"
       rule_id: "recovered_material_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_37100"
+      unit_id: "normative_37076"
       source_span:
         start:
-          offset: 38199
-          line: 733
+          offset: 38175
+          line: 731
           column: 1
         end:
-          offset: 38559
-          line: 733
+          offset: 38535
+          line: 731
           column: 361
     - pointer: "/validation_rules/0"
       rule_id: "validate_category_composition"
       identity_kind: "explicit"
-      unit_id: "normative_47662"
+      unit_id: "normative_47638"
       source_span:
         start:
-          offset: 47757
-          line: 775
+          offset: 47733
+          line: 773
           column: 1
         end:
-          offset: 47989
-          line: 775
+          offset: 47965
+          line: 773
           column: 233
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_47662"
+      unit_id: "normative_47638"
       source_span:
         start:
-          offset: 47990
-          line: 776
+          offset: 47966
+          line: 774
           column: 1
         end:
-          offset: 48271
-          line: 776
+          offset: 48247
+          line: 774
           column: 282
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_47662"
+      unit_id: "normative_47638"
       source_span:
         start:
-          offset: 48272
-          line: 777
+          offset: 48248
+          line: 775
           column: 1
         end:
-          offset: 48598
-          line: 777
+          offset: 48574
+          line: 775
           column: 327
     - pointer: "/validation_rules/3"
       rule_id: "validate_material_balance"
       identity_kind: "explicit"
-      unit_id: "normative_47662"
+      unit_id: "normative_47638"
       source_span:
         start:
-          offset: 48599
-          line: 778
+          offset: 48575
+          line: 776
           column: 1
         end:
-          offset: 48797
-          line: 778
+          offset: 48773
+          line: 776
           column: 199
     - pointer: "/validation_rules/4"
       rule_id: "validate_wet_process_performance"
       identity_kind: "explicit"
-      unit_id: "normative_47662"
+      unit_id: "normative_47638"
       source_span:
         start:
-          offset: 48798
-          line: 779
+          offset: 48774
+          line: 777
           column: 1
         end:
-          offset: 49188
-          line: 779
+          offset: 49164
+          line: 777
           column: 391
     - pointer: "/validation_rules/5"
       rule_id: "validate_thermal_energy"
       identity_kind: "explicit"
-      unit_id: "normative_47662"
+      unit_id: "normative_47638"
       source_span:
         start:
-          offset: 49189
-          line: 780
+          offset: 49165
+          line: 778
           column: 1
         end:
-          offset: 49495
-          line: 780
+          offset: 49471
+          line: 778
           column: 307
     - pointer: "/validation_rules/6"
       rule_id: "validate_emission_routing"
       identity_kind: "explicit"
-      unit_id: "normative_47662"
+      unit_id: "normative_47638"
       source_span:
         start:
-          offset: 49496
-          line: 781
+          offset: 49472
+          line: 779
           column: 1
         end:
-          offset: 49757
-          line: 781
+          offset: 49733
+          line: 779
           column: 262
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation_and_quality"
       identity_kind: "explicit"
-      unit_id: "normative_47662"
+      unit_id: "normative_47638"
       source_span:
         start:
-          offset: 49758
-          line: 782
+          offset: 49734
+          line: 780
           column: 1
         end:
-          offset: 50040
-          line: 782
+          offset: 50016
+          line: 780
           column: 283
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1467,27 +1467,27 @@ normative_context:
           column: 213
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37100"
+      unit_id: "normative_37076"
       source_span:
         start:
-          offset: 37100
-          line: 726
+          offset: 37076
+          line: 724
           column: 1
         end:
-          offset: 37140
-          line: 726
+          offset: 37116
+          line: 724
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47662"
+      unit_id: "normative_47638"
       source_span:
         start:
-          offset: 47662
-          line: 771
+          offset: 47638
+          line: 769
           column: 1
         end:
-          offset: 47684
-          line: 771
+          offset: 47660
+          line: 769
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1496,5 +1496,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:27007bbc7708768809b39b160282b1d750027e262bc18cbdd730ae4cca3737e2"
-  generated_content_sha256: "sha256:5d09ac31b265e6d47d77547be9866d127f53d46d3698578292d33f7a43d0ca06"
+    sha256: "sha256:d6d0f8a7e76308859c964d9fde80c37e376239c08faed080564982b0a5228cc9"
+  generated_content_sha256: "sha256:ea4d1d4a5ba0525b622f10cfc1085bf5fe900276d736f0e098ffd403a2c3cbdd"

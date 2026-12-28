@@ -214,10 +214,6 @@ Source basis — per 1,000 kg net conforming declared product.
 - Collection protocol: `cp_electricity`
 - Sources: `ec-jrc-nfm-bref-2017`
 
-##### Waste flows
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -239,17 +235,34 @@ Source basis — per 1,000 kg net conforming declared product.
 - Collection protocol: `cp_refining_outputs`
 - Sources: `ec-jrc-nfm-bref-2017`; `us-epa-ap42-primary-copper-smelting-1986`
 
-##### Waste flows
+###### Anode-furnace slag transferred for metal recovery (`fr_anode_furnace_slag_recovery`)
 
-###### Copper-bearing anode-furnace slag (`fr_anode_furnace_slag`)
-
-Record slag removed during oxidation and declare internal return, external recovery, or treatment destination.
+Separate destinations at handover. Count each fraction once.
 
 Source basis — per 1,000 kg net conforming declared product.
 
-- Selected flow: Copper-containing slag `199d719c-1505-4223-886f-cfef1f9c6392`
+- Selected flow: Copper-containing refining slag, for recovery `199d719c-1505-4223-886f-cfef1f9c6392`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured slag mass leaving refining before external treatment
+- Amount rule: Measure the whole dry slag at recovery handover before remelting. Retain moisture evidence and exclude internal returns and contained-metal credits.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_refining_outputs`
+- Sources: `ec-jrc-nfm-bref-2017`; `us-epa-ap42-primary-copper-smelting-1986`
+
+##### Waste flows
+
+###### Discarded anode-furnace slag for treatment (`fr_anode_furnace_slag`)
+
+Separate destinations at handover. Count each fraction once.
+
+Source basis — per 1,000 kg net conforming declared product.
+
+- Selected flow: Discarded anode-furnace slag for treatment
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh the fraction sent for waste treatment at the refining gate and declare its moisture basis. Exclude internal returns.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1000 kg reference flow

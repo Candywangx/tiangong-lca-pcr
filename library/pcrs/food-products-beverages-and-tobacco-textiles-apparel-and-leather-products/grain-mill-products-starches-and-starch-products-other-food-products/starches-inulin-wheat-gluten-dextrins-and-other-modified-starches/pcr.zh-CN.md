@@ -121,25 +121,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_materials_and_aids`
 - 来源：`eu-fdm-bref-2019`; `us-epa-ap42-9-9-7`
 
-##### 废物流
-
-###### 去除的异物和准备废料（`preparation_reject_output`）
-
-测量加工前去除的筛下物、土石、受损根料或谷物及其他废料。
-
-- 选定流：待解析的场址特定废物流
-- 流属性/单位：Mass / kg
-- 数量规则：按去向实测废料质量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_coproducts_and_wastes`
-- 来源：`us-epa-ap42-9-9-7`
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -161,7 +142,20 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 去除的异物和准备废料（`preparation_reject_output`）
+
+测量加工前去除的筛下物、土石、受损根料或谷物及其他废料。
+
+- 选定流：待解析的场址特定废物流
+- 流属性/单位：Mass / kg
+- 数量规则：按去向实测废料质量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_coproducts_and_wastes`
+- 来源：`us-epa-ap42-9-9-7`
 
 ### 过程：淀粉或小麦组分分离与精制（`starch_component_separation`）
 

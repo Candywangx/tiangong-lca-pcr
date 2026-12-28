@@ -237,35 +237,6 @@ sync_with: pcr.en-US.md
   - 基准类型：参考流（`reference_flow`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
-##### 废物流
-
-###### 配料洒落和未回收制备废物（`dough_preparation_waste`）
-
-记录未内部返工而离开过程的材料，并识别处理路线。
-
-原始记录基准　每 1 kg 混合面团。
-
-- 选定流：有机食品生产废物；Tiangong UUID 未解析
-- 流属性/单位：Mass / kg
-- 数量规则：实测处置或外部回收质量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_outputs_rework_and_waste`
-- 来源：`eu-jrc-fdm-bref-2019`
-- 数量范围：暂定制备废物筛选估计
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：0.10
-  - 单位：kg/kg 混合面团
-  - 基准：每 kg 混合面团的离开制备过程废物
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -297,7 +268,30 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 配料洒落和未回收制备废物（`dough_preparation_waste`）
+
+记录未内部返工而离开过程的材料，并识别处理路线。
+
+原始记录基准　每 1 kg 混合面团。
+
+- 选定流：有机食品生产废物；Tiangong UUID 未解析
+- 流属性/单位：Mass / kg
+- 数量规则：实测处置或外部回收质量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_outputs_rework_and_waste`
+- 来源：`eu-jrc-fdm-bref-2019`
+- 数量范围：暂定制备废物筛选估计
+  - 范围角色：默认估计（`default_estimate`）
+  - 下限：0
+  - 上限：0.10
+  - 单位：kg/kg 混合面团
+  - 基准：每 kg 混合面团的离开制备过程废物
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
 
 ### 过程：坯件成形与隧道炉烘烤（`forming_and_baking`）
 

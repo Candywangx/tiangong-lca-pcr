@@ -135,6 +135,27 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_factory_energy`
 - 来源：`eu-recommendation-2021-2279`
 
+#### 输出
+
+##### 产品流
+
+###### 已贴装接收机电子组件（`electronics_assembly_output`）
+
+记录转入产品总装的合格电子组件。
+
+原始记录基准　报告期合格产出。
+
+- 选定流：选择产品特定的中间电子组件流
+- 流属性/单位：Mass / kg
+- 数量规则：实测合格产出质量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：产品特定（`product_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_output_mass`
+- 来源：`iec-82474-1-2025`
+
 ##### 废物流
 
 ###### 电子废料和不合格组件（`electronics_scrap_output`）
@@ -172,31 +193,6 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_scrap_and_emissions`
 - 来源：`eu-recommendation-2021-2279`
-
-#### 输出
-
-##### 产品流
-
-###### 已贴装接收机电子组件（`electronics_assembly_output`）
-
-记录转入产品总装的合格电子组件。
-
-原始记录基准　报告期合格产出。
-
-- 选定流：选择产品特定的中间电子组件流
-- 流属性/单位：Mass / kg
-- 数量规则：实测合格产出质量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_output_mass`
-- 来源：`iec-82474-1-2025`
-
-##### 废物流
-
-##### 基本流
 
 ### 过程：接收机总装（`final_assembly`）
 
@@ -238,6 +234,27 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_factory_energy`
 - 来源：`eu-recommendation-2021-2279`
 
+#### 输出
+
+##### 产品流
+
+###### 制成品无线电广播接收机（`finished_receiver_output`）
+
+记录包装前合格接收机净质量。流身份采用为 CPC 47311 验证的天工 Product flow。
+
+产出计量　实测合格制成品净质量。原始记录基准　1 kg 合格制成品接收机净产出。
+
+- 选定流：无线电广播接收器（汽车上使用的除外），无论是否与录音或复制设备或时钟结合在一起 `d85eef63-dec7-4d95-a2b5-546e6cb92224`
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：1 kg
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：产品特定（`product_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份引用（`identity_reference`）
+- 采集协议：`cp_output_mass`
+- 来源：
+
 ##### 废物流
 
 ###### 装配废料和不合格接收机（`assembly_scrap_output`）
@@ -276,31 +293,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_scrap_and_emissions`
 - 来源：`eu-recommendation-2021-2279`
 
-#### 输出
-
-##### 产品流
-
-###### 制成品无线电广播接收机（`finished_receiver_output`）
-
-记录包装前合格接收机净质量。流身份采用为 CPC 47311 验证的天工 Product flow。
-
-产出计量　实测合格制成品净质量。原始记录基准　1 kg 合格制成品接收机净产出。
-
-- 选定流：无线电广播接收器（汽车上使用的除外），无论是否与录音或复制设备或时钟结合在一起 `d85eef63-dec7-4d95-a2b5-546e6cb92224`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：1 kg
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份引用（`identity_reference`）
-- 采集协议：`cp_output_mass`
-- 来源：
-
-##### 废物流
-
-##### 基本流
-
 ### 过程：功能与功耗模式测试（`functional_test`）
 
 #### 输入
@@ -324,27 +316,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_power_mode_test`
 - 来源：`iec-62087-6-2015`; `iec-62301-2026`
 
-##### 废物流
-
-###### 测试不合格品和更换零件（`test_failure_output`）
-
-记录测试中不合格的接收机或零件，并区分返回生产的返工与送处置的废物。
-
-原始记录基准　每 1 kg 合格制成品接收机净产出。
-
-- 选定流：选择产品或处理特定废物流
-- 流属性/单位：Mass / kg
-- 数量规则：称重不合格质量减去有文件记录的返工返回量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_scrap_and_emissions`
-- 来源：`eu-recommendation-2021-2279`
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -366,7 +337,22 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 测试不合格品和更换零件（`test_failure_output`）
+
+记录测试中不合格的接收机或零件，并区分返回生产的返工与送处置的废物。
+
+原始记录基准　每 1 kg 合格制成品接收机净产出。
+
+- 选定流：选择产品或处理特定废物流
+- 流属性/单位：Mass / kg
+- 数量规则：称重不合格质量减去有文件记录的返工返回量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_scrap_and_emissions`
+- 来源：`eu-recommendation-2021-2279`
 
 ### 过程：产品包装（`packaging`）
 
@@ -408,27 +394,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_factory_energy`
 - 来源：`eu-recommendation-2021-2279`
 
-##### 废物流
-
-###### 包装线废物（`packaging_waste_output`）
-
-按处理去向记录边角料、破损包装和不合格印刷材料。
-
-原始记录基准　每 1 kg 发运制成品接收机净质量。
-
-- 选定流：选择处理特定包装废物流
-- 流属性/单位：Mass / kg
-- 数量规则：按发运接收机分配的称重包装线废物
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_scrap_and_emissions`
-- 来源：`eu-recommendation-2021-2279`
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -452,7 +417,22 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 包装线废物（`packaging_waste_output`）
+
+按处理去向记录边角料、破损包装和不合格印刷材料。
+
+原始记录基准　每 1 kg 发运制成品接收机净质量。
+
+- 选定流：选择处理特定包装废物流
+- 流属性/单位：Mass / kg
+- 数量规则：按发运接收机分配的称重包装线废物
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_scrap_and_emissions`
+- 来源：`eu-recommendation-2021-2279`
 
 ### 过程：接收机使用阶段运行（`use_phase_operation`）
 
@@ -475,25 +455,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_use_scenario`
 - 来源：`iec-62087-6-2015`; `iec-62301-2026`; `eu-regulation-2023-826`; `eu-recommendation-2021-2279`
 
-##### 废物流
-
-###### 废弃替换电池（`spent_battery_output`）
-
-按化学体系和区域收集或处理路径记录使用中移除的废电池。
-
-- 选定流：选择化学体系和处理特定的废电池流
-- 流属性/单位：Mass / kg
-- 数量规则：声明电池质量乘以有文件依据的更换次数，不含在接收机生命末期计入的原装电池
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：由采集数据计算（`calculated_from_collection`）
-- 采集协议：`cp_use_scenario`
-- 来源：`eu-regulation-2023-1542-batteries`; `eu-recommendation-2021-2279`
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -515,7 +476,20 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 废弃替换电池（`spent_battery_output`）
+
+按化学体系和区域收集或处理路径记录使用中移除的废电池。
+
+- 选定流：选择化学体系和处理特定的废电池流
+- 流属性/单位：Mass / kg
+- 数量规则：声明电池质量乘以有文件依据的更换次数，不含在接收机生命末期计入的原装电池
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：情景特定（`scenario_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集数据计算（`calculated_from_collection`）
+- 采集协议：`cp_use_scenario`
+- 来源：`eu-regulation-2023-1542-batteries`; `eu-recommendation-2021-2279`
 
 ### 过程：接收机生命末期处理（`end_of_life`）
 

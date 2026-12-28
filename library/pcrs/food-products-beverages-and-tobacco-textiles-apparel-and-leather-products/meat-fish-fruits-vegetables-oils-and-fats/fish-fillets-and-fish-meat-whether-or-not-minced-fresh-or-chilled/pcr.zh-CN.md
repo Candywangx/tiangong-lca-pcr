@@ -133,23 +133,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_utilities_materials`
 - 来源：`codex-cxc-52-2003`
 
-##### 废物流
-
-###### 拒收鱼和接收残余物（`receiving_rejects`）
-
-记录接收环节拒收的鱼和在合格投入称重前移除的残余物，并记录去向和原因。
-
-- 选定流：拒收鱼和接收残余物
-- 流属性/单位：Mass / kg
-- 数量规则：按去向实测湿质量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_output_destination_mass`
-- 来源：`codex-cxc-52-2003`
-
 ##### 基本流
 
 除非场址特定的制冷剂泄漏或其他直接排放分配到本过程，否则不预期直接基本流。
@@ -177,7 +160,20 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-除上文记录的接收拒收物流外无其他预期废物流。
+###### 拒收鱼和接收残余物（`receiving_rejects`）
+
+记录接收环节拒收的鱼和在合格投入称重前移除的残余物，并记录去向和原因。
+
+- 选定流：拒收鱼和接收残余物
+- 流属性/单位：Mass / kg
+- 数量规则：按去向实测湿质量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_output_destination_mass`
+- 来源：`codex-cxc-52-2003`
 
 ##### 基本流
 

@@ -316,50 +316,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_facility_utilities`
 - 来源：`dairy-pefcr-2025`; `ifc-dairy-processing-ehs-2007`
 
-##### 废物流
-
-###### 包装废料（`packaging_scrap`）
-
-按材料和处理路线记录不合格容器、盖、标签、纸箱和薄膜。
-
-原始记录基准　每 1 kg 包装净产品。
-
-- 选定流：包装废物，声明的材料
-- 流属性/单位：Mass / kg
-- 数量规则：实测废料或包装质量平衡
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：基于采集计算（`calculated_from_collection`）
-- 采集协议：`cp_packaging_records`
-- 来源：`dairy-pefcr-2025`
-- 数量范围：暂定包装废料筛查估计
-  - 范围角色：QA 校验（`qa_guardrail`）
-  - 下限：0
-  - 上限：0.10
-  - 单位：kg/kg 已领用包装
-  - 基准：发运前包装废料分数
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
-
-##### 基本流
-
-###### 制冷剂向空气损失（`refrigerant_loss_air`）
-
-记录服务前景设施的系统所用制冷剂物质和年度泄漏量。
-
-- 选定流：声明的制冷剂向空气排放
-- 流属性/单位：Mass / kg
-- 数量规则：年度补加量加期初充注量，减去期末充注量和回收量，并分配到产品
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：基于采集计算（`calculated_from_collection`）
-- 采集协议：`cp_facility_utilities`
-- 来源：`dairy-pefcr-2025`
-
 #### 输出
 
 ##### 产品流
@@ -405,7 +361,47 @@ sync_with: pcr.en-US.md
   - 基准类型：参考流（`reference_flow`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
+###### 包装废料（`packaging_scrap`）
+
+按材料和处理路线记录不合格容器、盖、标签、纸箱和薄膜。
+
+原始记录基准　每 1 kg 包装净产品。
+
+- 选定流：包装废物，声明的材料
+- 流属性/单位：Mass / kg
+- 数量规则：实测废料或包装质量平衡
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集计算（`calculated_from_collection`）
+- 采集协议：`cp_packaging_records`
+- 来源：`dairy-pefcr-2025`
+- 数量范围：暂定包装废料筛查估计
+  - 范围角色：QA 校验（`qa_guardrail`）
+  - 下限：0
+  - 上限：0.10
+  - 单位：kg/kg 已领用包装
+  - 基准：发运前包装废料分数
+  - 基准类型：过程输出（`process_output`）
+  - 证据类型：推理估算（`reasoned_estimate`）
+
 ##### 基本流
+
+###### 制冷剂向空气损失（`refrigerant_loss_air`）
+
+记录服务前景设施的系统所用制冷剂物质和年度泄漏量。
+
+- 选定流：声明的制冷剂向空气排放
+- 流属性/单位：Mass / kg
+- 数量规则：年度补加量加期初充注量，减去期末充注量和回收量，并分配到产品
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集计算（`calculated_from_collection`）
+- 采集协议：`cp_facility_utilities`
+- 来源：`dairy-pefcr-2025`
 
 ### 过程：清洗、产品损失控制与废水处理（`sanitation_and_wastewater`）
 

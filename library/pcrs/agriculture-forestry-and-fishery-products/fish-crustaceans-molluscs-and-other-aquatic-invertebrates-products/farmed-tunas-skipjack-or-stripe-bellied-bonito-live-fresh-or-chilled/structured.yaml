@@ -241,16 +241,16 @@ process_inventory:
                 basis_kind: "process_output"
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
-        - row_id: transfer_water_oxygen_fuel_and_handling_inputs
-          role: "Transfer water, oxygen, fuel, and handling inputs"
-          name: "Process water ; Diesel oil ; route-specific oxygen, towing, vessel service, anesthetic, or transfer material selected from site records"
+        - row_id: transfer_water
+          role: "Treated process water supplied"
+          name: "Process Water"
           flow_type: "product"
           flow_ref:
-            uuid: "ec205030-248c-496f-9cf2-06d9d26dc6ff"
-          property_unit: "Mass, volume, fuel, or energy / kg, m3, L, MJ, or kWh"
-          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per stocking event and per 1,000 kg marketable reference product after normalization."
+            uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Reconcile measured or allocated issues to this event. Keep supplies included by a service provider out of direct purchases. Provisional transfer input screening estimate (Default estimate (default_estimate)) applies to the group only. Check 0 to 10000 kg, m3, L, MJ, or kWh/1,000 kg marketable product on the following basis — broad first-pass transfer and stocking support input check (Process output (process_output)). Evidence comes from Reasoned estimate (reasoned_estimate). Keep unlike units separate and do not assign the group range to each exchange. Source basis — per stocking event and per 1,000 kg marketable reference product after normalization."
           amount:
-            expression: "measured or allocated water, oxygen, vessel fuel, towing, transport, anesthetic, transfer equipment, and handling inputs by stocking event"
+            expression: "Meter treated process water added and convert volume with density at the recorded temperature. Exclude recirculation. Record seawater and withdrawals separately."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -262,26 +262,17 @@ process_inventory:
               source_ids:
                 - fao-capture-based-aquaculture-guidelines-2011
                 - asc-farm-standard-2025
-            ranges:
-              - role: default_estimate
-                lower: "0"
-                upper: "10000"
-                unit: "kg, m3, L, MJ, or kWh/1,000 kg marketable product"
-                basis: "broad first-pass transfer and stocking support input check"
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
-      waste:
-        - row_id: transfer_mortalities_and_rejected_stock
-          role: "Transfer mortalities and rejected stock"
-          name: "Sludge ; route-specific mortality, rejected stock, and organic residue selected from site records"
-          flow_type: "waste"
+            ranges: []
+        - row_id: transfer_oxygen
+          role: "Supplied gaseous oxygen"
+          name: "oxygen"
+          flow_type: "product"
           flow_ref:
-            uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
-          property_unit: "Mass or count / kg or item"
-          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per stocking event and per 1,000 kg marketable reference product after normalization."
+            uuid: "f804eb52-65c3-4db0-9d2d-e463b29e6e4b"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          description: "Use only for a separately documented exchange in this process. Source basis — per stocking event and per 1,000 kg marketable reference product after normalization."
           amount:
-            expression: "measured mortality count, mortality mass where available, rejected stock, residue mass, disposal route, and recovery route"
+            expression: "Meter gas at recorded temperature and pressure. Convert kg with documented density at those conditions. Exclude aeration electricity and oxygen included in services."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -289,17 +280,75 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
-              collection_protocol_id: cp_mortality_residue_and_escape_records
-              source_ids: []
-            ranges:
-              - role: qa_guardrail
-                lower: "0"
-                upper: "1"
-                unit: "kg mortality/kg stock input"
-                basis: "broad mortality and rejection check during capture, transfer, acclimation, and stocking"
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+              collection_protocol_id: cp_stock_origin_capture_transfer_and_stocking_records
+              source_ids:
+                - fao-capture-based-aquaculture-guidelines-2011
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: transfer_diesel
+          role: "Diesel used for stock transfer"
+          name: "Diesel oil"
+          flow_type: "product"
+          flow_ref:
+            uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per stocking event and per 1,000 kg marketable reference product after normalization."
+          amount:
+            expression: "Use actual petroleum diesel consumed for transfer. Convert L with documented lot density. Exclude fuel covered by a towing or transport service."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_stock_origin_capture_transfer_and_stocking_records
+              source_ids:
+                - fao-capture-based-aquaculture-guidelines-2011
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: transfer_service
+          role: "Contracted stock transfer"
+          name: "Contracted stock transfer"
+          flow_type: "product"
+          property_unit: "Service / trip"
+          description: "Use only for a separately documented exchange in this process. Source basis — per stocking event and per 1,000 kg marketable reference product after normalization."
+          amount:
+            expression: "Count documented towing or vessel trips allocated to the stock. Retain distance, load and provider coverage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_stock_origin_capture_transfer_and_stocking_records
+              source_ids:
+                - fao-capture-based-aquaculture-guidelines-2011
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: transfer_anesthetic
+          role: "Stock transfer anaesthetic"
+          name: "Stock transfer anaesthetic"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per stocking event and per 1,000 kg marketable reference product after normalization."
+          amount:
+            expression: "Weigh the supplied formulation by active ingredient and concentration. Record other handling materials and equipment service separately when used."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_stock_origin_capture_transfer_and_stocking_records
+              source_ids:
+                - fao-capture-based-aquaculture-guidelines-2011
+                - asc-farm-standard-2025
+            ranges: []
+      waste:
+        []
       elementary:
         []
     outputs:
@@ -333,7 +382,32 @@ process_inventory:
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
       waste:
-        []
+        - row_id: transfer_discarded_biomass
+          role: "Discarded stock on transfer"
+          name: "Discarded stock on transfer"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products. Source basis — per stocking event and per 1,000 kg marketable reference product after normalization."
+          amount:
+            expression: "Weigh mortalities and discarded stock separately for each transfer. Retain counts, condition, handling residues and destination records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_residue_and_escape_records
+              source_ids: []
+            ranges:
+              - role: qa_guardrail
+                lower: "0"
+                upper: "1"
+                unit: "kg mortality/kg stock input"
+                basis: "broad mortality and rejection check during capture, transfer, acclimation, and stocking"
+                basis_kind: "process_output"
+                evidence_kind: "reasoned_estimate"
+                source_ids: []
       elementary:
         []
   - id: growout_fattening_and_husbandry
@@ -370,16 +444,14 @@ process_inventory:
                 basis_kind: "process_output"
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
-        - row_id: feed_fresh_bait_and_feed_additives
-          role: "Feed, fresh bait, and feed additives"
-          name: "Fresh bait ; Fry feed ; route-specific grow-out feed, bait fish, live feed, medicines, supplements, or additives selected from foreground records"
+        - row_id: growout_feed
+          role: "Formulated grow-out ration"
+          name: "Formulated grow-out ration"
           flow_type: "product"
-          flow_ref:
-            uuid: "40685ba7-0e7f-41bc-92b0-cec9e6696f19"
-          property_unit: "Mass, volume, active ingredient, or dose / kg, L, g active ingredient, or dose"
-          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Keep lot, species, life stage and issue records. Deduct returns and count each feed once. Document natural foraging, stock, culture unit, period and evidence for any zero-added-feed claim. Track feed losses separately. Provisional feed and bait screening estimate (Default estimate (default_estimate)) applies to the group only. Check 0 to 50 kg feed or bait/kg marketable product on the following basis — broad first-pass feed or bait input check for tuna hatchery, grow-out, ranching, and fattening routes (Process output (process_output)). Evidence comes from Reasoned estimate (reasoned_estimate). Keep unlike units separate and do not assign the group range to each exchange. Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization."
           amount:
-            expression: "measured formulated feed, fresh bait, frozen bait, live feed, medicated feed, additives, feeding losses, and supplier or bait species basis"
+            expression: "Weigh each purchased ration by formulation, moisture and stock batch. Exclude starter feed. Separate medicated feed and do not repeat ingredients in complete feed."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -393,15 +465,51 @@ process_inventory:
                 - fao-capture-based-aquaculture-2008
                 - asc-feed-standard-2026
                 - asc-farm-standard-2025
-            ranges:
-              - role: default_estimate
-                lower: "0"
-                upper: "50"
-                unit: "kg feed or bait/kg marketable product"
-                basis: "broad first-pass feed or bait input check for tuna hatchery, grow-out, ranching, and fattening routes"
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+            ranges: []
+        - row_id: growout_bait
+          role: "Fresh grow-out bait"
+          name: "Fresh grow-out bait"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization."
+          amount:
+            expression: "Weigh fresh bait by species and supply state. Keep frozen and live bait separate. The hatchery bait record alone does not establish a grow-out match."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_feed_bait_and_feed_composition_records
+              source_ids:
+                - fao-atlantic-bluefin-tuna-culture
+                - fao-capture-based-aquaculture-2008
+                - asc-feed-standard-2026
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: growout_supplement
+          role: "Separately supplied feed supplement"
+          name: "Separately supplied feed supplement"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization."
+          amount:
+            expression: "Weigh net supplements or additives by formulation and batch. Exclude components included by the feed supplier."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_feed_bait_and_feed_composition_records
+              source_ids:
+                - fao-atlantic-bluefin-tuna-culture
+                - fao-capture-based-aquaculture-2008
+                - asc-feed-standard-2026
+                - asc-farm-standard-2025
+            ranges: []
         - row_id: growout_electricity
           role: "Grow-out — metered AC electricity"
           name: "Electricity, alternating current"
@@ -573,35 +681,7 @@ process_inventory:
                 - asc-farm-standard-2025
             ranges: []
       waste:
-        - row_id: mortalities_uneaten_feed_residues_and_escaped_fish
-          role: "Mortalities, uneaten feed, residues, and escaped fish"
-          name: "Sludge ; route-specific mortalities, uneaten feed, fish residue, net cleaning residue, escape organism, and waste-treatment flow selected from site records"
-          flow_type: "waste"
-          flow_ref:
-            uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
-          property_unit: "Mass or count / kg or item"
-          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization."
-          amount:
-            expression: "measured mortality count and mass, feed residue, sludge or organic residue, escape count where applicable, fate, disposal route, recovery route, and receiving environment"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_mortality_residue_and_escape_records
-              source_ids:
-                - asc-farm-standard-2025
-            ranges:
-              - role: qa_guardrail
-                lower: "0"
-                upper: "5"
-                unit: "kg residue/kg marketable product"
-                basis: "broad first-pass mortality, residue, and uneaten feed check"
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+        []
       elementary:
         []
     outputs:
@@ -635,7 +715,46 @@ process_inventory:
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
       waste:
-        []
+        - row_id: growout_discarded_biomass
+          role: "Removed culture residues"
+          name: "Removed culture residues"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products. Provisional grow-out residue screening estimate (QA guardrail (qa_guardrail)) applies to the group only. Check 0 to 5 kg residue/kg marketable product on the following basis — broad first-pass mortality, residue, and uneaten feed check (Process output (process_output)). Evidence comes from Reasoned estimate (reasoned_estimate). Keep unlike units separate and do not assign the group range to each exchange. Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization."
+          amount:
+            expression: "Weigh collected mortalities, feed residues and other removed biomass separately. Retain applicable shell, moult, biofouling, mortality count and fate records. Document escapes and uncollected losses separately from transferred waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_residue_and_escape_records
+              source_ids:
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: growout_removed_sludge
+          role: "Separated treatment sludge"
+          name: "Sludge"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization."
+          amount:
+            expression: "Weigh only removed semi-solid water treatment sludge as handed over. Document solids content and exclude residues already in wastewater or biomass."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_residue_and_escape_records
+              source_ids:
+                - asc-farm-standard-2025
+            ranges: []
       elementary:
         []
   - id: harvest_live_holding_chilling_and_packout
@@ -847,34 +966,7 @@ process_inventory:
                 - asc-farm-standard-2025
             ranges: []
       waste:
-        - row_id: handling_rejects_bleed_water_packaging_waste_and_residues
-          role: "Handling rejects, bleed water, packaging waste, and residues"
-          name: "Sludge ; route-specific rejects, bleed water, wastewater, packaging waste, viscera, and fish residue selected from site records"
-          flow_type: "waste"
-          flow_ref:
-            uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
-          property_unit: "Mass or volume / kg or m3"
-          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per 1,000 kg marketable reference product."
-          amount:
-            expression: "measured rejected fish, handling losses, bleed water, wastewater, packaging waste, residue mass, disposal route, recovery route, and receiving environment"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_mortality_residue_and_escape_records
-              source_ids: []
-            ranges:
-              - role: qa_guardrail
-                lower: "0"
-                upper: "1"
-                unit: "kg residue/kg marketable product"
-                basis: "broad reject, bleed-water solids, packaging waste, and residue check"
-                basis_kind: "reference_flow"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+        []
       elementary:
         []
     outputs:
@@ -907,7 +999,42 @@ process_inventory:
                 evidence_kind: "identity_reference"
                 source_ids: []
       waste:
-        []
+        - row_id: packout_discarded_biomass
+          role: "Discarded processing rejects"
+          name: "Discarded processing rejects"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products. Final handling residue QA guardrail (QA guardrail (qa_guardrail)) applies to the group only. Check 0 to 1 kg residue/kg marketable product on the following basis — broad reject, bleed-water solids, packaging waste, and residue check (Reference flow (reference_flow)). Evidence comes from Reasoned estimate (reasoned_estimate). Keep unlike units separate and do not assign the group range to each exchange. Source basis — per 1,000 kg marketable reference product."
+          amount:
+            expression: "Weigh discarded biomass by fraction. Keep rejects, mortalities, trimmings and shell residues separate where applicable. Retain counts and reconcile handling losses without counting marketed by-products."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_residue_and_escape_records
+              source_ids: []
+            ranges: []
+        - row_id: packout_discarded_packaging
+          role: "Discarded packaging material"
+          name: "Discarded packaging material"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a separately documented exchange in this process. Source basis — per 1,000 kg marketable reference product."
+          amount:
+            expression: "Weigh discarded packaging by material and treatment at the point of discard. Deduct contents, returnable items and packaging already counted at an earlier stage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_residue_and_escape_records
+              source_ids: []
+            ranges: []
       elementary:
         []
   - id: delivery_to_declared_gate
@@ -1380,7 +1507,7 @@ data_sources:
     used_for: "normalization, allocation, stock balance, yield, and delivery calculations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f3bfadbffa8ff8ad253ffe8d51e8e9f5c9b3c86dea8ea15c367e59104097a973"
+  source_sha256: "sha256:fa8159d39ec3797bd21fa668e77b36937c1296f910ca6b8b9f6756726c552fe4"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_11136"
@@ -1431,16 +1558,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_55269"
+    - unit_id: "normative_62382"
       family: "allocation"
       span:
         start:
-          offset: 55269
-          line: 795
+          offset: 62382
+          line: 906
           column: 1
         end:
-          offset: 57149
-          line: 804
+          offset: 64262
+          line: 915
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| allocation_id | Applies to | Rule | Required data | Source |\n| --- | --- | --- | --- | --- |\n| `single_reference_product_default` | marketable live, fresh, or chilled farmed tuna output | Treat the declared reference product as the single reference product unless roe, offal, mortalities, residues, or processing outputs are intentionally recovered as co-products. | marketable mass, rejected mass, recovered co-product mass, destination, and revenue or physical relation where co-products are claimed | `mass-balance-identity` |\n| `capture_based_stock_boundary` | capture-based aquaculture routes | Do not allocate away wild stock capture, transfer losses, or mortality by excluding them from the foreground package. Assign them to the aquaculture product unless a reviewed upstream wild-stock dataset and allocation rule are declared. | stock capture or purchase records, transfer loss, accepted stocked biomass, discarded or dead stock, and permit evidence | `fao-capture-based-aquaculture-guidelines-2011` |\n| `shared_site_and_cage_allocation` | multi-species, multi-lot, or shared-service farms | Allocate shared electricity, vessel fuel, oxygen, site service, net cleaning, and holding infrastructure by measured meter, batch log, biomass-time, cage-time, or another declared physical driver before economic allocation. | meters, service logs, cage or tank occupancy, biomass-time, harvest mass, and allocation driver | `asc-farm-standard-2025` |\n| `packaging_and_delivery_allocation` | mixed-product packing or delivery | Allocate packaging, ice, live-holding, refrigeration, and delivery loads by measured product mass, package count, pallet, trip, temperature-control zone, or tonne-km as applicable. | dispatch records, package counts, load mass, distance, temperature condition, and return logistics | `codex-cxc-52-2003` |\n\n"
       headings:
@@ -1459,12 +1586,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 55269
-              line: 795
+              offset: 62382
+              line: 906
               column: 1
             end:
-              offset: 55309
-              line: 795
+              offset: 62422
+              line: 906
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1479,16 +1606,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_70355"
+    - unit_id: "normative_77468"
       family: "validation"
       span:
         start:
-          offset: 70355
-          line: 842
+          offset: 77468
+          line: 953
           column: 1
         end:
-          offset: 72033
-          line: 854
+          offset: 79146
+          line: 965
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | Severity | Failure message |\n| --- | --- | --- | --- |\n| `val_reference_flow_uuid` | Reference product flow UUID equals `2d170776-6886-4a54-9341-ee064d0f182a` unless a more specific Tiangong farmed tuna-category product flow is documented. | error | Reference flow must use the farmed tunas, skipjack, or stripe-bellied bonito product identity or document a reviewed replacement. |\n| `val_not_wild_only` | Dataset has controlled aquaculture, ranching, or fattening evidence beyond wild capture and post-capture handling. | error | Wild capture only belongs under the wild tuna PCR, not this farmed product PCR. |\n| `val_capture_based_stock_trace` | Capture-based routes include capture or supplier origin, permit or legal evidence, transfer, stocking, mortality, and harvest reconciliation. | error | Capture-based aquaculture route is missing required stock traceability evidence. |\n| `val_mass_basis` | Product mass basis is declared as live, fresh, chilled, gutted, bled, drained, ice-excluded, or another stated product basis. | error | Product mass basis is missing or ambiguous. |\n| `val_feed_bait_basis` | Feed or bait rows distinguish dry, wet, fresh, frozen, live, thawed, medicated, or declared feed basis. | warning | Feed or bait basis should be declared before comparing or normalizing inputs. |\n| `val_required_qualifiers` | Required qualifiers are present in metadata or process notes. | warning | Reference flow qualifiers are incomplete. |\n| `val_structured_sync` | `structured.yaml` is regenerated from the bilingual Markdown after edits. | error | Structured projection is out of sync with authored PCR Markdown. |\n\n"
       headings:
@@ -1507,12 +1634,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 70355
-              line: 842
+              offset: 77468
+              line: 953
               column: 1
             end:
-              offset: 70377
-              line: 842
+              offset: 77490
+              line: 953
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1596,145 +1723,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_55269"
+      unit_id: "normative_62382"
       source_span:
         start:
-          offset: 55406
-          line: 799
+          offset: 62519
+          line: 910
           column: 1
         end:
-          offset: 55842
-          line: 799
+          offset: 62955
+          line: 910
           column: 437
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_55269"
+      unit_id: "normative_62382"
       source_span:
         start:
-          offset: 55843
-          line: 800
+          offset: 62956
+          line: 911
           column: 1
         end:
-          offset: 56324
-          line: 800
+          offset: 63437
+          line: 911
           column: 482
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_55269"
+      unit_id: "normative_62382"
       source_span:
         start:
-          offset: 56325
-          line: 801
+          offset: 63438
+          line: 912
           column: 1
         end:
-          offset: 56765
-          line: 801
+          offset: 63878
+          line: 912
           column: 441
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_55269"
+      unit_id: "normative_62382"
       source_span:
         start:
-          offset: 56766
-          line: 802
+          offset: 63879
+          line: 913
           column: 1
         end:
-          offset: 57147
-          line: 802
+          offset: 64260
+          line: 913
           column: 382
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_flow_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_70355"
+      unit_id: "normative_77468"
       source_span:
         start:
-          offset: 70453
-          line: 846
+          offset: 77566
+          line: 957
           column: 1
         end:
-          offset: 70779
-          line: 846
+          offset: 77892
+          line: 957
           column: 327
     - pointer: "/validation_rules/1"
       rule_id: "val_not_wild_only"
       identity_kind: "explicit"
-      unit_id: "normative_70355"
+      unit_id: "normative_77468"
       source_span:
         start:
-          offset: 70780
-          line: 847
+          offset: 77893
+          line: 958
           column: 1
         end:
-          offset: 71010
-          line: 847
+          offset: 78123
+          line: 958
           column: 231
     - pointer: "/validation_rules/2"
       rule_id: "val_capture_based_stock_trace"
       identity_kind: "explicit"
-      unit_id: "normative_70355"
+      unit_id: "normative_77468"
       source_span:
         start:
-          offset: 71011
-          line: 848
+          offset: 78124
+          line: 959
           column: 1
         end:
-          offset: 71281
-          line: 848
+          offset: 78394
+          line: 959
           column: 271
     - pointer: "/validation_rules/3"
       rule_id: "val_mass_basis"
       identity_kind: "explicit"
-      unit_id: "normative_70355"
+      unit_id: "normative_77468"
       source_span:
         start:
-          offset: 71282
-          line: 849
+          offset: 78395
+          line: 960
           column: 1
         end:
-          offset: 71484
-          line: 849
+          offset: 78597
+          line: 960
           column: 203
     - pointer: "/validation_rules/4"
       rule_id: "val_feed_bait_basis"
       identity_kind: "explicit"
-      unit_id: "normative_70355"
+      unit_id: "normative_77468"
       source_span:
         start:
-          offset: 71485
-          line: 850
+          offset: 78598
+          line: 961
           column: 1
         end:
-          offset: 71706
-          line: 850
+          offset: 78819
+          line: 961
           column: 222
     - pointer: "/validation_rules/5"
       rule_id: "val_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_70355"
+      unit_id: "normative_77468"
       source_span:
         start:
-          offset: 71707
-          line: 851
+          offset: 78820
+          line: 962
           column: 1
         end:
-          offset: 71854
-          line: 851
+          offset: 78967
+          line: 962
           column: 148
     - pointer: "/validation_rules/6"
       rule_id: "val_structured_sync"
       identity_kind: "explicit"
-      unit_id: "normative_70355"
+      unit_id: "normative_77468"
       source_span:
         start:
-          offset: 71855
-          line: 852
+          offset: 78968
+          line: 963
           column: 1
         end:
-          offset: 72031
-          line: 852
+          offset: 79144
+          line: 963
           column: 177
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1763,27 +1890,27 @@ normative_context:
           column: 619
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_55269"
+      unit_id: "normative_62382"
       source_span:
         start:
-          offset: 55269
-          line: 795
+          offset: 62382
+          line: 906
           column: 1
         end:
-          offset: 55309
-          line: 795
+          offset: 62422
+          line: 906
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_70355"
+      unit_id: "normative_77468"
       source_span:
         start:
-          offset: 70355
-          line: 842
+          offset: 77468
+          line: 953
           column: 1
         end:
-          offset: 70377
-          line: 842
+          offset: 77490
+          line: 953
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1792,5 +1919,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f3bfadbffa8ff8ad253ffe8d51e8e9f5c9b3c86dea8ea15c367e59104097a973"
-  generated_content_sha256: "sha256:41bac0d3cad06c58c7e975882ff5b60158559ccd813aca525f247db06edfe698"
+    sha256: "sha256:fa8159d39ec3797bd21fa668e77b36937c1296f910ca6b8b9f6756726c552fe4"
+  generated_content_sha256: "sha256:c4e4605a4652acab4af7cb4a8f428360e8ee5513122cb146d1a9e745fda39a9e"

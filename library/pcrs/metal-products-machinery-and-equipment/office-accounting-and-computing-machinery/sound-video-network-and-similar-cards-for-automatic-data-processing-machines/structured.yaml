@@ -315,25 +315,7 @@ process_inventory:
                 - ipc-1752a-2018
             ranges: []
       waste:
-        - row_id: incoming_rejects_and_packaging
-          role: "Incoming packaging and rejected components"
-          name: "Site-specific waste flows selected by material and destination"
-          flow_type: "waste"
-          property_unit: "Mass / kg"
-          description: "Record receiving packaging and components rejected before assembly by material or component family and treatment destination."
-          amount:
-            expression: "Weighed or documented rejected mass and packaging mass for the reporting period"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_yield_waste_rework
-              source_ids:
-                - eu-pef-2021-2279
-            ranges: []
+        []
       elementary:
         []
     outputs:
@@ -358,7 +340,25 @@ process_inventory:
                 - mass-balance-identity
             ranges: []
       waste:
-        []
+        - row_id: incoming_rejects_and_packaging
+          role: "Incoming packaging and rejected components"
+          name: "Site-specific waste flows selected by material and destination"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record receiving packaging and components rejected before assembly by material or component family and treatment destination."
+          amount:
+            expression: "Weighed or documented rejected mass and packaging mass for the reporting period"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_yield_waste_rework
+              source_ids:
+                - eu-pef-2021-2279
+            ranges: []
       elementary:
         []
   - id: bare_pcb_fabrication
@@ -384,6 +384,31 @@ process_inventory:
               source_ids:
                 - eu-pef-2021-2279
                 - iec-62474-2018
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_bare_pcb
+          role: "Accepted bare PCB"
+          name: "Internal accepted bare PCB for the declared card configuration"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Transfer only inspected bare boards meeting the declared design and finish specification to assembly. Source basis — Process output."
+          amount:
+            expression: "Measured accepted dry mass after fabrication yield losses"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_yield_waste_rework
+              source_ids:
+                - mass-balance-identity
             ranges: []
       waste:
         - row_id: pcb_fabrication_waste
@@ -425,31 +450,6 @@ process_inventory:
               source_ids:
                 - eu-pef-2021-2279
             ranges: []
-    outputs:
-      product:
-        - row_id: accepted_bare_pcb
-          role: "Accepted bare PCB"
-          name: "Internal accepted bare PCB for the declared card configuration"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Transfer only inspected bare boards meeting the declared design and finish specification to assembly. Source basis — Process output."
-          amount:
-            expression: "Measured accepted dry mass after fabrication yield losses"
-            value_mode: "foreground_record"
-            specificity: "product_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_yield_waste_rework
-              source_ids:
-                - mass-balance-identity
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
   - id: semiconductor_package_fabrication
     label: "Semiconductor die and package fabrication"
     inputs:
@@ -473,6 +473,31 @@ process_inventory:
               source_ids:
                 - itu-t-l1410-2024
                 - eu-pef-2021-2279
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_semiconductor_packages
+          role: "Accepted semiconductor packages"
+          name: "Internal accepted semiconductor packages for the declared card configuration"
+          flow_type: "product"
+          property_unit: "Mass / kg; retain count"
+          description: "Transfer tested packages by model and package technology to card assembly. Source basis — Process output."
+          amount:
+            expression: "Accepted package mass after fabrication and test yield losses"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_yield_waste_rework
+              source_ids:
+                - mass-balance-identity
             ranges: []
       waste:
         - row_id: semiconductor_fabrication_waste
@@ -514,31 +539,6 @@ process_inventory:
               source_ids:
                 - eu-pef-2021-2279
             ranges: []
-    outputs:
-      product:
-        - row_id: accepted_semiconductor_packages
-          role: "Accepted semiconductor packages"
-          name: "Internal accepted semiconductor packages for the declared card configuration"
-          flow_type: "product"
-          property_unit: "Mass / kg; retain count"
-          description: "Transfer tested packages by model and package technology to card assembly. Source basis — Process output."
-          amount:
-            expression: "Accepted package mass after fabrication and test yield losses"
-            value_mode: "foreground_record"
-            specificity: "product_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_yield_waste_rework
-              source_ids:
-                - mass-balance-identity
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
   - id: printed_board_assembly
     label: "Printed board assembly"
     inputs:
@@ -584,6 +584,31 @@ process_inventory:
                 - eu-pef-2021-2279
             ranges: []
       waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_assembled_pcba
+          role: "Accepted assembled PCBA"
+          name: "Internal accepted assembled PCBA"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Transfer inspected PCB assemblies to final mechanical integration. Source basis — Process output."
+          amount:
+            expression: "Measured accepted mass after assembly rejects and unrecoverable losses"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_yield_waste_rework
+              source_ids:
+                - ipc-jstd001j-a610j-2024
+            ranges: []
+      waste:
         - row_id: pcba_assembly_waste
           role: "Assembly scrap and spent materials"
           name: "Site-specific assembly waste flows selected by material and destination"
@@ -624,31 +649,6 @@ process_inventory:
               source_ids:
                 - ipc-jstd001j-a610j-2024
             ranges: []
-    outputs:
-      product:
-        - row_id: accepted_assembled_pcba
-          role: "Accepted assembled PCBA"
-          name: "Internal accepted assembled PCBA"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Transfer inspected PCB assemblies to final mechanical integration. Source basis — Process output."
-          amount:
-            expression: "Measured accepted mass after assembly rejects and unrecoverable losses"
-            value_mode: "foreground_record"
-            specificity: "product_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_yield_waste_rework
-              source_ids:
-                - ipc-jstd001j-a610j-2024
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
   - id: thermal_mechanical_interface_assembly
     label: "Thermal, mechanical and interface assembly"
     inputs:
@@ -693,25 +693,7 @@ process_inventory:
                 - eu-pef-2021-2279
             ranges: []
       waste:
-        - row_id: final_assembly_waste
-          role: "Mechanical assembly waste"
-          name: "Site-specific waste flows selected by material and destination"
-          flow_type: "waste"
-          property_unit: "Mass / kg"
-          description: "Record rejected cooling parts, brackets, connectors, modules, fasteners, liners and other assembly residues by destination. Source basis — Mechanically complete card mass."
-          amount:
-            expression: "Weighed or documented waste after recoverable parts and rework are accounted for"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_yield_waste_rework
-              source_ids:
-                - mass-balance-identity
-            ranges: []
+        []
       elementary:
         []
     outputs:
@@ -736,7 +718,25 @@ process_inventory:
                 - mass-balance-identity
             ranges: []
       waste:
-        []
+        - row_id: final_assembly_waste
+          role: "Mechanical assembly waste"
+          name: "Site-specific waste flows selected by material and destination"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record rejected cooling parts, brackets, connectors, modules, fasteners, liners and other assembly residues by destination. Source basis — Mechanically complete card mass."
+          amount:
+            expression: "Weighed or documented waste after recoverable parts and rework are accounted for"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_yield_waste_rework
+              source_ids:
+                - mass-balance-identity
+            ranges: []
       elementary:
         []
   - id: firmware_test_and_acceptance
@@ -764,25 +764,7 @@ process_inventory:
                 - eu-pef-2021-2279
             ranges: []
       waste:
-        - row_id: test_reject_waste
-          role: "Unrecoverable test rejects"
-          name: "Site-specific rejected-card or component waste flow selected by material and destination"
-          flow_type: "waste"
-          property_unit: "Mass / kg"
-          description: "Record only units and components that leave internal rework as waste; reworked cards remain internal and their extra energy and materials stay in the process inventory. Source basis — Accepted finished card mass."
-          amount:
-            expression: "Weighed unrecoverable rejects after rework disposition"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_yield_waste_rework
-              source_ids:
-                - ipc-jstd001j-a610j-2024
-            ranges: []
+        []
       elementary:
         []
     outputs:
@@ -807,7 +789,25 @@ process_inventory:
                 - ipc-jstd001j-a610j-2024
             ranges: []
       waste:
-        []
+        - row_id: test_reject_waste
+          role: "Unrecoverable test rejects"
+          name: "Site-specific rejected-card or component waste flow selected by material and destination"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record only units and components that leave internal rework as waste; reworked cards remain internal and their extra energy and materials stay in the process inventory. Source basis — Accepted finished card mass."
+          amount:
+            expression: "Weighed unrecoverable rejects after rework disposition"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_yield_waste_rework
+              source_ids:
+                - ipc-jstd001j-a610j-2024
+            ranges: []
       elementary:
         []
   - id: packaging_and_dispatch
@@ -834,25 +834,7 @@ process_inventory:
                 - eu-pef-2021-2279
             ranges: []
       waste:
-        - row_id: packaging_waste
-          role: "Packaging trim and damaged packaging"
-          name: "Site-specific packaging waste flows selected by material and destination"
-          flow_type: "waste"
-          property_unit: "Mass / kg"
-          description: "Record packaging waste by material and destination."
-          amount:
-            expression: "Weighed or stock-balanced packaging loss"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_packaging
-              source_ids:
-                - mass-balance-identity
-            ranges: []
+        []
       elementary:
         []
     outputs:
@@ -889,7 +871,25 @@ process_inventory:
                 source_ids:
                   - tiangong-flow-verification-2026
       waste:
-        []
+        - row_id: packaging_waste
+          role: "Packaging trim and damaged packaging"
+          name: "Site-specific packaging waste flows selected by material and destination"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record packaging waste by material and destination."
+          amount:
+            expression: "Weighed or stock-balanced packaging loss"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_packaging
+              source_ids:
+                - mass-balance-identity
+            ranges: []
       elementary:
         []
 allocation_rules:
@@ -1266,7 +1266,7 @@ data_sources:
     used_for: "Layer reconciliation, yield, stock balance, waste and validation calculations; no category-specific numeric factor"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a2c45a5061c92e91f9c52dccd4bd8d97996314f1943321350aa56a3624a01026"
+  source_sha256: "sha256:17b03434a6ca600d3e2acf43ff8ad893eda51850dba7b3255ee3e15fabe8b05b"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7803"
@@ -1317,16 +1317,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40762"
+    - unit_id: "normative_40365"
       family: "allocation"
       span:
         start:
-          offset: 40762
-          line: 747
+          offset: 40365
+          line: 711
           column: 1
         end:
-          offset: 42288
-          line: 757
+          offset: 41891
+          line: 721
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | All foreground processes | First subdivide lines, tools, meters, batches and records to avoid allocation between card configurations and unrelated products. | `eu-pef-2021-2279` |\n| `allocation_physical_driver` | Shared assembly, test and facility activity | When subdivision is not practicable, use a measured causal driver such as machine time multiplied by measured load, placement count, oven occupancy, test duration and load, treated volume, or floor-area-time for residual facility services. | `eu-pef-2021-2279` |\n| `allocation_yield_and_rework` | Rejects, yield loss and rework | Attribute material, energy and treatment associated with normal rejects and rework to accepted output of the same configuration and period. Do not credit internal rework as a co-product. | `mass-balance-identity` |\n| `allocation_recovered_material` | Sold scrap or recovered materials | Keep collection and treatment burdens in the generating process. Apply any substitution or recycling credit only in a downstream method that explicitly requires it, and disclose the method separately. | `eu-pef-2021-2279` |\n| `allocation_no_category_average` | Product families | Do not allocate or average across different primary functions, host interfaces, semiconductor technologies, cooling architectures, or acceptance profiles merely because they share CPC `45281`. | `un-cpc-3-2025`; `itu-t-l1410-2024` |\n\n"
       headings:
@@ -1345,12 +1345,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40762
-              line: 747
+              offset: 40365
+              line: 711
               column: 1
             end:
-              offset: 40802
-              line: 747
+              offset: 40405
+              line: 711
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1365,16 +1365,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53426"
+    - unit_id: "normative_53029"
       family: "validation"
       span:
         start:
-          offset: 53426
-          line: 802
+          offset: 53029
+          line: 766
           column: 1
         end:
-          offset: 56349
-          line: 818
+          offset: 55952
+          line: 782
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | Dataset identity | Confirm CPC 3.0 `45281`, exact reference product UUID, Mass property UUID, Units of mass UUID and `kg`; reject narrow or broader proxy products. | `un-cpc-3-2025`; `tiangong-flow-verification-2026` |\n| `validation_qualifiers` | Reference flow | Fail completeness when any required qualifier is absent or when card type, primary function, host interface, configuration, site or reporting period is ambiguous. | `itu-t-l1410-2024` |\n| `validation_layer_separation` | Bill of materials | Confirm separate chip/package, PCB, memory, cooling, interface and support-component records and a reconciliation to measured net card mass. | `itu-t-l1410-2024`; `ipc-1752a-2018`; `mass-balance-identity` |\n| `validation_no_leaf_extrapolation` | Representativeness | Reject a claim that one GPU, network, video, sound or accelerator card represents all CPC `45281`; validate any family mix against the homogeneity and weighting rules. | `un-cpc-3-2025`; `itu-t-l1410-2024` |\n| `validation_boundary_control` | Conditional fabrication | Verify operational control evidence for foreground bare-PCB or semiconductor/package fabrication; otherwise require supplier upstream links and exclude invented foreground inventories. | `eu-pef-2021-2279` |\n| `validation_process_completeness` | Process map | Confirm all required processes and every applicable conditional process are present, with explicit zero or exclusion evidence for non-applicable rows. | `eu-pef-2021-2279`; `ipc-jstd001j-a610j-2024` |\n| `validation_yield_rework_waste` | Manufacturing inventory | Reconcile accepted output, rejects, internal rework and exiting waste; prevent double counting of reworked cards and recovered components. | `mass-balance-identity` |\n| `validation_energy_material_emissions` | Site inventory | Confirm energy is not inferred from power alone, materials are stock-balanced, and direct releases are compartment-specific and not inferred solely from purchases. | `eu-pef-2021-2279` |\n| `validation_allocation` | Shared activity | Confirm subdivision was attempted, the chosen driver is physically causal, totals reconcile, and no averaging crosses different primary functions or host interfaces. | `eu-pef-2021-2279` |\n| `validation_packaging_reference_mass` | Dispatch output | Confirm detachable packaging burdens are included as inventory while packaging, separate cables, spares and accessories are excluded from the `1 kg` reference product mass. | `eu-pef-2021-2279`; `mass-balance-identity` |\n| `validation_source_and_uuid_status` | Publication review | Verify source access dates and exact flow identities. Treat unresolved non-reference UUIDs and absent quantitative evidence as disclosed incompleteness, not permission to substitute a generic flow or estimate. | `tiangong-flow-verification-2026` |\n\n"
       headings:
@@ -1393,12 +1393,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53426
-              line: 802
+              offset: 53029
+              line: 766
               column: 1
             end:
-              offset: 53448
-              line: 802
+              offset: 53051
+              line: 766
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1495,210 +1495,210 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_40762"
+      unit_id: "normative_40365"
       source_span:
         start:
-          offset: 40875
-          line: 751
+          offset: 40478
+          line: 715
           column: 1
         end:
-          offset: 41077
-          line: 751
+          offset: 40680
+          line: 715
           column: 203
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_driver"
       identity_kind: "explicit"
-      unit_id: "normative_40762"
+      unit_id: "normative_40365"
       source_span:
         start:
-          offset: 41078
-          line: 752
+          offset: 40681
+          line: 716
           column: 1
         end:
-          offset: 41419
-          line: 752
+          offset: 41022
+          line: 716
           column: 342
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_yield_and_rework"
       identity_kind: "explicit"
-      unit_id: "normative_40762"
+      unit_id: "normative_40365"
       source_span:
         start:
-          offset: 41420
-          line: 753
+          offset: 41023
+          line: 717
           column: 1
         end:
-          offset: 41701
-          line: 753
+          offset: 41304
+          line: 717
           column: 282
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recovered_material"
       identity_kind: "explicit"
-      unit_id: "normative_40762"
+      unit_id: "normative_40365"
       source_span:
         start:
-          offset: 41702
-          line: 754
+          offset: 41305
+          line: 718
           column: 1
         end:
-          offset: 41997
-          line: 754
+          offset: 41600
+          line: 718
           column: 296
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_no_category_average"
       identity_kind: "explicit"
-      unit_id: "normative_40762"
+      unit_id: "normative_40365"
       source_span:
         start:
-          offset: 41998
-          line: 755
+          offset: 41601
+          line: 719
           column: 1
         end:
-          offset: 42286
-          line: 755
+          offset: 41889
+          line: 719
           column: 289
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_53426"
+      unit_id: "normative_53029"
       source_span:
         start:
-          offset: 53521
-          line: 806
+          offset: 53124
+          line: 770
           column: 1
         end:
-          offset: 53765
-          line: 806
+          offset: 53368
+          line: 770
           column: 245
     - pointer: "/validation_rules/1"
       rule_id: "validation_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_53426"
+      unit_id: "normative_53029"
       source_span:
         start:
-          offset: 53766
-          line: 807
+          offset: 53369
+          line: 771
           column: 1
         end:
-          offset: 53996
-          line: 807
+          offset: 53599
+          line: 771
           column: 231
     - pointer: "/validation_rules/2"
       rule_id: "validation_layer_separation"
       identity_kind: "explicit"
-      unit_id: "normative_53426"
+      unit_id: "normative_53029"
       source_span:
         start:
-          offset: 53997
-          line: 808
+          offset: 53600
+          line: 772
           column: 1
         end:
-          offset: 54257
-          line: 808
+          offset: 53860
+          line: 772
           column: 261
     - pointer: "/validation_rules/3"
       rule_id: "validation_no_leaf_extrapolation"
       identity_kind: "explicit"
-      unit_id: "normative_53426"
+      unit_id: "normative_53029"
       source_span:
         start:
-          offset: 54258
-          line: 809
+          offset: 53861
+          line: 773
           column: 1
         end:
-          offset: 54525
-          line: 809
+          offset: 54128
+          line: 773
           column: 268
     - pointer: "/validation_rules/4"
       rule_id: "validation_boundary_control"
       identity_kind: "explicit"
-      unit_id: "normative_53426"
+      unit_id: "normative_53029"
       source_span:
         start:
-          offset: 54526
-          line: 810
+          offset: 54129
+          line: 774
           column: 1
         end:
-          offset: 54793
-          line: 810
+          offset: 54396
+          line: 774
           column: 268
     - pointer: "/validation_rules/5"
       rule_id: "validation_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_53426"
+      unit_id: "normative_53029"
       source_span:
         start:
-          offset: 54794
-          line: 811
+          offset: 54397
+          line: 775
           column: 1
         end:
-          offset: 55046
-          line: 811
+          offset: 54649
+          line: 775
           column: 253
     - pointer: "/validation_rules/6"
       rule_id: "validation_yield_rework_waste"
       identity_kind: "explicit"
-      unit_id: "normative_53426"
+      unit_id: "normative_53029"
       source_span:
         start:
-          offset: 55047
-          line: 812
+          offset: 54650
+          line: 776
           column: 1
         end:
-          offset: 55275
-          line: 812
+          offset: 54878
+          line: 776
           column: 229
     - pointer: "/validation_rules/7"
       rule_id: "validation_energy_material_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_53426"
+      unit_id: "normative_53029"
       source_span:
         start:
-          offset: 55276
-          line: 813
+          offset: 54879
+          line: 777
           column: 1
         end:
-          offset: 55522
-          line: 813
+          offset: 55125
+          line: 777
           column: 247
     - pointer: "/validation_rules/8"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_53426"
+      unit_id: "normative_53029"
       source_span:
         start:
-          offset: 55523
-          line: 814
+          offset: 55126
+          line: 778
           column: 1
         end:
-          offset: 55757
-          line: 814
+          offset: 55360
+          line: 778
           column: 235
     - pointer: "/validation_rules/9"
       rule_id: "validation_packaging_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_53426"
+      unit_id: "normative_53029"
       source_span:
         start:
-          offset: 55758
-          line: 815
+          offset: 55361
+          line: 779
           column: 1
         end:
-          offset: 56038
-          line: 815
+          offset: 55641
+          line: 779
           column: 281
     - pointer: "/validation_rules/10"
       rule_id: "validation_source_and_uuid_status"
       identity_kind: "explicit"
-      unit_id: "normative_53426"
+      unit_id: "normative_53029"
       source_span:
         start:
-          offset: 56039
-          line: 816
+          offset: 55642
+          line: 780
           column: 1
         end:
-          offset: 56347
-          line: 816
+          offset: 55950
+          line: 780
           column: 309
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1727,27 +1727,27 @@ normative_context:
           column: 170
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40762"
+      unit_id: "normative_40365"
       source_span:
         start:
-          offset: 40762
-          line: 747
+          offset: 40365
+          line: 711
           column: 1
         end:
-          offset: 40802
-          line: 747
+          offset: 40405
+          line: 711
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53426"
+      unit_id: "normative_53029"
       source_span:
         start:
-          offset: 53426
-          line: 802
+          offset: 53029
+          line: 766
           column: 1
         end:
-          offset: 53448
-          line: 802
+          offset: 53051
+          line: 766
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1756,5 +1756,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a2c45a5061c92e91f9c52dccd4bd8d97996314f1943321350aa56a3624a01026"
-  generated_content_sha256: "sha256:e4648e359081e174fc5b33051b9cc5d66f20272fea0d7e18218db71d59c7d5cb"
+    sha256: "sha256:17b03434a6ca600d3e2acf43ff8ad893eda51850dba7b3255ee3e15fabe8b05b"
+  generated_content_sha256: "sha256:362c71d263204c74c2925cad74e0f20f1fbea5cca40e568bc31558b206ab583e"

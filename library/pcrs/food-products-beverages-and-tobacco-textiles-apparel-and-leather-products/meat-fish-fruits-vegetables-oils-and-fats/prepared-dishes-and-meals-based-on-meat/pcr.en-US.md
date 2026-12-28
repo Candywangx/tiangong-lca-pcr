@@ -575,31 +575,6 @@ Record electricity used by cooling, refrigeration, pumps, portioning, filling, s
 
 No waste input is prescribed. Reused transport packaging shall be represented according to its actual product-system treatment and use count.
 
-##### Elementary flows
-
-###### Refrigerant leakage (`post_cook_refrigerant_emissions`)
-
-Record refrigerant leakage by substance when cooling or cold-room equipment is inside the foreground boundary.
-
-- Selected flow: Site-selected elementary air-emission flow matching refrigerant substance
-- Flow property / unit: Mass / kg
-- Amount rule: Service-record mass balance or measured make-up less documented recovery
-- Value mode: Calculated value (`calculated_value`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_refrigerant_records`
-- Sources: `eu-pef-method-2021`
-- Range: Provisional refrigerant-loss screening range
-  - Range role: QA guardrail (`qa_guardrail`)
-  - Lower: 0
-  - Upper: 0.10
-  - Unit: kg refrigerant/kg reference product
-  - Basis: Deliberately broad equipment-loss screening interval before service-record calculations replace it
-  - Basis kind: Reference flow (`reference_flow`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
 #### Outputs
 
 ##### Product flows
@@ -646,6 +621,29 @@ Record offcuts, damaged packaging, seal-test rejects, non-conforming finished pr
 ##### Elementary flows
 
 No additional category-specific elementary output is prescribed beyond substance-specific refrigerant leakage and other measured direct releases.
+
+###### Refrigerant leakage (`post_cook_refrigerant_emissions`)
+
+Record refrigerant leakage by substance when cooling or cold-room equipment is inside the foreground boundary.
+
+- Selected flow: Site-selected elementary air-emission flow matching refrigerant substance
+- Flow property / unit: Mass / kg
+- Amount rule: Service-record mass balance or measured make-up less documented recovery
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_refrigerant_records`
+- Sources: `eu-pef-method-2021`
+- Range: Provisional refrigerant-loss screening range
+  - Range role: QA guardrail (`qa_guardrail`)
+  - Lower: 0
+  - Upper: 0.10
+  - Unit: kg refrigerant/kg reference product
+  - Basis: Deliberately broad equipment-loss screening interval before service-record calculations replace it
+  - Basis kind: Reference flow (`reference_flow`)
+  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ### Process: Cleaning and sanitation (`cleaning_sanitation`)
 

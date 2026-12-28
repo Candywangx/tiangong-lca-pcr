@@ -366,9 +366,9 @@ sync_with: pcr.en-US.md
 原始记录基准　每 kg 本过程实测成品茶输出。
 
 - 适用性：仅在声明过程消耗气态天然气时纳入。
-- 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
-- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：依据所引用前景采集协议计量、核对或计算该原子交换数量
+- 选定流：天然气，气态 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：采用声明交接条件下的管道天然气计量体积。若按质量采集，将质量（kg）除以同温度、绝对压力和组成下的实测气体密度（kg/m3）。质量筛查仅用于质量记录或按该条件换算得到的质量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
 - 归一化基准：每 1 kg 参考流
@@ -1632,9 +1632,9 @@ sync_with: pcr.en-US.md
 原始记录基准　每 kg 本过程实测精制茶输出。
 
 - 适用性：仅在声明过程消耗气态天然气时纳入。
-- 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
-- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：依据所引用前景采集协议计量、核对或计算该原子交换数量
+- 选定流：天然气，气态 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：采用声明交接条件下的管道天然气计量体积。若按质量采集，将质量（kg）除以同温度、绝对压力和组成下的实测气体密度（kg/m3）。质量筛查仅用于质量记录或按该条件换算得到的质量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
 - 归一化基准：每 1 kg 参考流
@@ -2952,9 +2952,9 @@ sync_with: pcr.en-US.md
 原始记录基准　每 1 kg 净合格包装茶输出。
 
 - 适用性：仅在声明过程消耗气态天然气时纳入。
-- 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
-- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：依据所引用前景采集协议计量、核对或计算该原子交换数量
+- 选定流：天然气，气态 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：采用声明交接条件下的管道天然气计量体积。若按质量采集，将质量（kg）除以同温度、绝对压力和组成下的实测气体密度（kg/m3）。质量筛查仅用于质量记录或按该条件换算得到的质量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
 - 归一化基准：每 1 kg 参考流
@@ -3650,7 +3650,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_recipe_and_route_records` | `tea_primary_manufacture`; `tea_finishing_blending` | 茶叶身份、配方和路线 | 批次路线单和批准产品规格 | batch_id; tea_type; material_form; oxidation_or_fermentation_state; process_steps; ingredient_ids; ingredient_quantities; treatment; moisture_basis | 核对批准配方与实际批次路线，保留偏差和放行决定。按净合格输出质量加权路线记录，不合并未声明茶叶形态 | kg 和声明路线字段 | 每批 | 与前景清单相同期间 | 每个所代表场址和产品路线 | 每 1 kg 参考流 | 签署路线单；批准规格；批次放行记录 |
 | `cp_tea_material_receipts` | `tea_primary_manufacture`; `tea_finishing_blending` | 接收鲜叶、成品茶和配料 | 校准秤单、收货单、供应商批次记录 | date; supplier; lot_id; material_identity; origin; gross_mass; tare; net_mass; moisture; accepted_mass; rejected_mass; upstream_dataset_id | 将秤单与收货单和批次库存核对。按物料身份和路线汇总验收质量，保留供应商覆盖 | kg 收到状态；水分采用声明基准 | 每次接收或每批 | 与前景清单相同期间 | 所代表全部供应商和场址 | 每 1 kg 参考流 | 秤校准；收货核对；适用时供应商证书 |
-| `cp_energy_and_fuel_records` | `tea_primary_manufacture`; `tea_finishing_blending`; `tea_immediate_packaging` | 电力、燃料和外购热 | 分表、总表、燃料收据、运行时间分配记录 | meter_id; opening; closing; unit; fuel_identity; purchased_quantity; stock_change; process_time; allocation_key; conversion_factor | 优先过程分表，将分配值与场址总表和采购量核对。按能源载体汇总，仅按第 7 节分配剩余共享用量 | 原始计量或采购单位；需要时换算 kWh 或 MJ | 每批、每班或每个计量间隔 | 至少一个代表年度或完整较短生产期 | 每个所代表场址 | 每 1 kg 参考流 | 仪表校准；发票核对；分配工作表 |
+| `cp_energy_and_fuel_records` | `tea_primary_manufacture`; `tea_finishing_blending`; `tea_immediate_packaging` | 电力、燃料和外购热 | 分表、总表、燃料收据、运行时间分配记录 | meter_id; opening; closing; unit; fuel_identity; purchased_quantity; stock_change; process_time; allocation_key; conversion_factor、管道天然气体积或质量、交接温度、绝对压力、组成及换算所用实测密度 | 优先过程分表，将分配值与场址总表和采购量核对。按能源载体汇总，仅按第 7 节分配剩余共享用量 | 原始计量或采购单位；需要时换算 kWh 或 MJ、燃气用 m3 或 kg、密度用 kg/m3 | 每批、每班或每个计量间隔 | 至少一个代表年度或完整较短生产期 | 每个所代表场址 | 每 1 kg 参考流 | 仪表校准；发票核对；分配工作表 |
 | `cp_water_records` | `tea_primary_manufacture`; `tea_finishing_blending` | 供水和废水 | 水表、排水表、清洗日志、处理记录 | source; opening; closing; use_area; discharge_volume; stock_or_evaporation_basis; destination; treatment | 尽可能计量工艺和清洗用水，否则核对有记录的水平衡。按来源和去向汇总供水与排水，归一化到过程输出 | m3 或 kg | 每个计量间隔和清洗事件 | 与前景清单相同期间 | 每个所代表场址 | 每 1 kg 参考流 | 仪表校准；水平衡；处理发票或日志 |
 | `cp_packaging_bom_records` | `tea_immediate_packaging` | 即时、二级和三级包装 | 批准 BOM、组件规格、单件质量测试、领退料记录 | sku; package_net_content; component_id; material; unit_mass; units_issued; units_returned; conforming_packs; rejects; shipment_allocation | 核实组件单件质量并核对 BOM 领料、退料、输出和废物。计算每净 kg 输出的组件质量，保持组件和材料分列 | 每组件 g 或 kg；包装净含量 kg | 每个 SKU 和生产期 | 与前景清单相同期间 | 所代表全部包装格式 | 每 1 kg 参考流 | 批准 BOM；校准单件质量测试；库存核对；标签记录 |
 | `cp_output_and_inventory_records` | `tea_primary_manufacture`; `tea_finishing_blending`; `tea_immediate_packaging` | 中间和最终产品输出 | 校准秤、生产计数、库存和放行记录 | batch_id; product_identity; gross_mass; tare; net_tea_mass; packaging_mass; pack_count; net_content_per_pack; moisture; stock_change; disposition | 将称量输出和包装计数与放行库存及声明净含量核对。汇总合格净输出，将包装质量和不合格去向分开 | 茶叶净质量 kg；包装 kg；数量 | 每批 | 与前景清单相同期间 | 每个所代表产品和场址 | 每 1 kg 参考流 | 秤校准；法定计量或标签检查；放行与库存核对 |

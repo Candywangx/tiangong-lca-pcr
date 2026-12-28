@@ -153,27 +153,6 @@ Source basis — per conforming output mass of the declared configuration.
 - Collection protocol: `cp_bom_and_component_records`
 - Sources: `un-cpc-3-2025`; `energy-star-computers-9-2025`
 
-##### Waste flows
-
-###### Incoming packaging and rejected component waste (`incoming_component_waste`)
-
-Record incoming packaging and rejected components by material, hazard status, and treatment route.
-
-Source basis — per accepted component kit output.
-
-- Selected flow: Material- and treatment-specific waste flows selected in the concrete dataset
-- Flow property / unit: Mass / kg
-- Amount rule: Measured waste leaving receiving and kitting, net of documented return to supplier
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_rework_and_yield`
-- Sources: `itu-l1410-2024`
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -197,7 +176,22 @@ Source basis — per accepted component kit.
 
 ##### Waste flows
 
-##### Elementary flows
+###### Incoming packaging and rejected component waste (`incoming_component_waste`)
+
+Record incoming packaging and rejected components by material, hazard status, and treatment route.
+
+Source basis — per accepted component kit output.
+
+- Selected flow: Material- and treatment-specific waste flows selected in the concrete dataset
+- Flow property / unit: Mass / kg
+- Amount rule: Measured waste leaving receiving and kitting, net of documented return to supplier
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_rework_and_yield`
+- Sources: `itu-l1410-2024`
 
 ### Process: Board mounting and system integration (`board_and_system_integration`)
 
@@ -256,6 +250,27 @@ Source basis — per assembled machine output mass.
 - Collection protocol: `cp_consumables_and_energy`
 - Sources: `itu-l1410-2024`
 
+#### Outputs
+
+##### Product flows
+
+###### Assembled machine (`assembled_machine`)
+
+Transfer each assembled unit with its architecture, housing-unit combination, configuration identifier, and measured or reconciled mass.
+
+Source basis — per assembled machine output.
+
+- Selected flow: Internal assembled automatic data processing machine
+- Flow property / unit: Mass / kg
+- Amount rule: Measured assembled output mass transferred to configuration and testing
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Product-specific (`product_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_output_transfer_and_mass`
+- Sources: `itu-l1410-2024`
+
 ##### Waste flows
 
 ###### Assembly scrap and residues (`assembly_waste`)
@@ -266,7 +281,7 @@ Source basis — per assembled machine output mass.
 
 - Selected flow: Material-, hazard-, and treatment-specific waste flows selected in the concrete dataset
 - Flow property / unit: Mass / kg
-- Amount rule: Measured waste transferred to internal recovery, supplier return, or external treatment
+- Amount rule: Measure waste transferred for treatment or recovery by destination and reconcile it with batch records. Exclude internal rework, reusable product returns and separately marketed co-products.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -293,31 +308,6 @@ Source basis — per assembled machine output mass.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_consumables_and_energy`
 - Sources: `itu-l1410-2024`
-
-#### Outputs
-
-##### Product flows
-
-###### Assembled machine (`assembled_machine`)
-
-Transfer each assembled unit with its architecture, housing-unit combination, configuration identifier, and measured or reconciled mass.
-
-Source basis — per assembled machine output.
-
-- Selected flow: Internal assembled automatic data processing machine
-- Flow property / unit: Mass / kg
-- Amount rule: Measured assembled output mass transferred to configuration and testing
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_output_transfer_and_mass`
-- Sources: `itu-l1410-2024`
-
-##### Waste flows
-
-##### Elementary flows
 
 ### Process: Firmware or software loading, configuration, testing, burn-in, and rework (`configuration_and_testing`)
 
@@ -376,27 +366,6 @@ Source basis — per tested conforming machine output mass.
 - Collection protocol: `cp_waste_rework_and_yield`
 - Sources: `itu-l1410-2024`
 
-##### Waste flows
-
-###### Failed units, replaced parts, and test waste (`test_and_rework_waste`)
-
-Record failed units, unrecovered replaced parts, spent test consumables, and other test wastes by material, hazard status, and route.
-
-Source basis — per tested conforming machine output mass.
-
-- Selected flow: Material-, hazard-, and treatment-specific waste flows selected in the concrete dataset
-- Flow property / unit: Mass / kg
-- Amount rule: Measured mass removed from the batch and transferred to recovery, supplier return, or treatment
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_waste_rework_and_yield`
-- Sources: `itu-l1410-2024`
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -420,7 +389,22 @@ Source basis — per tested conforming machine output.
 
 ##### Waste flows
 
-##### Elementary flows
+###### Failed units, replaced parts, and test waste (`test_and_rework_waste`)
+
+Record failed units, unrecovered replaced parts, spent test consumables, and other test wastes by material, hazard status, and route.
+
+Source basis — per tested conforming machine output mass.
+
+- Selected flow: Material-, hazard-, and treatment-specific waste flows selected in the concrete dataset
+- Flow property / unit: Mass / kg
+- Amount rule: Measure waste transferred for treatment or recovery by destination and reconcile it with batch records. Exclude internal rework, reusable product returns and separately marketed co-products.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_waste_rework_and_yield`
+- Sources: `itu-l1410-2024`
 
 ### Process: Final finishing, packaging, and producer-gate release (`finishing_and_gate_release`)
 
@@ -479,27 +463,6 @@ Source basis — per finished machine output mass.
 - Collection protocol: `cp_packaging_and_gate_records`
 - Sources: `itu-l1410-2024`
 
-##### Waste flows
-
-###### Finishing and packaging waste (`packaging_waste`)
-
-Record damaged packaging, label liner, protective film, cleaning waste, and final rejected accessories by material and treatment route.
-
-Source basis — per finished machine output mass.
-
-- Selected flow: Material- and treatment-specific waste flows selected in the concrete dataset
-- Flow property / unit: Mass / kg
-- Amount rule: Measured waste from finishing and packaging, net of documented reuse or return
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_packaging_and_gate_records`
-- Sources: `itu-l1410-2024`
-
-##### Elementary flows
-
 #### Outputs
 
 ##### Product flows
@@ -522,7 +485,22 @@ Output measurement — Exactly 1 kg net finished product, calculated from measur
 
 ##### Waste flows
 
-##### Elementary flows
+###### Finishing and packaging waste (`packaging_waste`)
+
+Record damaged packaging, label liner, protective film, cleaning waste, and final rejected accessories by material and treatment route.
+
+Source basis — per finished machine output mass.
+
+- Selected flow: Material- and treatment-specific waste flows selected in the concrete dataset
+- Flow property / unit: Mass / kg
+- Amount rule: Measured waste from finishing and packaging, net of documented reuse or return
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_packaging_and_gate_records`
+- Sources: `itu-l1410-2024`
 
 ## 7. Allocation and Co-product Handling
 

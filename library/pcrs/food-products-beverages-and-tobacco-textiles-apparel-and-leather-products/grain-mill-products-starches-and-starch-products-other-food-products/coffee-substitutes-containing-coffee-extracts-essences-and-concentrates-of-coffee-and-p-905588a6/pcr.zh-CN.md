@@ -138,6 +138,26 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_material_lot_records`
 - 来源：`eu-coffee-extracts-directive-1999`
 
+#### 输出
+
+##### 产品流
+
+###### 制备后的配料进料（`prepared_feed`）
+
+转入提取或配制的制备物料根据期初库存、接收、期末库存、退库和实测损失计算。
+
+原始记录基准　每 kg 制备进料。
+
+- 选定流：制备后的咖啡或代用品进料
+- 流属性/单位：质量 / kg
+- 数量规则：计算转入下一前景过程的制备进料
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：产品特定（`product_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集数据计算（`calculated_from_collection`）
+- 采集协议：`cp_material_lot_records`
+
 ##### 废物流
 
 ###### 不合格或洒落配料（`ingredient_rejects`）
@@ -163,32 +183,6 @@ sync_with: pcr.en-US.md
   - 基准：宽泛首轮筛查；应用场址物料平衡历史替换
   - 基准类型：过程输出（`process_output`）
   - 证据类型：推理估算（`reasoned_estimate`）
-
-##### 基本流
-
-#### 输出
-
-##### 产品流
-
-###### 制备后的配料进料（`prepared_feed`）
-
-转入提取或配制的制备物料根据期初库存、接收、期末库存、退库和实测损失计算。
-
-原始记录基准　每 kg 制备进料。
-
-- 选定流：制备后的咖啡或代用品进料
-- 流属性/单位：质量 / kg
-- 数量规则：计算转入下一前景过程的制备进料
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：由采集数据计算（`calculated_from_collection`）
-- 采集协议：`cp_material_lot_records`
-
-##### 废物流
-
-##### 基本流
 
 ### 过程：水提与澄清（`aqueous_extraction`）
 
@@ -610,24 +604,6 @@ sync_with: pcr.en-US.md
   - 基准类型：参考流（`reference_flow`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
-##### 废物流
-
-###### 包装废料（`packaging_scrap`）
-
-按材料和处理去向记录包装废料。
-
-- 选定流：按材料区分的包装废物
-- 流属性/单位：质量 / kg
-- 数量规则：实测离开过程的包装废料
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_waste_records`
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -649,7 +625,19 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 包装废料（`packaging_scrap`）
+
+按材料和处理去向记录包装废料。
+
+- 选定流：按材料区分的包装废物
+- 流属性/单位：质量 / kg
+- 数量规则：实测离开过程的包装废料
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_waste_records`
 
 ## 7. 分配与共产品处理
 

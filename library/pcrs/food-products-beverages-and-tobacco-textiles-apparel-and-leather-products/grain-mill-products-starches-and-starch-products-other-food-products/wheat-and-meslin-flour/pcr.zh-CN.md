@@ -133,23 +133,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_process_energy`
 - 来源：`us-epa-ap42-wheat-milling-2003`
 
-##### 废物流
-
-###### 筛除物和清理残渣（`cleaning_residues`）
-
-按实测去向和分类记录石块、异物、拒收谷物及其他清理残渣；可销售的动物饲料输出属于产品共产品而非废物。
-
-- 选定流：按实际处理路线确定的清理残渣
-- 流属性/单位：Mass / kg
-- 数量规则：按去向称量或衡算的残渣质量
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_output_mass_balance`
-- 来源：`us-epa-ap42-wheat-milling-2003`
-
 ##### 基本流
 
 除非具有空气环境舱室流和实测或许可排放依据，否则此处不记录颗粒物基本流。送处理的捕集物是废物或产品流，不是基本排放。
@@ -178,6 +161,21 @@ sync_with: pcr.en-US.md
 ##### 废物流
 
 除 `cleaning_residues` 外无默认废物输出；单独管理的废物须建立独立稳定行。
+
+###### 筛除物和清理残渣（`cleaning_residues`）
+
+按实测去向和分类记录石块、异物、拒收谷物及其他清理残渣；可销售的动物饲料输出属于产品共产品而非废物。
+
+- 选定流：按实际处理路线确定的清理残渣
+- 流属性/单位：Mass / kg
+- 数量规则：按去向称量或衡算的残渣质量
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_output_mass_balance`
+- 来源：`us-epa-ap42-wheat-milling-2003`
 
 ##### 基本流
 
@@ -320,40 +318,6 @@ sync_with: pcr.en-US.md
   - 证据类型：外部来源（`external_source`）
   - 来源：`odunfa-joel-flour-milling-energy-2022`
 
-##### 废物流
-
-###### 捕集的磨粉粉尘和不可销售残渣（`captured_milling_dust`）
-
-按实测质量和处理路线记录捕集粉尘与不可销售残渣。除非与实际物料一致，不得使用带有饲料级或其他限定的数据库流。
-
-- 选定流：按实际处理路线确定的捕集粉尘或残渣
-- 流属性/单位：Mass / kg
-- 数量规则：称量收集量或经衡算的粉尘控制记录
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_dust_and_air_records`
-- 来源：`us-epa-ap42-wheat-milling-2003`
-
-##### 基本流
-
-###### 排入空气的颗粒物（`particulate_to_air`）
-
-只记录控制后的实测、许可或其他有依据排放，并使用具备正确空气环境舱室和粒径定义的 Tiangong 基本流。
-
-- 选定流：带环境舱室的空气颗粒物，UUID 未解析
-- 流属性/单位：Mass / kg
-- 数量规则：控制后烟道或许可结果，或以通量乘以有记录的场址特定因子
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_dust_and_air_records`
-- 来源：`us-epa-ap42-wheat-milling-2003`
-
 #### 输出
 
 ##### 产品流
@@ -401,9 +365,39 @@ sync_with: pcr.en-US.md
 
 捕集粉尘记入 `captured_milling_dust`；其他不可销售组分须建立独立行。
 
+###### 捕集的磨粉粉尘和不可销售残渣（`captured_milling_dust`）
+
+按实测质量和处理路线记录捕集粉尘与不可销售残渣。除非与实际物料一致，不得使用带有饲料级或其他限定的数据库流。
+
+- 选定流：按实际处理路线确定的捕集粉尘或残渣
+- 流属性/单位：Mass / kg
+- 数量规则：称量收集量或经衡算的粉尘控制记录
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_dust_and_air_records`
+- 来源：`us-epa-ap42-wheat-milling-2003`
+
 ##### 基本流
 
 颗粒物排放记入 `particulate_to_air`；仅添加有依据且带环境舱室的排放。
+
+###### 排入空气的颗粒物（`particulate_to_air`）
+
+只记录控制后的实测、许可或其他有依据排放，并使用具备正确空气环境舱室和粒径定义的 Tiangong 基本流。
+
+- 选定流：带环境舱室的空气颗粒物，UUID 未解析
+- 流属性/单位：Mass / kg
+- 数量规则：控制后烟道或许可结果，或以通量乘以有记录的场址特定因子
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_dust_and_air_records`
+- 来源：`us-epa-ap42-wheat-milling-2003`
 
 ### 过程：配粉、后处理、储存和发运（`blending_finishing_packaging`）
 

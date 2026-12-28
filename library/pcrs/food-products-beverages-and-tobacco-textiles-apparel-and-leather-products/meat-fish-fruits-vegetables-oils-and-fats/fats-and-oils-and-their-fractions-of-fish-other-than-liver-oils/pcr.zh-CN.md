@@ -221,25 +221,6 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
-
-###### 回收过程直接排放（`recovery_direct_emissions`）
-
-记录归属于回收过程的实际直接空气和水排放；当前景系统运行燃烧源时还包括燃烧排放。
-
-原始记录基准　每 kg 粗油产出并归一化至 1 kg 参考产品。
-
-- 选定流：场址特定空气或水体基本流排放
-- 流属性/单位：Mass / kg
-- 数量规则：按物质实测或依据许可证方法计算的排放
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_emissions_and_discharges`
-- 来源：`eu-pef-2021`
-
 #### 输出
 
 ##### 产品流
@@ -298,6 +279,23 @@ sync_with: pcr.en-US.md
 - 来源：
 
 ##### 基本流
+
+###### 回收过程直接排放（`recovery_direct_emissions`）
+
+记录归属于回收过程的实际直接空气和水排放；当前景系统运行燃烧源时还包括燃烧排放。
+
+原始记录基准　每 kg 粗油产出并归一化至 1 kg 参考产品。
+
+- 选定流：场址特定空气或水体基本流排放
+- 流属性/单位：Mass / kg
+- 数量规则：按物质实测或依据许可证方法计算的排放
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_emissions_and_discharges`
+- 来源：`eu-pef-2021`
 
 ### 过程：精炼与纯化（`refining_and_purification`）
 
@@ -358,25 +356,6 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
-
-###### 精炼过程直接排放（`refining_direct_emissions`）
-
-记录精炼、适用时的溶剂处理和现场燃烧产生的场址特定空气和水体排放。
-
-原始记录基准　每 kg 精炼油产出并归一化至 1 kg 参考产品。
-
-- 选定流：场址特定空气或水体基本流排放
-- 流属性/单位：Mass / kg
-- 数量规则：按物质实测或依据许可证方法计算的排放
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_emissions_and_discharges`
-- 来源：`eu-pef-2021`
-
 #### 输出
 
 ##### 产品流
@@ -418,6 +397,23 @@ sync_with: pcr.en-US.md
 - 来源：`codex-cxs-329-2017`
 
 ##### 基本流
+
+###### 精炼过程直接排放（`refining_direct_emissions`）
+
+记录精炼、适用时的溶剂处理和现场燃烧产生的场址特定空气和水体排放。
+
+原始记录基准　每 kg 精炼油产出并归一化至 1 kg 参考产品。
+
+- 选定流：场址特定空气或水体基本流排放
+- 流属性/单位：Mass / kg
+- 数量规则：按物质实测或依据许可证方法计算的排放
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_emissions_and_discharges`
+- 来源：`eu-pef-2021`
 
 ### 过程：物理分提或浓缩（`physical_fractionation`）
 

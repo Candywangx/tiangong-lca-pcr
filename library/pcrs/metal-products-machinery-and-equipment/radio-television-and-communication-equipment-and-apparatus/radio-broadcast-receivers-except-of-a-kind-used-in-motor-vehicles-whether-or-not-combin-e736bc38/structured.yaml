@@ -222,6 +222,31 @@ process_inventory:
                 - eu-recommendation-2021-2279
             ranges: []
       waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: electronics_assembly_output
+          role: "Populated receiver electronics"
+          name: "Select a product-specific intermediate electronics assembly flow"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the accepted electronics assembly transferred to final product assembly. Source basis — reporting-period accepted output."
+          amount:
+            expression: "Measured accepted output mass"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_output_mass
+              source_ids:
+                - iec-82474-1-2025
+            ranges: []
+      waste:
         - row_id: electronics_scrap_output
           role: "Electronics scrap and rejected assemblies"
           name: "Select treatment-specific waste flows by material and hazard class"
@@ -261,31 +286,6 @@ process_inventory:
               source_ids:
                 - eu-recommendation-2021-2279
             ranges: []
-    outputs:
-      product:
-        - row_id: electronics_assembly_output
-          role: "Populated receiver electronics"
-          name: "Select a product-specific intermediate electronics assembly flow"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Record the accepted electronics assembly transferred to final product assembly. Source basis — reporting-period accepted output."
-          amount:
-            expression: "Measured accepted output mass"
-            value_mode: "foreground_record"
-            specificity: "product_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_output_mass
-              source_ids:
-                - iec-82474-1-2025
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
   - id: final_assembly
     label: "Final receiver assembly"
     inputs:
@@ -329,6 +329,32 @@ process_inventory:
                 - eu-recommendation-2021-2279
             ranges: []
       waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: finished_receiver_output
+          role: "Finished radio broadcast receiver"
+          name: "Radio broadcast receivers (except of a kind used in motor vehicles), whether or not combined with sound recording or reproducing apparatus or a clock"
+          flow_type: "product"
+          flow_ref:
+            uuid: "d85eef63-dec7-4d95-a2b5-546e6cb92224"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record net accepted receiver mass before packaging. The flow identity is the Tiangong Product flow verified for CPC 47311. Output measurement — Measured net accepted finished-product mass. Source basis — 1 kg net accepted finished receiver output."
+          amount:
+            expression: "1 kg"
+            value_mode: "foreground_record"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "identity_reference"
+              collection_protocol_id: cp_output_mass
+              source_ids: []
+            ranges: []
+      waste:
         - row_id: assembly_scrap_output
           role: "Assembly scrap and rejected receivers"
           name: "Select treatment-specific waste flows by material and hazard class"
@@ -368,32 +394,6 @@ process_inventory:
               source_ids:
                 - eu-recommendation-2021-2279
             ranges: []
-    outputs:
-      product:
-        - row_id: finished_receiver_output
-          role: "Finished radio broadcast receiver"
-          name: "Radio broadcast receivers (except of a kind used in motor vehicles), whether or not combined with sound recording or reproducing apparatus or a clock"
-          flow_type: "product"
-          flow_ref:
-            uuid: "d85eef63-dec7-4d95-a2b5-546e6cb92224"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record net accepted receiver mass before packaging. The flow identity is the Tiangong Product flow verified for CPC 47311. Output measurement — Measured net accepted finished-product mass. Source basis — 1 kg net accepted finished receiver output."
-          amount:
-            expression: "1 kg"
-            value_mode: "foreground_record"
-            specificity: "product_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              collection_protocol_id: cp_output_mass
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
   - id: functional_test
     label: "Functional and power-mode testing"
     inputs:
@@ -419,25 +419,7 @@ process_inventory:
                 - iec-62301-2026
             ranges: []
       waste:
-        - row_id: test_failure_output
-          role: "Test failures and replaced parts"
-          name: "Select product- or treatment-specific waste flows"
-          flow_type: "waste"
-          property_unit: "Mass / kg"
-          description: "Record receivers or parts rejected during test and distinguish rework returns from waste sent to treatment. Source basis — per 1 kg net accepted finished receiver output."
-          amount:
-            expression: "Weighed rejected mass minus documented rework returned to production"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_scrap_and_emissions
-              source_ids:
-                - eu-recommendation-2021-2279
-            ranges: []
+        []
       elementary:
         []
     outputs:
@@ -464,7 +446,25 @@ process_inventory:
                 - eu-regulation-2023-826
             ranges: []
       waste:
-        []
+        - row_id: test_failure_output
+          role: "Test failures and replaced parts"
+          name: "Select product- or treatment-specific waste flows"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record receivers or parts rejected during test and distinguish rework returns from waste sent to treatment. Source basis — per 1 kg net accepted finished receiver output."
+          amount:
+            expression: "Weighed rejected mass minus documented rework returned to production"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_scrap_and_emissions
+              source_ids:
+                - eu-recommendation-2021-2279
+            ranges: []
       elementary:
         []
   - id: packaging
@@ -510,25 +510,7 @@ process_inventory:
                 - eu-recommendation-2021-2279
             ranges: []
       waste:
-        - row_id: packaging_waste_output
-          role: "Packaging-line waste"
-          name: "Select treatment-specific packaging waste flows"
-          flow_type: "waste"
-          property_unit: "Mass / kg"
-          description: "Record offcuts, damaged packaging, and rejected printed materials by treatment destination. Source basis — per 1 kg net finished receiver shipped."
-          amount:
-            expression: "Weighed packaging-line waste allocated to shipped receivers"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_scrap_and_emissions
-              source_ids:
-                - eu-recommendation-2021-2279
-            ranges: []
+        []
       elementary:
         []
     outputs:
@@ -553,7 +535,25 @@ process_inventory:
                 - eu-recommendation-2021-2279
             ranges: []
       waste:
-        []
+        - row_id: packaging_waste_output
+          role: "Packaging-line waste"
+          name: "Select treatment-specific packaging waste flows"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record offcuts, damaged packaging, and rejected printed materials by treatment destination. Source basis — per 1 kg net finished receiver shipped."
+          amount:
+            expression: "Weighed packaging-line waste allocated to shipped receivers"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_scrap_and_emissions
+              source_ids:
+                - eu-recommendation-2021-2279
+            ranges: []
       elementary:
         []
   - id: use_phase_operation
@@ -583,26 +583,7 @@ process_inventory:
                 - eu-recommendation-2021-2279
             ranges: []
       waste:
-        - row_id: spent_battery_output
-          role: "Spent replacement batteries"
-          name: "Select chemistry- and treatment-specific waste battery flows"
-          flow_type: "waste"
-          property_unit: "Mass / kg"
-          description: "Record spent batteries removed during use by chemistry and regional collection or treatment route."
-          amount:
-            expression: "Declared battery mass multiplied by documented replacement count, excluding the original battery counted at receiver end-of-life"
-            value_mode: "calculated_value"
-            specificity: "scenario_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "calculated_from_collection"
-              collection_protocol_id: cp_use_scenario
-              source_ids:
-                - eu-regulation-2023-1542-batteries
-                - eu-recommendation-2021-2279
-            ranges: []
+        []
       elementary:
         []
     outputs:
@@ -627,7 +608,26 @@ process_inventory:
                 - eu-recommendation-2021-2279
             ranges: []
       waste:
-        []
+        - row_id: spent_battery_output
+          role: "Spent replacement batteries"
+          name: "Select chemistry- and treatment-specific waste battery flows"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record spent batteries removed during use by chemistry and regional collection or treatment route."
+          amount:
+            expression: "Declared battery mass multiplied by documented replacement count, excluding the original battery counted at receiver end-of-life"
+            value_mode: "calculated_value"
+            specificity: "scenario_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_use_scenario
+              source_ids:
+                - eu-regulation-2023-1542-batteries
+                - eu-recommendation-2021-2279
+            ranges: []
       elementary:
         []
   - id: end_of_life
@@ -1056,7 +1056,7 @@ data_sources:
     used_for: "Conditional battery identity, replacement, removal, collection, and end-of-life disclosures for applicable markets and dates"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:04cf3437c7a31628a71dae7931840630d30995835055f6837176242ad685edbb"
+  source_sha256: "sha256:98c73e0cdda06f2608d97178b07b9a71cb4d29e6b134e787fcc01493b144cdc2"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7211"
@@ -1107,16 +1107,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32956"
+    - unit_id: "normative_32669"
       family: "allocation"
       span:
         start:
-          offset: 32956
-          line: 583
+          offset: 32669
+          line: 557
           column: 1
         end:
-          offset: 34512
-          line: 593
+          offset: 34225
+          line: 567
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | Shared production, utilities, testing, rework, and waste treatment | Prefer direct metering and subdivision by product family, line, batch, or test station so allocation is avoided. | `eu-recommendation-2021-2279` |\n| `allocation_physical` | Unavoidable shared inputs and outputs | Allocate by a documented causal physical driver such as machine time, test duration, direct energy, accepted unit count, or mass; justify why the driver reflects resource use. | `eu-recommendation-2021-2279` |\n| `allocation_economic_fallback` | Shared operation without a defensible physical driver | Use economic allocation only as a disclosed fallback, state prices and reference period, and report sensitivity for materially affected results. | `eu-recommendation-2021-2279` |\n| `allocation_rework_scrap` | Rework, rejects, and recyclable manufacturing scrap | Attribute rework and rejection burdens to the production that generated them; report scrap mass and treatment separately and do not subtract revenue or recovered mass from input quantities. | `eu-recommendation-2021-2279` |\n| `allocation_end_of_life` | Reuse, recycling, recovery, and disposal | State the selected end-of-life allocation or substitution approach, keep burdens and credits consistent across material streams, and prevent double counting between the product system and recovered-material users. | `eu-recommendation-2021-2279`; `eu-directive-2012-19-weee` |\n\n"
       headings:
@@ -1135,12 +1135,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32956
-              line: 583
+              offset: 32669
+              line: 557
               column: 1
             end:
-              offset: 32996
-              line: 583
+              offset: 32709
+              line: 557
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1155,16 +1155,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47443"
+    - unit_id: "normative_47156"
       family: "validation"
       span:
         start:
-          offset: 47443
-          line: 633
+          offset: 47156
+          line: 607
           column: 1
         end:
-          offset: 50929
-          line: 648
+          offset: 50642
+          line: 622
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_scope` | Product identity | Fail if radio broadcast reception is not a marketed and testable function, CPC 47311 is not applicable, or the product is a motor-vehicle receiver, television receiver, transmitter, telecommunications receiver, part-only item, or pure audio player. |  |\n| `validate_reference_flow` | Reference flow | Fail unless the reference amount is 1 kg net finished receiver mass using Product flow `d85eef63-dec7-4d95-a2b5-546e6cb92224`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg. |  |\n| `validate_configuration` | Required qualifiers | Fail when bands or frequency ranges, modulation or digital systems, form, power topology, loudspeaker, display, clock, recording or playback functions, net mass, manufacturing geography, and reference year are missing; battery, external power supply, and optional modules must be declared present, absent, or not applicable. | `iec-82474-1-2025` |\n| `validate_inventory_completeness` | Production inventory | Fail if PCB or PCBA, enclosure, packaging, factory energy, accepted output, scrap or waste, and direct emissions screening are absent; require actual configuration rows for battery, power supply, loudspeaker, display, clock, and recording or playback modules. | `iec-82474-1-2025`; `eu-recommendation-2021-2279` |\n| `validate_power_modes` | Power testing | Fail if playback or active power and every physically available standby, off, or networked-standby mode lack measured W values and declared test states; do not treat absent modes as measured zero. | `iec-62087-6-2015`; `iec-62301-2026` |\n| `validate_eu_power_claim` | EU regulatory conformity claim | When the dataset makes an EU Regulation 2023/826 conformity claim, validate the applicable product scope, dates, mode definitions, limits, information requirements, and amendments against the regulation version in force for the placed-on-market date; otherwise report this check as not applicable. | `eu-regulation-2023-826` |\n| `validate_mass_balance` | Production processes | Fail when input, output, scrap, waste, stock-change, and emission records cannot be reconciled within a site-defined and disclosed measurement uncertainty; a numerical tolerance shall not be invented by this PCR. | `eu-recommendation-2021-2279` |\n| `validate_use_extension` | Cradle-to-grave dataset | Fail unless service life, mutually exclusive hours by mode, product-specific measured powers, regional electricity, battery replacement assumptions, and sensitivity cases are declared; skip as not applicable for factory-gate-only datasets. | `iec-62087-6-2015`; `iec-62301-2026`; `eu-recommendation-2021-2279` |\n| `validate_end_of_life_extension` | Cradle-to-grave dataset | Fail unless receiver, battery, and packaging routes are separate, route shares reconcile for each stream, regional treatment datasets are identified, and allocation or substitution is disclosed; skip as not applicable for factory-gate-only datasets. | `eu-directive-2012-19-weee`; `eu-regulation-2023-1542-batteries`; `eu-recommendation-2021-2279` |\n| `validate_data_quality` | All datasets | Fail if technological, geographical, temporal, precision, completeness, or consistency evidence is missing, or if a proxy, cut-off, allocation choice, or missing foreground measurement is undisclosed. | `eu-recommendation-2021-2279` |\n\n"
       headings:
@@ -1183,12 +1183,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47443
-              line: 633
+              offset: 47156
+              line: 607
               column: 1
             end:
-              offset: 47465
-              line: 633
+              offset: 47178
+              line: 607
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1272,197 +1272,197 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_32956"
+      unit_id: "normative_32669"
       source_span:
         start:
-          offset: 33069
-          line: 587
+          offset: 32782
+          line: 561
           column: 1
         end:
-          offset: 33307
-          line: 587
+          offset: 33020
+          line: 561
           column: 239
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_32956"
+      unit_id: "normative_32669"
       source_span:
         start:
-          offset: 33308
-          line: 588
+          offset: 33021
+          line: 562
           column: 1
         end:
-          offset: 33583
-          line: 588
+          offset: 33296
+          line: 562
           column: 276
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_economic_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_32956"
+      unit_id: "normative_32669"
       source_span:
         start:
-          offset: 33584
-          line: 589
+          offset: 33297
+          line: 563
           column: 1
         end:
-          offset: 33853
-          line: 589
+          offset: 33566
+          line: 563
           column: 270
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rework_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_32956"
+      unit_id: "normative_32669"
       source_span:
         start:
-          offset: 33854
-          line: 590
+          offset: 33567
+          line: 564
           column: 1
         end:
-          offset: 34161
-          line: 590
+          offset: 33874
+          line: 564
           column: 308
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_end_of_life"
       identity_kind: "explicit"
-      unit_id: "normative_32956"
+      unit_id: "normative_32669"
       source_span:
         start:
-          offset: 34162
-          line: 591
+          offset: 33875
+          line: 565
           column: 1
         end:
-          offset: 34510
-          line: 591
+          offset: 34223
+          line: 565
           column: 349
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_scope"
       identity_kind: "explicit"
-      unit_id: "normative_47443"
+      unit_id: "normative_47156"
       source_span:
         start:
-          offset: 47538
-          line: 637
+          offset: 47251
+          line: 611
           column: 1
         end:
-          offset: 47840
-          line: 637
+          offset: 47553
+          line: 611
           column: 303
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_47443"
+      unit_id: "normative_47156"
       source_span:
         start:
-          offset: 47841
-          line: 638
+          offset: 47554
+          line: 612
           column: 1
         end:
-          offset: 48126
-          line: 638
+          offset: 47839
+          line: 612
           column: 286
     - pointer: "/validation_rules/2"
       rule_id: "validate_configuration"
       identity_kind: "explicit"
-      unit_id: "normative_47443"
+      unit_id: "normative_47156"
       source_span:
         start:
-          offset: 48127
-          line: 639
+          offset: 47840
+          line: 613
           column: 1
         end:
-          offset: 48525
-          line: 639
+          offset: 48238
+          line: 613
           column: 399
     - pointer: "/validation_rules/3"
       rule_id: "validate_inventory_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_47443"
+      unit_id: "normative_47156"
       source_span:
         start:
-          offset: 48526
-          line: 640
+          offset: 48239
+          line: 614
           column: 1
         end:
-          offset: 48900
-          line: 640
+          offset: 48613
+          line: 614
           column: 375
     - pointer: "/validation_rules/4"
       rule_id: "validate_power_modes"
       identity_kind: "explicit"
-      unit_id: "normative_47443"
+      unit_id: "normative_47156"
       source_span:
         start:
-          offset: 48901
-          line: 641
+          offset: 48614
+          line: 615
           column: 1
         end:
-          offset: 49181
-          line: 641
+          offset: 48894
+          line: 615
           column: 281
     - pointer: "/validation_rules/5"
       rule_id: "validate_eu_power_claim"
       identity_kind: "explicit"
-      unit_id: "normative_47443"
+      unit_id: "normative_47156"
       source_span:
         start:
-          offset: 49182
-          line: 642
+          offset: 48895
+          line: 616
           column: 1
         end:
-          offset: 49571
-          line: 642
+          offset: 49284
+          line: 616
           column: 390
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_47443"
+      unit_id: "normative_47156"
       source_span:
         start:
-          offset: 49572
-          line: 643
+          offset: 49285
+          line: 617
           column: 1
         end:
-          offset: 49869
-          line: 643
+          offset: 49582
+          line: 617
           column: 298
     - pointer: "/validation_rules/7"
       rule_id: "validate_use_extension"
       identity_kind: "explicit"
-      unit_id: "normative_47443"
+      unit_id: "normative_47156"
       source_span:
         start:
-          offset: 49870
-          line: 644
+          offset: 49583
+          line: 618
           column: 1
         end:
-          offset: 50236
-          line: 644
+          offset: 49949
+          line: 618
           column: 367
     - pointer: "/validation_rules/8"
       rule_id: "validate_end_of_life_extension"
       identity_kind: "explicit"
-      unit_id: "normative_47443"
+      unit_id: "normative_47156"
       source_span:
         start:
-          offset: 50237
-          line: 645
+          offset: 49950
+          line: 619
           column: 1
         end:
-          offset: 50649
-          line: 645
+          offset: 50362
+          line: 619
           column: 413
     - pointer: "/validation_rules/9"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_47443"
+      unit_id: "normative_47156"
       source_span:
         start:
-          offset: 50650
-          line: 646
+          offset: 50363
+          line: 620
           column: 1
         end:
-          offset: 50927
-          line: 646
+          offset: 50640
+          line: 620
           column: 278
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1491,27 +1491,27 @@ normative_context:
           column: 223
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32956"
+      unit_id: "normative_32669"
       source_span:
         start:
-          offset: 32956
-          line: 583
+          offset: 32669
+          line: 557
           column: 1
         end:
-          offset: 32996
-          line: 583
+          offset: 32709
+          line: 557
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47443"
+      unit_id: "normative_47156"
       source_span:
         start:
-          offset: 47443
-          line: 633
+          offset: 47156
+          line: 607
           column: 1
         end:
-          offset: 47465
-          line: 633
+          offset: 47178
+          line: 607
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1520,5 +1520,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:04cf3437c7a31628a71dae7931840630d30995835055f6837176242ad685edbb"
-  generated_content_sha256: "sha256:0e4158033968cd6f5fc4f8c32bf133e871c3074cbb5d5439a5243bb979f61f11"
+    sha256: "sha256:98c73e0cdda06f2608d97178b07b9a71cb4d29e6b134e787fcc01493b144cdc2"
+  generated_content_sha256: "sha256:94bdf30afffe8ee9fdbdec21d1a4a1478009137a1daa7e65af217540fb07362d"

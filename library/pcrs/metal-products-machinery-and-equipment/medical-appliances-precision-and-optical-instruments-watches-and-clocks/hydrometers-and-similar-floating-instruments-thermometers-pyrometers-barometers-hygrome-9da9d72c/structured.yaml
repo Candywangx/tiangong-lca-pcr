@@ -206,25 +206,7 @@ process_inventory:
               source_ids: []
             ranges: []
       waste:
-        - row_id: component_fabrication_waste
-          role: "Fabrication scrap and hazardous residues"
-          name: "Select the matching Tiangong waste flow for each material and treatment route"
-          flow_type: "waste"
-          property_unit: "Mass / kg"
-          description: "Record metal, glass, polymer, electronic, coating, chemical, and mercury-containing wastes separately by treatment route. Mercury-containing waste shall not be combined with ordinary scrap. Source basis — per kg of accepted components transferred to assembly."
-          amount:
-            expression: "measured transferred waste plus documented inventory change, split by waste type and destination"
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_waste_emission_records
-              source_ids:
-                - minamata-mercury-2024
-            ranges: []
+        []
       elementary:
         []
     outputs:
@@ -248,7 +230,25 @@ process_inventory:
               source_ids: []
             ranges: []
       waste:
-        []
+        - row_id: component_fabrication_waste
+          role: "Fabrication scrap and hazardous residues"
+          name: "Select the matching Tiangong waste flow for each material and treatment route"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record metal, glass, polymer, electronic, coating, chemical, and mercury-containing wastes separately by treatment route. Mercury-containing waste shall not be combined with ordinary scrap. Source basis — per kg of accepted components transferred to assembly."
+          amount:
+            expression: "measured transferred waste plus documented inventory change, split by waste type and destination"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste_emission_records
+              source_ids:
+                - minamata-mercury-2024
+            ranges: []
       elementary:
         - row_id: component_fabrication_emissions
           role: "Reportable fabrication emissions"
@@ -788,7 +788,7 @@ data_sources:
     used_for: "Conditional BOM, restricted-substance, and exemption declarations for electrical/electronic monitoring and control instrument variants"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:321825f463214fa0d05273ae6aa4f99ee91d3b52b16e05f0d753e8163ac328ee"
+  source_sha256: "sha256:c0c4e36acb4805b49a15ada3ac6b1d55ca9556c1f5c4b208057dec26f2185e16"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6472"
@@ -839,16 +839,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28324"
+    - unit_id: "normative_28281"
       family: "allocation"
       span:
         start:
-          offset: 28324
-          line: 483
+          offset: 28281
+          line: 479
           column: 1
         end:
-          offset: 29735
-          line: 492
+          offset: 29692
+          line: 488
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | shared foreground processes and mixed product families | First avoid allocation through process subdivision, separate metering, separate production records, or expansion of the recorded process boundary where justified. | `eu-pef-2021` |\n| `allocation_physical` | remaining shared utilities, equipment time, and consumables | When subdivision is not practicable, use a documented causal physical driver such as machine time, metered energy, processed mass, test duration, or item count only when that driver represents resource use. Do not default to mass for calibration or test activities whose burden is driven by time or test protocol. | `eu-pef-2021` |\n| `allocation_economic` | multifunctional processes without a defensible physical relation | Use economic allocation only when no defensible physical relation is available. Record prices, currency, geography, time basis, and sensitivity to the allocation choice. | `eu-pef-2021` |\n| `allocation_scrap_rework` | scrap, recovered material, and reworked instruments | Report gross material input, internal rework return, externally recovered material output, and treatment separately. Apply one declared recycled-content and end-of-life convention consistently and do not credit internal scrap twice. | `eu-pef-2021` |\n\n"
       headings:
@@ -867,12 +867,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28324
-              line: 483
+              offset: 28281
+              line: 479
               column: 1
             end:
-              offset: 28364
-              line: 483
+              offset: 28321
+              line: 479
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -887,16 +887,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39716"
+    - unit_id: "normative_39673"
       family: "validation"
       span:
         start:
-          offset: 39716
-          line: 528
+          offset: 39673
+          line: 524
           column: 1
         end:
-          offset: 42236
-          line: 541
+          offset: 42193
+          line: 537
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | The product flow UUID shall be `7d4fdf4e-5846-4fc5-b373-e360c312974b`, the reference flow property UUID shall be `93a60a56-a3c8-11da-a746-0800200b9a66`, the unit group UUID shall be `93a60a57-a4c8-11da-a746-0800200c9a66`, and the reference unit shall be kg. |  |\n| `validate_required_qualifiers` | foreground data package | Reject as incomplete any package that omits instrument family, sensing principle, measuring interval, accuracy or error declaration, calibration or verification status, mercury-added status, net mass basis, geography, reporting period, or packaging inclusion status. | `wmo-no-8` |\n| `validate_scope` | product-category identity | Confirm that each included finished product is within the named instrument families. Flag flow/level/general pressure instruments, physical or chemical analysis instruments, medical sphygmomanometers, controllers, and separate parts for manual scope review. | `un-cpc-3-0` |\n| `validate_process_coverage` | process inventory | Require assembly, calibration/testing, and packaging records; require component fabrication/finishing records when those operations occur on site; require upstream datasets for purchased components. | `eu-pef-2021` |\n| `validate_inventory_reconciliation` | foreground totals | Confirm output mass, material balances, energy totals, waste transfers, and allocation totals reconcile to source records. Report unexplained residuals and data gaps; do not force them to zero. | `eu-pef-2021` |\n| `validate_calibration_traceability` | calibration and performance testing | Confirm that claimed metrological traceability is supported by a documented unbroken calibration chain with stated uncertainties and a suitable reference service or documented accepted alternative. | `ilac-p10-2020` |\n| `validate_mercury_status` | mercury-relevant products | Require an explicit mercury-added declaration. If mercury is present, require separate input, contained output, loss, waste, treatment, and jurisdiction/date applicability records; do not interpret this PCR as regulatory authorization. | `minamata-mercury-2024` |\n| `validate_electronic_variant` | electrical or electronic products | Require the electrical/electronic applicability decision, material or supplier declaration, and any relied-on exemption identifier; do not convert substance limits into foreground quantities. | `eu-rohs-2011-65` |\n\n"
       headings:
@@ -915,12 +915,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39716
-              line: 528
+              offset: 39673
+              line: 524
               column: 1
             end:
-              offset: 39738
-              line: 528
+              offset: 39695
+              line: 524
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1004,158 +1004,158 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_28324"
+      unit_id: "normative_28281"
       source_span:
         start:
-          offset: 28437
-          line: 487
+          offset: 28394
+          line: 483
           column: 1
         end:
-          offset: 28697
-          line: 487
+          offset: 28654
+          line: 483
           column: 261
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_28324"
+      unit_id: "normative_28281"
       source_span:
         start:
-          offset: 28698
-          line: 488
+          offset: 28655
+          line: 484
           column: 1
         end:
-          offset: 29117
-          line: 488
+          offset: 29074
+          line: 484
           column: 420
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_economic"
       identity_kind: "explicit"
-      unit_id: "normative_28324"
+      unit_id: "normative_28281"
       source_span:
         start:
-          offset: 29118
-          line: 489
+          offset: 29075
+          line: 485
           column: 1
         end:
-          offset: 29398
-          line: 489
+          offset: 29355
+          line: 485
           column: 281
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_scrap_rework"
       identity_kind: "explicit"
-      unit_id: "normative_28324"
+      unit_id: "normative_28281"
       source_span:
         start:
-          offset: 29399
-          line: 490
+          offset: 29356
+          line: 486
           column: 1
         end:
-          offset: 29733
-          line: 490
+          offset: 29690
+          line: 486
           column: 335
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_39716"
+      unit_id: "normative_39673"
       source_span:
         start:
-          offset: 39811
-          line: 532
+          offset: 39768
+          line: 528
           column: 1
         end:
-          offset: 40124
-          line: 532
+          offset: 40081
+          line: 528
           column: 314
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_39716"
+      unit_id: "normative_39673"
       source_span:
         start:
-          offset: 40125
-          line: 533
+          offset: 40082
+          line: 529
           column: 1
         end:
-          offset: 40467
-          line: 533
+          offset: 40424
+          line: 529
           column: 343
     - pointer: "/validation_rules/2"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_39716"
+      unit_id: "normative_39673"
       source_span:
         start:
-          offset: 40468
-          line: 534
+          offset: 40425
+          line: 530
           column: 1
         end:
-          offset: 40791
-          line: 534
+          offset: 40748
+          line: 530
           column: 324
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_39716"
+      unit_id: "normative_39673"
       source_span:
         start:
-          offset: 40792
-          line: 535
+          offset: 40749
+          line: 531
           column: 1
         end:
-          offset: 41060
-          line: 535
+          offset: 41017
+          line: 531
           column: 269
     - pointer: "/validation_rules/4"
       rule_id: "validate_inventory_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_39716"
+      unit_id: "normative_39673"
       source_span:
         start:
-          offset: 41061
-          line: 536
+          offset: 41018
+          line: 532
           column: 1
         end:
-          offset: 41332
-          line: 536
+          offset: 41289
+          line: 532
           column: 272
     - pointer: "/validation_rules/5"
       rule_id: "validate_calibration_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_39716"
+      unit_id: "normative_39673"
       source_span:
         start:
-          offset: 41333
-          line: 537
+          offset: 41290
+          line: 533
           column: 1
         end:
-          offset: 41628
-          line: 537
+          offset: 41585
+          line: 533
           column: 296
     - pointer: "/validation_rules/6"
       rule_id: "validate_mercury_status"
       identity_kind: "explicit"
-      unit_id: "normative_39716"
+      unit_id: "normative_39673"
       source_span:
         start:
-          offset: 41629
-          line: 538
+          offset: 41586
+          line: 534
           column: 1
         end:
-          offset: 41950
-          line: 538
+          offset: 41907
+          line: 534
           column: 322
     - pointer: "/validation_rules/7"
       rule_id: "validate_electronic_variant"
       identity_kind: "explicit"
-      unit_id: "normative_39716"
+      unit_id: "normative_39673"
       source_span:
         start:
-          offset: 41951
-          line: 539
+          offset: 41908
+          line: 535
           column: 1
         end:
-          offset: 42234
-          line: 539
+          offset: 42191
+          line: 535
           column: 284
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1184,27 +1184,27 @@ normative_context:
           column: 257
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28324"
+      unit_id: "normative_28281"
       source_span:
         start:
-          offset: 28324
-          line: 483
+          offset: 28281
+          line: 479
           column: 1
         end:
-          offset: 28364
-          line: 483
+          offset: 28321
+          line: 479
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39716"
+      unit_id: "normative_39673"
       source_span:
         start:
-          offset: 39716
-          line: 528
+          offset: 39673
+          line: 524
           column: 1
         end:
-          offset: 39738
-          line: 528
+          offset: 39695
+          line: 524
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1213,5 +1213,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:321825f463214fa0d05273ae6aa4f99ee91d3b52b16e05f0d753e8163ac328ee"
-  generated_content_sha256: "sha256:378c176d4a6c712c8858ee4ec0bafadd1ae4a1bc19d4343805c8b063737481b6"
+    sha256: "sha256:c0c4e36acb4805b49a15ada3ac6b1d55ca9556c1f5c4b208057dec26f2185e16"
+  generated_content_sha256: "sha256:a75b61e2b56ec4da73d8c87ba42894f85bd5e38cbbd1a1f75afeb8133ea73b84"

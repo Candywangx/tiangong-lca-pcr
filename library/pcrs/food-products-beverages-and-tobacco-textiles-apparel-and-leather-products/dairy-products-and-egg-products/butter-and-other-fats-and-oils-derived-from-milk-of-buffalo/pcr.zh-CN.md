@@ -129,25 +129,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_energy_and_fuel`
 - 来源：`eu-fdm-bat-2019-2031`
 
-##### 废物流
-
-###### 拒收或泄漏乳品材料（`receipt_dairy_rejects`）
-
-按去向记录拒收批次、泄漏和清线乳品材料，不得与验收投入相抵。
-
-- 选定流：送往所声明回收、处理或处置的水牛乳品拒收物或泄漏物
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按事件和去向称量或由质量平衡计算
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：由采集记录计算（`calculated_from_collection`）
-- 采集协议：`cp_coproduct_waste_mass`
-- 来源：`eu-fdm-bat-2019-2031`
-
-##### 基本流
-
 #### 输出
 
 ##### 产品流
@@ -171,7 +152,20 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-##### 基本流
+###### 拒收或泄漏乳品材料（`receipt_dairy_rejects`）
+
+按去向记录拒收批次、泄漏和清线乳品材料，不得与验收投入相抵。
+
+- 选定流：送往所声明回收、处理或处置的水牛乳品拒收物或泄漏物
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按事件和去向称量或由质量平衡计算
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_coproduct_waste_mass`
+- 来源：`eu-fdm-bat-2019-2031`
 
 ### 过程：脂肪分离与标准化（`fat_separation_standardisation`）
 
@@ -651,6 +645,10 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_direct_emissions_effluent`
 - 来源：`eu-fdm-bat-2019-2031`
 
+#### 输出
+
+##### 废物流
+
 ###### 处理污泥与分离残余物（`treatment_residues`）
 
 按湿基或干基及去向记录废水处理污泥、筛渣、回收脂肪和其他分离残余物。
@@ -665,14 +663,6 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste_mass`
 - 来源：`eu-fdm-bat-2019-2031`
-
-##### 基本流
-
-#### 输出
-
-##### 产品流
-
-##### 废物流
 
 ##### 基本流
 

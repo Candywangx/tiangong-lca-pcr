@@ -60,7 +60,7 @@ status: candidate
 | `linear_density_tex` | 规定线密度的蚕丝纱线和蚕丝钓线 | Linear density | tex | 使用 Tex 制表示和换算线密度；若从纱线卷装测量，应声明调湿和试验程序。 |
 | `electricity_metering` | 每张电力卡片 | Energy | kWh | 记录电力供给电压和供给情景，保留实测 kWh，不得将电力与蒸汽、天然气或其他能源载体合并。 |
 | `steam_metering` | 外供蒸汽 | Mass | kg | 记录外供蒸汽质量、压力、冷凝水回流边界以及仪表或账单依据；换算为能量时应保留实测蒸汽状态和计算输入。 |
-| `fuel_metering` | 气态天然气 | Mass | kg | 保留外购燃料质量和声明的供给状态；原始记录为体积或能量时，应保留实测状态和场址特定换算因子。 |
+| `fuel_metering` | 气态天然气 | 体积 | m3 | 保留原始仪表或账单记录及交接条件。质量按实测密度换算。能量按供应商给出的每立方米能量值换算，热值和体积基准须一致。 |
 | `chemical_active_mass` | 碳酸钠和乙酸 | Mass | kg | 根据供应商浓度和批次领料记录，分别报告每种化学品的产品质量或活性物质当量质量；不得合并化学品。 |
 
 ## 5. 系统边界
@@ -467,9 +467,9 @@ status: candidate
 
 原始记录基准　每 1 kg 净干烧毛绢纺丝产出。
 
-- 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：分配至烧毛线和生产批次的实测或开票燃料质量
+- 选定流：天然气，气态 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：采用声明交接条件下的管道天然气计量体积。若按质量采集，将质量（kg）除以同温度、绝对压力和组成下的实测气体密度（kg/m3）。按烧毛生产线和批次归集用量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -714,7 +714,7 @@ status: candidate
 | `cp_spinning_batch_records` | `spun_silk_spinning` | 脱胶纤维、绢纺丝和丝绸废料质量 | 称重单和批次记录 | batch_id; row_id; gross_mass; tare_mass; moisture_or_conditioning_basis; accepted_output_mass; discarded_mass | 经校准衡器关联纺纱和去向记录。按 row_id 和批次求和；扣除皮重；使用 `calc_normalize_reference` 归一化 | kg | 每批 | 有代表性的连续 12 个月，或声明的较短期间全部批次 | 所有纳入的纺纱线 | 每 1 kg 参考流 | 校准、批次谱系、质量放行和废物转移记录 |
 | `cp_spinning_electricity_meter` | `spun_silk_spinning` | 中压电网供电 | 区间电表或分表 | meter_id; voltage; supplier; interval_start; interval_end; opening_kwh; closing_kwh; excluded_load_kwh | 校准电表；扣除有据非路线负荷。汇总路线 kWh；共享实测负荷按披露驱动因子分配 | kWh | 每区间并每月核对 | 与纺纱批次相同期间 | 所有纳入的纺纱设备 | 每 1 kg 参考流 | 电表校准、账单和分配工作表 |
 | `cp_gassing_batch_records` | `spun_silk_gassing` | 纱线投入、纱线产出和捕集丝绸废料 | 称重单和批次记录 | batch_id; row_id; gross_mass; tare_mass; conditioning_basis; accepted_output_mass; captured_waste_mass | 经校准衡器关联烧毛和去向记录。每个 row 单独求和，并使用 `calc_normalize_reference` 归一化 | kg | 每批 | 声明期间全部烧毛批次 | 所有纳入的烧毛线 | 每 1 kg 参考流 | 校准、批次谱系、质量放行和废物转移记录 |
-| `cp_gassing_gas_meter` | `spun_silk_gassing` | 气态天然气 | 燃气表或账单 | meter_id; raw_volume_or_mass; temperature; pressure; conversion_factor; assigned_batch; supplier | 校准仪表或含场址特定换算的供应商记录。用保留的实测状态将原始记录换算为 kg；共享用量按披露驱动因子分配 | kg | 每区间并每月核对 | 与烧毛批次相同期间 | 所有纳入的烧毛燃烧器 | 每 1 kg 参考流 | 仪表校准、燃气账单和换算工作表 |
+| `cp_gassing_gas_meter` | `spun_silk_gassing` | 气态天然气 | 燃气表或账单 | meter_id; raw_quantity; raw_unit; handover_temperature; absolute_pressure; gas_composition; measured_density; conversion_factor; assigned_batch; supplier | 采用校准仪表或供应商记录。按声明条件换算为 m3 一次，再按有据可查的分配依据分摊共用量。 | m3, kg, kg/m3, MJ, MJ/m3 | 每区间并每月核对 | 与烧毛批次相同期间 | 所有纳入的烧毛燃烧器 | 每 1 kg 参考流 | 仪表校准、燃气账单和换算工作表 |
 | `cp_gassing_electricity_meter` | `spun_silk_gassing` | 中压电网供电 | 区间电表或分表 | meter_id; voltage; supplier; opening_kwh; closing_kwh; excluded_load_kwh | 校准电表；扣除有据非路线负荷。汇总路线 kWh；共享实测负荷按披露驱动因子分配 | kWh | 每区间并每月核对 | 与烧毛批次相同期间 | 烧毛驱动、控制和归属抽风设备 | 每 1 kg 参考流 | 电表校准、账单和分配工作表 |
 | `cp_gassing_air_monitoring` | `spun_silk_gassing` | 一氧化碳和细颗粒物排放 | 烟道或工作区排风监测及运行日志 | sampling_point; pollutant; concentration; gas_flow; duration; abatement_state; batch_id; detection_limit | 在纳入减排设施下游使用经认可或有记录的场址方法。由实测浓度、流量和时长计算排放质量；报告低于检出限的处理 | kg | 有代表性运行监测及实质变更后 | 覆盖声明期间正常、启动和停机状态 | 每个纳入的烧毛排气口 | 每 1 kg 参考流 | 方法、校准、检出限、实验室报告和运行日志 |
 | `cp_gut_batch_records` | `silkworm_gut_forming` | 丝腺、钓线产品、组织废物和废酸浴 | 衡器、浴液和批次记录 | batch_id; row_id; gross_mass; tare_mass; acid_bath_mass_or_volume; density; product_dry_mass; tissue_wet_mass; destination | 校准衡器和批次/去向记录。每个 row 单独求和；保留湿/干基；使用 `calc_normalize_reference` 归一化 | kg | 每批 | 声明生产期间全部批次 | 所有纳入的钓线成形工位 | 每 1 kg 参考流 | 校准、批次谱系、产品质量和废物转移记录 |

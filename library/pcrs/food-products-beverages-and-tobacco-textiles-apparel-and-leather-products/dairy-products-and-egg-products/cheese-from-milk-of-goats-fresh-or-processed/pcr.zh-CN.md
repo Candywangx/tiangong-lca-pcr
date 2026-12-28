@@ -2315,6 +2315,20 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 
+###### 供回收的松散新铝箔边角料（`aluminium_foil_packaging_scrap_recovery`）
+
+按交接去向拆分，每一部分只计一次。
+
+- 选定流：新铝废料 松散态 `0f5a6a98-22cc-4549-af43-6ed44014e5de`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：称量被接收为再生原料的洁净松散新铝箔边角料，保留 kg 记录，排除复合或受污染废料。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_byproduct_and_waste`
+
 ##### 废物流
 
 ###### 聚乙烯薄膜包装废料 (`polyethylene_film_packaging_scrap`)
@@ -2361,27 +2375,21 @@ sync_with: pcr.en-US.md
   - 基准类型：参考流（`reference_flow`）
   - 证据类型：根据采集计算（`calculated_from_collection`）
 
-###### 铝箔包装废料 (`aluminium_foil_packaging_scrap`)
+###### 送处理的铝箔包装废料（`aluminium_foil_packaging_scrap`）
 
-仅当声明路线、配方、包装配置、废物去向或实测排放中存在 Aluminium scrap, new, loose 时适用；其数量须与相邻卡片逐项分开。
+按交接去向拆分，每一部分只计一次。
 
-- 选定流：新铝废料 松散态 `0f5a6a98-22cc-4549-af43-6ed44014e5de`
-- 流属性/单位：Mass / kg
-- 数量规则：按材料和去向计量废品
+场址与包装观测废品包络（QA 校验（`qa_guardrail`））仅用于整组核对，范围为 根据可比包装记录计算的归一化废品量最小值 至 根据可比包装记录计算的归一化废品量最大值 kg/kg net saleable cheese。适用基准为同一包装配置和废品身份（参考流（`reference_flow`）），依据为根据采集计算（`calculated_from_collection`）。不同量纲分开核对，不得将整组范围重复套用于单项。
+
+- 选定流：送处理的铝箔包装废料
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按材料和处理路线称量实际丢弃的铝箔，扣除作为产品交付的边角料。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_byproduct_and_waste`
-- 数量范围：场址与包装观测废品包络
-  - 范围角色：QA 校验（`qa_guardrail`）
-  - 下限：根据可比包装记录计算的归一化废品量最小值
-  - 上限：根据可比包装记录计算的归一化废品量最大值
-  - 单位：kg/kg net saleable cheese
-  - 基准：同一包装配置和废品身份
-  - 基准类型：参考流（`reference_flow`）
-  - 证据类型：根据采集计算（`calculated_from_collection`）
 
 ###### 瓦楞纸箱包装废物 (`corrugated_box_packaging_waste`)
 

@@ -2315,6 +2315,20 @@ Output measurement — 1 kg net saleable cheese on the declared brine convention
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
+###### New loose aluminium foil offcuts for recovery (`aluminium_foil_packaging_scrap_recovery`)
+
+Separate destinations at handover. Count each fraction once.
+
+- Selected flow: Aluminium scrap, new, loose `0f5a6a98-22cc-4549-af43-6ed44014e5de`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh clean new loose foil offcuts accepted as a secondary product. Keep kg records and exclude composite or contaminated rejects.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_byproduct_and_waste`
+
 ##### Waste flows
 
 ###### Polyethylene-film packaging scrap (`polyethylene_film_packaging_scrap`)
@@ -2361,27 +2375,21 @@ Applicable only when Polypropylene Wastes is present in the declared route, form
   - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
-###### Aluminium-foil packaging scrap (`aluminium_foil_packaging_scrap`)
+###### Aluminium foil packaging rejects for treatment (`aluminium_foil_packaging_scrap`)
 
-Applicable only when Aluminium scrap, new, loose is present in the declared route, formulation, package configuration, waste disposition, or measured discharge; keep its amount separate from every adjacent card.
+Separate destinations at handover. Count each fraction once.
 
-- Selected flow: Aluminium scrap, new, loose `0f5a6a98-22cc-4549-af43-6ed44014e5de`
-- Flow property / unit: Mass / kg
-- Amount rule: Measured rejects by material and disposition
+Site-and-package observed reject envelope (QA guardrail (`qa_guardrail`)) applies to the group only. Check minimum normalized reject amount calculated from comparable packing records to maximum normalized reject amount calculated from comparable packing records kg/kg net saleable cheese on the following basis — same package configuration and reject identity (Reference flow (`reference_flow`)). Evidence comes from Calculated from collection (`calculated_from_collection`). Keep unlike units separate and do not assign the group range to each exchange.
+
+- Selected flow: Aluminium foil packaging rejects for treatment
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh actual discarded foil by material and treatment route, excluding offcuts transferred as a product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_byproduct_and_waste`
-- Range: Site-and-package observed reject envelope
-  - Range role: QA guardrail (`qa_guardrail`)
-  - Lower: minimum normalized reject amount calculated from comparable packing records
-  - Upper: maximum normalized reject amount calculated from comparable packing records
-  - Unit: kg/kg net saleable cheese
-  - Basis: same package configuration and reject identity
-  - Basis kind: Reference flow (`reference_flow`)
-  - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
 ###### Corrugated-box packaging waste (`corrugated_box_packaging_waste`)
 
