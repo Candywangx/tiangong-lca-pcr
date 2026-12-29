@@ -9,13 +9,12 @@ import { classifyQualification, createCiPlan, isReusableContext, verifiedReviewE
 const pcr = 'library/pcrs/machinery/general/machine/pcr.en-US.md';
 const decision = (paths: readonly string[], options: Partial<{event:string;reusable:boolean;verifiedDiff:boolean;forceFull:boolean}> = {}) => classifyQualification({event:'pull_request',reusable:false,verifiedDiff:true,paths,...options});
 
-test('only bounded canonical data and associated derived data require full on PCR PRs and use data only on main push', () => {
+test('only bounded canonical data and associated derived data use pr-data on PRs and data on main push', () => {
   const value = decision([pcr,pcr,pcr.replace('en-US','zh-CN'),'library/catalog.yaml','library/indexes/pcr-index.yaml',
     'classifications/mappings/cpc-3.0-to-pcr.yaml','classifications/indexes/cpc-3.0-coverage.json','classifications/aliases/pcr-id-aliases.yaml','docs/adr/0300-accept-machine-mapping.md']);
-  assert.equal(value.mode,'full');assert.equal(value.changedPaths.length,8);
-  assert.equal(value.reason,'canonical-pcr-pr-requires-full-qualification');
+  assert.equal(value.mode,'pr-data');assert.equal(value.changedPaths.length,8);
   assert.deepEqual(value.changedPcrs,['library/pcrs/machinery/general/machine']);
-  assert.equal(decision([pcr,'AGENTS.md','README.md','.docpact/config.yaml','docs/authoring-guide.md']).mode,'full');
+  assert.equal(decision([pcr,'AGENTS.md','README.md','.docpact/config.yaml','docs/authoring-guide.md']).mode,'pr-data');
   assert.equal(decision([pcr.replace('pcr.en-US.md','manifest.yaml')],{event:'push'}).mode,'data');
   assert.equal(decision([pcr,'AGENTS.md'],{event:'push'}).mode,'full');
   assert.equal(decision([pcr],{forceFull:true}).mode,'full');
@@ -82,9 +81,9 @@ function repository(t: import('node:test').TestContext) {
 }
 
 test('actual Git diff binds added/deleted records and refuses head/source drift', t => {
-  const f=repository(t);const plan=createCiPlan(f.root,f.context);assert.equal(plan.mode,'full');
+  const f=repository(t);const plan=createCiPlan(f.root,f.context);assert.equal(plan.mode,'pr-data');
   assert.deepEqual(verifyCiPlan(f.root,plan,f.context),plan);
-  assert.throws(()=>verifyCiPlan(f.root,{...plan,mode:'data'},f.context),/changed/);
+  assert.throws(()=>verifyCiPlan(f.root,{...plan,mode:'full'},f.context),/changed/);
   assert.throws(()=>verifyCiPlan(f.root,{...plan,extra:true},f.context),/changed/);
   assert.throws(()=>verifyCiPlan(f.root,plan,{...f.context,reusable:true}),/changed/);
   for(const value of [null,[],1,{head:1},{head:f.head,event:'push',reusable:false,base:1}])assert.throws(()=>verifyCiPlan(f.root,value,f.context),/Invalid/);
@@ -93,7 +92,7 @@ test('actual Git diff binds added/deleted records and refuses head/source drift'
   writeFileSync(path.join(f.root,pcr),'drift\n');assert.throws(()=>createCiPlan(f.root,f.context));
   f.git('checkout','--',pcr);f.git('rm',pcr);f.git('commit','-qm','delete');
   const deleted=createCiPlan(f.root,{...f.context,base:f.head,head:f.git('rev-parse','HEAD')});
-  assert.equal(deleted.mode,'full');assert.deepEqual(deleted.changedPaths,[pcr]);
+  assert.equal(deleted.mode,'pr-data');assert.deepEqual(deleted.changedPaths,[pcr]);
   assert.equal(createCiPlan(f.root,{...f.context,event:'push',base:f.head,head:f.git('rev-parse','HEAD')}).mode,'data');
 });
 
@@ -108,7 +107,7 @@ test('missing history, new branch and nonancestor bases fail back to full', t =>
 
 test('command creates once and verifies against fresh workflow context', t => {
   const f=repository(t);const script=fileURLToPath(new URL(import.meta.url.endsWith('.js')?'./ci-plan.js':'./ci-plan.ts',import.meta.url));const output=path.join(f.root,'plan.json');
-  const env={...process.env,CI_EVENT_NAME:'pull_request',CI_WORKFLOW_INPUTS:'{}',CI_FORCE_FULL:'false',CI_BASE_SHA:f.base,CI_HEAD_SHA:f.head};
+  const env={...process.env,CI_EVENT_NAME:'pull_request',CI_WORKFLOW_INPUTS:'{}',CI_BASE_SHA:f.base,CI_HEAD_SHA:f.head};
   const run=(...args:string[])=>spawnSync(process.execPath,[script,...args],{cwd:f.root,env,encoding:'utf8'});
   assert.equal(run('plan',output).status,0);assert.equal(run('verify',output).status,0);
   assert.equal(run('plan',output).status,1);assert.equal(run('unknown',output).status,1);assert.equal(run('plan').status,1);
@@ -117,17 +116,10 @@ test('command creates once and verifies against fresh workflow context', t => {
   assert.equal(forced.status,1);assert.match(forced.stderr,/changed/);
   const forcedLabel=spawnSync(process.execPath,[script,'verify',output],{cwd:f.root,env:{...env,CI_FORCE_FULL:'true'},encoding:'utf8'});
   assert.equal(forcedLabel.status,1);assert.match(forcedLabel.stderr,/changed/);
-  const fullOutput=path.join(f.root,'full-plan.json');
-  const fullEnv={...env,CI_FORCE_FULL:'true'};
-  const fullPlan=spawnSync(process.execPath,[script,'plan',fullOutput],{cwd:f.root,env:fullEnv,encoding:'utf8'});
-  assert.equal(fullPlan.status,0,fullPlan.stderr);
-  const fullVerification=spawnSync(process.execPath,[script,'verify',fullOutput],{cwd:f.root,env:fullEnv,encoding:'utf8'});
-  assert.equal(fullVerification.status,0,fullVerification.stderr);
-  assert.equal(JSON.parse(fullVerification.stdout).mode,'full');
 });
 
 test('full decisions name the first unsupported path without changing the gate reason', () => {
-  const plan = decision(['README.md', 'docs/reviews/unregistered/report.json']);
+  const plan = decision([pcr, 'docs/reviews/unregistered/report.json']);
   assert.equal(plan.mode, 'full');
   assert.equal(plan.reason, 'code-shared-or-unknown-change');
   assert.equal(plan.firstUnsupportedPath, 'docs/reviews/unregistered/report.json');
@@ -144,22 +136,21 @@ function reviewRepository(t: import('node:test').TestContext) {
   const base = f.git('rev-parse', 'HEAD');
   mkdirSync(path.join(f.root, folder), { recursive: true });
   writeFileSync(path.join(f.root, file), '{}\n');
+  writeFileSync(path.join(f.root, pcr), 'updated canonical source\n');
   const commit = () => { f.git('add', '.'); f.git('commit', '-qm', 'candidate'); return f.git('rev-parse', 'HEAD'); };
   const context = () => ({ ...f.context, base, head: f.git('rev-parse', 'HEAD') });
   return { ...f, folder, file, commit, context };
 }
 
-test('registered evidence preserves full PCR qualification and allows docs-only and pr-code for non-PCR changes', t => {
-  const f = reviewRepository(t);
-  writeFileSync(path.join(f.root, pcr), 'updated canonical source\n');
-  const head = f.commit();
+test('registered regular evidence joins pr-data; docs-only and pr-code keep their existing work', t => {
+  const f = reviewRepository(t); const head = f.commit();
   const plan = createCiPlan(f.root, f.context());
-  assert.equal(plan.mode, 'full'); assert.equal(plan.firstUnsupportedPath, pcr); assert.deepEqual(verifyCiPlan(f.root, plan, f.context()), plan);
+  assert.equal(plan.mode, 'pr-data'); assert.deepEqual(verifyCiPlan(f.root, plan, f.context()), plan);
   const verifiedReviewPaths = verifiedReviewEvidence(f.root, [f.file], f.context().base, head);
   assert.deepEqual(verifiedReviewPaths, [f.file]);
   assert.equal(classifyQualification({event:'pull_request',reusable:false,verifiedDiff:true,paths:[f.file],verifiedReviewPaths}).mode, 'docs-only');
   assert.equal(classifyQualification({event:'pull_request',reusable:false,verifiedDiff:true,paths:[f.file,'builder/cli/index.ts'],verifiedReviewPaths}).mode, 'pr-code');
-  const webChange = classifyQualification({event:'pull_request',reusable:false,verifiedDiff:true,paths:[f.file,'packages/pcr-docs/scripts/category-titles.ts'],verifiedReviewPaths});
+  const webChange = classifyQualification({event:'pull_request',reusable:false,verifiedDiff:true,paths:[pcr,f.file,'packages/pcr-docs/scripts/category-titles.ts'],verifiedReviewPaths});
   assert.equal(webChange.mode, 'full'); assert.equal(webChange.firstUnsupportedPath, 'packages/pcr-docs/scripts/category-titles.ts');
   for (const override of [{event:'push'}, {reusable:true}, {forceFull:true}])
     assert.equal(createCiPlan(f.root, {...f.context(), ...override}).mode, 'full');

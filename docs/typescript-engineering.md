@@ -21,9 +21,9 @@ checkPaths:
   - tests/agent/**
   - scripts/engineering/**
   - .github/workflows/**
-lastReviewedAt: 2026-12-27
-lastReviewedCommit: ce7088619400270021b2482e54b71d22b3cbcd6e
-lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. Fork review history: Reviewed the chat-controller batch replacement, strict machine receipts, independent seven-dimension factual review, clean Git integration and standalone Viewer decoupling. Historical Goal evidence is retained; production publication and scientific approval remain separate. Reviewed fork PR #46 compiled-engineering schema closure: all 12 registered Builder schemas are staged in registry order with exact-byte preservation, and the regression checks the authored registry even when running emitted tests. Runtime/source contracts and PCR content are unchanged. Reviewed the user-authorized Candywangx rollback of pr-data: canonical PCR PRs require full pre-merge qualification, main-push data and non-PCR reduced lanes remain, and CI fixtures isolate forced-full context. Search warnings, PCR identities and publication boundaries are unchanged. Reviewed the CPC 99000 accepted-resolution tests and the 92200 known-unmapped agent fixture. Existing TypeScript suites cover the changed source paths. PCR #237 reviewed explicit inert-evidence registration, exact-source mode/reference guards and full-decision diagnostics; retained complete source/product gates. Exploratory performance evidence does not qualify a source or publication. Scientific/publication status and root integration remain separate. PCR #238: reviewed aged site-tool/type maintenance and bounded failed-search diagnostics; primary failures, exact source/seal identities, original acceptance deadlines, complete required qualification, raw originals and methodology/publication authority remain unchanged. The fork retains full qualification for every canonical PCR pull request. PCR #261: reviewed Playwright 1.66.0 and @types/node 24.19.5 qualification-tools upgrade (QUALIFIED_PLAYWRIGHT_VERSION updated in scripts/engineering/site-browser.ts); governance and v0.4.18 release contracts remain unchanged. PCR #265: Reviewed fail-closed opt-in darwin-arm64 CI_LOCAL_PLATFORMS routing in validate.yml; TypeScript engineering gates remain unchanged."
+lastReviewedAt: 2026-12-28
+lastReviewedCommit: 8a3b53e5e2eb8be1b9fc3a34b81770c779d76085
+lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. Fork review history: Reviewed the chat-controller batch replacement, strict machine receipts, independent seven-dimension factual review, clean Git integration and standalone Viewer decoupling. Historical Goal evidence is retained; production publication and scientific approval remain separate. Reviewed fork PR #46 compiled-engineering schema closure: all 12 registered Builder schemas are staged in registry order with exact-byte preservation, and the regression checks the authored registry even when running emitted tests. Runtime/source contracts and PCR content are unchanged. The earlier Candywangx rollback of pr-data required full pre-merge qualification for PCR PRs and retained the main-push data and non-PCR lanes. Search warnings, PCR identities and publication boundaries are unchanged. Reviewed the CPC 99000 accepted-resolution tests and the 92200 known-unmapped agent fixture. Existing TypeScript suites cover the changed source paths. PCR #237 reviewed explicit inert-evidence registration, exact-source mode/reference guards and full-decision diagnostics; retained complete source/product gates. Exploratory performance evidence does not qualify a source or publication. Scientific/publication status and root integration remain separate. PCR #238: reviewed aged site-tool/type maintenance and bounded failed-search diagnostics; primary failures, exact source/seal identities, original acceptance deadlines, complete required qualification, raw originals and methodology/publication authority remain unchanged. The fork then required full qualification for every canonical PCR pull request. PCR #261: reviewed Playwright 1.66.0 and @types/node 24.19.5 qualification-tools upgrade (QUALIFIED_PLAYWRIGHT_VERSION updated in scripts/engineering/site-browser.ts); governance and v0.4.18 release contracts remain unchanged. PCR #265: Reviewed fail-closed opt-in darwin-arm64 CI_LOCAL_PLATFORMS routing in validate.yml; TypeScript engineering gates remain unchanged. Reviewed upstream validation jobs, PCR lane selection, test partitions and the runner recovery exception."
 related:
   - repository-coding-guidelines.md
   - offline-distribution.md
@@ -319,13 +319,20 @@ supported associated catalog/material index, CPC 3.0 mapping/coverage, alias
 registry and `docs/adr/NNNN-<slug>.md` decision evidence. An ADR-only or derived-only
 change selects full mode.
 
-In the Candywangx fork, every PR that changes a canonical PCR current file selects `full`, including new records, scaffold upgrades, revisions of current candidates and deletions. Associated ADRs, mappings, indexes or governance files do not reduce that qualification. The `pr-data` fast lane is withdrawn: complete tests, whole-site construction, sealed distribution and browser verification must run before a PCR PR merges. The `ci:full` label remains an override for other PRs.
+For a proven pull request diff, `pr-data` requires at least one changed current PCR file.
+It accepts the same paths as `data`, plus the governance files listed under `docs-only`
+and verified review evidence described below. The `contracts` job runs runtime,
+migration and type checks, whole-library lint, changed-record verification and
+incremental web generation and verification. The `validate` gate requires successful
+`plan` and `contracts` results and exactly eight skipped job groups. Full code
+coverage is unmeasured. Changes mixing PCRs and code require `full`. The `ci:full`
+label requests full qualification when the workflow plans a run.
 
 For `pull_request` events without canonical PCR changes (never `push` to `main`, `workflow_call`, or PRs labeled `ci:full`), two fail-closed reduced lanes remain:
 - `docs-only`: strictly top-level repository docs/governance files (`AGENTS.md`, `README.md`, `.docpact/config.yaml`, `docs/<name>.md`) run `plan`, `contracts` (runtime, migration, strict typechecks), and `validate`.
-- `pr-code`: strictly non-web, non-release code/test paths (`builder/cli/**`, `builder/batch/**`, `builder/lib/**` excluding `pcr-document-history.ts`, `packages/tiangong-pcr-cli/**`, `packages/pcr-viewer/**`, `skills/**`, `tests/**`, optionally alongside `docs-only` files) run `plan`, full `contracts`, all eight `test-shards`, and `validate`.
+- `pr-code`: strictly non-web, non-release code/test paths (`builder/cli/**`, `builder/goal-harness/**`, `builder/lib/**` excluding `pcr-document-history.ts`, `packages/tiangong-pcr-cli/**`, `packages/pcr-viewer/**`, `skills/**`, `tests/**`, optionally alongside `docs-only` files) run `plan`, full `contracts`, all eight `test-shards`, and `validate`.
 
-Reviewed inert evidence can accompany both non-PCR PR lanes. The owned
+Reviewed inert evidence can accompany `pr-data`, `docs-only` and `pr-code`. The owned
 `config/ci-review-evidence.json` registry contains explicit `docs/reviews/<directory>/`
 roots. Register a root only after reviewing its consumers: evidence is never a
 build, runtime, configuration or test input. Registration changes themselves
@@ -419,13 +426,23 @@ no executed steps. Capacity notices alone, ordinary cancellations, mixed executi
 failures and unknown evidence do not qualify. The failed `validate` aggregate is
 derivative evidence and cannot itself justify a retry.
 
-The controller rechecks the current open PR/source or default-branch head and
-latest attempt, rejects newer competing runs, then requests a **complete** rerun.
-At most attempts 1 and 2 can request another attempt (three total, including manual
-reruns). Per-run concurrency serializes recovery; API/evidence failures stop it.
-The run summary records the decision, attempt and affected job IDs. Original failed
-attempts remain visible and no receipts are reused. Publication workflows are
-excluded and retain their separate retry contract.
+The controller rechecks the current open PR or default-branch head, the latest
+attempt and competing runs. It can retry runner allocation for `contracts`,
+`offline-distribution`, `provider-importer`, `sealed-distribution`, `sealed-web`
+and `validate`. A single affected job is retried by ID, including a confirmed
+allocation failure reported as cancelled. For multiple jobs the controller
+requests GitHub's failed-jobs rerun. GitHub also reruns dependent jobs.
+
+If any affected job requires a complete attempt or is unknown, recovery stops
+with `complete-attempt-required`. The controller never requests a whole-workflow
+rerun. A fresh full qualification must still collect all required shard and
+coverage evidence together. The original attempts stay visible.
+
+Only attempts 1 through 3 can request a retry. The initial run and up to three
+retries share a four-attempt budget that includes manual reruns.
+Per-run concurrency serializes recovery. API or evidence errors stop it. The run
+summary records the decision, attempt and affected job IDs. Publication workflows
+retain their separate retry contract.
 
 The privileged observer checks out only its default-branch commit and installs no
 repository dependencies. It never executes PR code or consumes PR artifacts or
@@ -549,9 +566,9 @@ the exact extracted production web artifact.
 ## Builder and batch runtime
 
 Builder implementations, entrypoints, fixtures and tests use strict TypeScript. The former Goal runtime,
-model trial, synthetic replay and Viewer publication workers are retired. `builder/batch/` and its CLI are
-partitioned into the existing `harness` CI shard to retain the eight-shard qualification receipt contract;
-the reusable integrator, machine/factual checks and their tests remain in the Builder shard. There is no
+model trial, synthetic replay and Viewer publication workers are retired. The upstream partition assigns
+batch and CLI tests to the `builder` shard. The `harness` shard records an empty receipt when the checkout
+contains no matching Goal tests. Changes under `builder/batch/` select full qualification. There is no
 automatic scheduler or runtime overlay. Frozen historical reports are evidence, not executable current contracts.
 
 ## Site and release runtime cutover

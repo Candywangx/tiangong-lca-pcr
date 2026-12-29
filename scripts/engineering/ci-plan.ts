@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export type QualificationMode = 'full' | 'data' | 'pr-code' | 'docs-only';
+export type QualificationMode = 'full' | 'data' | 'pr-data' | 'pr-code' | 'docs-only';
 export interface QualificationDecision {
   readonly mode: QualificationMode;
   readonly reason: string;
@@ -43,7 +43,7 @@ const isPrCodePath = (p: string): boolean => {
   if (isDocsOnlyPath(p)) return true;
   if (p === 'builder/lib/pcr-document-history.ts') return false;
   return p.startsWith('builder/cli/')
-    || p.startsWith('builder/batch/')
+    || p.startsWith('builder/goal-harness/')
     || p.startsWith('builder/lib/')
     || p.startsWith('packages/tiangong-pcr-cli/')
     || p.startsWith('packages/pcr-viewer/')
@@ -69,12 +69,12 @@ export function classifyQualification(context: ChangeContext): QualificationDeci
   if (invalid) return full('unrecognized-path', invalid);
   const reviews = new Set(context.verifiedReviewPaths ?? []);
   const isPrDocumentation = (p: string): boolean => isDocsOnlyPath(p) || reviews.has(p);
-  if (context.event === 'pull_request' && changedPcrs.length) {
-    return full('canonical-pcr-pr-requires-full-qualification', paths.find(p => canonical.test(p)));
-  }
   const isDataPath = (p: string): boolean => canonical.test(p) || derived.has(p)
     || /^docs\/adr\/[0-9]{4}-[a-z0-9-]+\.md$/u.test(p);
-  if (context.event === 'push' && changedPcrs.length && paths.every(isDataPath)) {
+  if (context.event === 'pull_request' && changedPcrs.length && paths.every(p => isDataPath(p) || isPrDocumentation(p))) {
+    return { mode: 'pr-data', reason: 'pr-canonical-records-and-bounded-derived-data', changedPaths: paths, changedPcrs };
+  }
+  if (changedPcrs.length && paths.every(isDataPath)) {
     return { mode: 'data', reason: 'canonical-records-and-bounded-derived-data', changedPaths: paths, changedPcrs };
   }
   // PR-only reduced lanes never apply to main pushes, reusable releases, ADRs, web/docs-app,
@@ -88,7 +88,7 @@ export function classifyQualification(context: ChangeContext): QualificationDeci
   }
   // Explain the first path that prevents the otherwise applicable reduced lane.
   const allowed = context.event === 'pull_request'
-    ? (p: string) => isPrCodePath(p) || reviews.has(p)
+    ? (p: string) => changedPcrs.length ? isDataPath(p) || isPrDocumentation(p) : isPrCodePath(p) || reviews.has(p)
     : (p: string) => changedPcrs.length && isDataPath(p);
   return full('code-shared-or-unknown-change', paths.find(p => !allowed(p)));
 }

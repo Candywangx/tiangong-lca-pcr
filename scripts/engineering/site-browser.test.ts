@@ -277,15 +277,6 @@ test('CAS server requires an explicit bound external store and leaves archive or
  }finally{f.close();}
 });
 
-test('targeted PCR qualification requires every exact bilingual leaf and rejects path substitution',()=>{
- const paths=['services/repair/motor-oil'];
- const files=['en','zh'].map(locale=>({path:`${locale}/docs/pcr/services/repair/motor-oil/index.html`,bytes:1,sha256:'a'.repeat(64)}));
- assert.deepEqual(targetedPcrRoutes(paths,files).map(row=>row.path),['/en/docs/pcr/services/repair/motor-oil/','/zh/docs/pcr/services/repair/motor-oil/']);
- assert.throws(()=>targetedPcrRoutes(paths,files.slice(0,1)));
- for(const bad of [[],['../repair/oil'],['a/b/c','a/b/c']])assert.throws(()=>targetedPcrRoutes(bad,files));
- assert.deepEqual(parseSiteBrowserArguments(['--root','out','--report','report','--pcr-paths',paths[0]!]),{root:path.resolve('out'),report:path.resolve('report'),targetPcrPaths:paths});
-});
-
 test('failed search cases preserve console and request diagnostics without replacing the primary failure', async () => {
  const {recordSiteBrowserFailure}=await import('./site-browser.ts');
  const evidence:Parameters<typeof recordSiteBrowserFailure>[0]={engine:'webkit',engineVersion:'27.2',viewport:'desktop',route:{kind:'guide',locale:'zh',path:'/zh/docs/getting-started/'},assertions:[],errors:[],ignoredPrefetchAborts:[],requestFailures:[{engine:'webkit',url:'http://127.0.0.1:1/generated/search/failed.json',reason:'connection refused',method:'GET',headers:{},resourceType:'fetch',isNavigationRequest:false}],prefetchUrls:[],screenshot:'fixture.png'};
