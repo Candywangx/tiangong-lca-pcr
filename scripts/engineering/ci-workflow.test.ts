@@ -74,6 +74,21 @@ test('full-lane tests are complete, isolated, receipt-bound and include uninstru
  assert.match(docs,/if \[ "\$\{\{ needs.plan.outputs.mode \}\}" = full \]/u);assert.match(docs,/--selection documentation -- npm --prefix packages\/pcr-docs run build/u);
  const browser=step('test-shards','Install browser runtimes for the consumer shard');assert.equal(browser.if,"matrix.shard == 'consumer'");
 });
+test('hosted Playwright cache hits still install browser system dependencies', () => {
+ for (const [jobName, title, cache, engines] of [
+  ['test-shards', 'Install browser runtimes for the consumer shard', 'playwright-consumer-cache', 'chromium firefox webkit'],
+  ['sealed-web', 'Install pinned qualification tools', 'playwright-cache', '${{ matrix.engine }}'],
+ ] as const) {
+  const run = text(step(jobName, title).run);
+  const probe = run.split('\n').find(line => line.includes('executablePath()'));
+  assert.ok(probe?.trimStart().startsWith('if [ "${{ runner.environment }}" = "self-hosted" ] && node -e '), jobName);
+  const cacheBranch = run.split('steps.' + cache + '.outputs.cache-hit')[1];
+  assert.ok(cacheBranch, jobName);
+  const [hit, miss] = cacheBranch.split('else');
+  assert.ok(hit?.includes('playwright/cli.js install-deps ' + engines), jobName);
+  assert.ok(miss?.includes('playwright/cli.js install --with-deps ' + engines), jobName);
+ }
+});
 test('data path retains global checks, exact generated content and sealed cross-platform browser gates',()=>{
  const commands=text(step('contracts','Verify source and strict types').run);
  for(const required of ['ci-plan.ts verify','npm run typecheck:all'])assert.ok(commands.includes(required));

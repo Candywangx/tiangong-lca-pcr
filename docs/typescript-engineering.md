@@ -551,8 +551,11 @@ Qualification currently uses exact Playwright 1.66.0; the root dependency, runti
 preflight and receipt version remain coordinated, with fresh engine evidence when
 they change. The published 1.65.1 descriptor selects Chromium and headless shell
 revision 1255 (159.0.8154.6), Firefox 1572 (159.0), and WebKit 2388 (27.2).
-Fresh receipts retain the actual launched engine versions. Install its exact matching engines with `npm run browser:install`; Linux CI uses
-Playwright's `install --with-deps` so missing system libraries fail qualification.
+Fresh receipts retain the actual launched engine versions. Install matching engines with `npm run browser:install`.
+For the consumer shard and sealed web checks, GitHub-hosted Linux runners use
+Playwright's `install-deps` on a browser cache hit and `install --with-deps` on
+a miss. The cache contains browser files only. Self-hosted runners with all
+requested browsers preinstalled may rely on system libraries in the runner image.
 Tests exercise the actual compiled Viewer assets in Chromium, Firefox and WebKit:
 lazy detail fetch, literal filtering, language selection, escaped Markdown,
 keyboard tabs, retained snapshot links, mobile overflow and stale selection races.
