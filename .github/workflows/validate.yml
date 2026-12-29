@@ -242,7 +242,7 @@ jobs:
       - name: Install browser runtimes for the consumer shard
         if: matrix.shard == 'consumer'
         run: |
-          if node -e "import('playwright').then(async p => { const fs = await import('node:fs'); for (const b of ['chromium','firefox','webkit']) { if (!fs.existsSync(p[b].executablePath())) process.exit(1); } }).catch(() => process.exit(1))"; then
+          if [ "${{ runner.environment }}" = "self-hosted" ] && node -e "import('playwright').then(async p => { const fs = await import('node:fs'); for (const b of ['chromium','firefox','webkit']) { if (!fs.existsSync(p[b].executablePath())) process.exit(1); } }).catch(() => process.exit(1))"; then
             echo "Using preinstalled Playwright browsers from ${PLAYWRIGHT_BROWSERS_PATH:-default}"
           elif [ "${{ steps.playwright-consumer-cache.outputs.cache-hit }}" = "true" ]; then
             node node_modules/playwright/cli.js install-deps chromium firefox webkit
@@ -752,7 +752,7 @@ jobs:
             echo "$npm_prefix/node_modules/.bin" >> "$GITHUB_PATH"
           fi
           npm ci --prefer-offline --ignore-scripts --no-audit --no-fund
-          if node -e "import('playwright').then(async p => { const fs = await import('node:fs'); if (!fs.existsSync(p['${{ matrix.engine }}'].executablePath())) process.exit(1); }).catch(() => process.exit(1))"; then
+          if [ "${{ runner.environment }}" = "self-hosted" ] && node -e "import('playwright').then(async p => { const fs = await import('node:fs'); if (!fs.existsSync(p['${{ matrix.engine }}'].executablePath())) process.exit(1); }).catch(() => process.exit(1))"; then
             echo "Using preinstalled Playwright ${{ matrix.engine }} from ${PLAYWRIGHT_BROWSERS_PATH:-default}"
           else
             # A slow Azure mirror can exhaust the job before any browser test runs.
