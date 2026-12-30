@@ -21,8 +21,8 @@ checkPaths:
   - tests/agent/**
   - scripts/engineering/**
   - .github/workflows/**
-lastReviewedAt: "2026-12-29"
-lastReviewedCommit: "ba3ddb09da5c723021aa2d564cd688bbb04abc43"
+lastReviewedAt: "2026-12-30"
+lastReviewedCommit: "4b543ba6ae34c60730d54e8bc9f4576692795aee"
 lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. Fork review history: Reviewed the chat-controller batch replacement, strict machine receipts, independent seven-dimension factual review, clean Git integration and standalone Viewer decoupling. Historical Goal evidence is retained; production publication and scientific approval remain separate. Reviewed fork PR #46 compiled-engineering schema closure: all 12 registered Builder schemas are staged in registry order with exact-byte preservation, and the regression checks the authored registry even when running emitted tests. Runtime/source contracts and PCR content are unchanged. The earlier Candywangx rollback of pr-data required full pre-merge qualification for PCR PRs and retained the main-push data and non-PCR lanes. Search warnings, PCR identities and publication boundaries are unchanged. Reviewed the CPC 99000 accepted-resolution tests and the 92200 known-unmapped agent fixture. Existing TypeScript suites cover the changed source paths. PCR #237 reviewed explicit inert-evidence registration, exact-source mode/reference guards and full-decision diagnostics; retained complete source/product gates. Exploratory performance evidence does not qualify a source or publication. Scientific/publication status and root integration remain separate. PCR #238: reviewed aged site-tool/type maintenance and bounded failed-search diagnostics; primary failures, exact source/seal identities, original acceptance deadlines, complete required qualification, raw originals and methodology/publication authority remain unchanged. The fork then required full qualification for every canonical PCR pull request. PCR #261: reviewed Playwright 1.66.0 and @types/node 24.19.5 qualification-tools upgrade (QUALIFIED_PLAYWRIGHT_VERSION updated in scripts/engineering/site-browser.ts); governance and v0.4.18 release contracts remain unchanged. PCR #265: Reviewed fail-closed opt-in darwin-arm64 CI_LOCAL_PLATFORMS routing in validate.yml; TypeScript engineering gates remain unchanged. Reviewed upstream validation jobs, PCR lane selection, test partitions and the runner recovery exception. Updated CI qualification sharding (8->4), parallel lint worker pool, four-platform fail-closed CI_LOCAL_PLATFORMS routing, attested exact-SHA release reuse, proactive prefetch packing threshold, and local pre-push hook; core schema, release, and coverage contracts unchanged."
 related:
   - repository-coding-guidelines.md
@@ -266,7 +266,12 @@ fresh checkout, not from producer-private generation directories. Its explicit
 build/tree and raw download cardinality before sealing checks every source byte.
 The qualified original archive is copied, not recompressed on the consumer host.
 Missing, changed or foreign producer evidence fails closed; legacy non-CAS and
-ordinary same-checkout generation-report verification remain supported.
+ordinary same-checkout generation-report verification remain supported. On
+isolated self-hosted runners, `scripts/engineering/ci-lan-handoff.ts` may
+transfer the exact SHA256-verified web-build and sealed-product bundles over
+the namespace-scoped LAN buildcache (`unix` socket or read-only proxy), falling
+back fail-closed to GitHub Artifacts on any miss or digest mismatch; self-hosted
+`actions/setup-node` steps explicitly disable `package-manager-cache`.
 
 The full test-shard jobs, web build and documentation sealing each have a
 120-minute GitHub Actions job timeout. This limit applies independently to each job; dependency
